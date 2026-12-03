@@ -58,11 +58,17 @@
 
         .curtain-title {
             font-family: 'Playfair Display', serif;
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 15px;
             background: linear-gradient(to right, #ffb7c5, #e2c0ff, #fff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); filter: brightness(1); }
+            100% { transform: scale(1.05); filter: brightness(1.2); }
         }
 
         .curtain-subtitle {
@@ -76,20 +82,27 @@
             background: linear-gradient(135deg, #ffb7c5, #e2c0ff);
             color: #2d1e36;
             border: none;
-            padding: 15px 40px;
-            font-size: 1.1rem;
+            padding: 15px 45px;
+            font-size: 1.2rem;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(255, 183, 197, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 183, 197, 0.5);
             transition: all 0.3s ease;
+            animation: bounceBtn 2s infinite;
+        }
+
+        @keyframes bounceBtn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
 
         .open-btn:hover {
-            transform: scale(1.08);
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(226, 192, 255, 0.8);
         }
 
-        /* BACKGROUND PARTICLES */
+        /* BACKGROUND ANIMATED PARTICLES */
         .particles {
             position: fixed;
             top: 0;
@@ -100,17 +113,31 @@
             z-index: 1;
         }
 
-        .star {
+        .particle {
             position: absolute;
             background: white;
             border-radius: 50%;
-            animation: floatStar linear infinite;
+            animation: floatParticle linear infinite;
         }
 
-        @keyframes floatStar {
-            0% { transform: translateY(100vh) scale(0); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* CURSOR TRAIL SPARKLE */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 12px;
+            animation: sparkleAnim 0.8s linear forwards;
+            z-index: 9998;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(0.3) translateY(-30px); opacity: 0; }
         }
 
         /* HEADER / HERO */
@@ -123,48 +150,64 @@
             align-items: center;
             text-align: center;
             padding: 40px 20px;
-            background: radial-gradient(circle at center, rgba(255,183,197,0.2) 0%, rgba(226,192,255,0.1) 100%);
+            background: radial-gradient(circle at center, rgba(255,183,197,0.25) 0%, rgba(226,192,255,0.15) 100%);
             z-index: 2;
         }
 
         header h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 15px;
             color: var(--dark);
+            animation: fadeInDown 1s ease;
         }
 
         header h1 span {
             color: #c97ab6;
+            text-shadow: 0 0 20px rgba(201, 122, 182, 0.3);
         }
 
         header p {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             max-width: 600px;
             margin-bottom: 30px;
             line-height: 1.6;
+            animation: fadeInUp 1s ease 0.3s both;
         }
 
         .heart-btn {
-            background: #ffb7c5;
+            background: linear-gradient(135deg, #ffb7c5, #ffd1dc);
             color: var(--dark);
             border: none;
-            padding: 12px 28px;
+            padding: 14px 32px;
             border-radius: 30px;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 1rem;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(255,183,197,0.4);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.6s both;
         }
 
         .heart-btn:hover {
-            background: #ffa1b4;
-            transform: translateY(-3px);
+            background: linear-gradient(135deg, #ffa1b4, #ffb7c5);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(255,183,197,0.6);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* SECTIONS */
         section {
-            padding: 80px 20px;
+            padding: 90px 20px;
             max-width: 1100px;
             margin: 0 auto;
             position: relative;
@@ -173,7 +216,7 @@
 
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             text-align: center;
             margin-bottom: 50px;
             color: var(--dark);
@@ -183,154 +226,168 @@
         .section-title::after {
             content: '';
             display: block;
-            width: 80px;
-            height: 3px;
+            width: 90px;
+            height: 4px;
             background: linear-gradient(to right, var(--primary), var(--secondary));
-            margin: 10px auto 0;
+            margin: 12px auto 0;
             border-radius: 2px;
         }
 
         /* LOVE LETTER SECTION */
         .letter-card {
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            padding: 40px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(74, 59, 82, 0.06);
-            font-size: 1.15rem;
-            line-height: 1.8;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 45px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(74, 59, 82, 0.08);
+            font-size: 1.2rem;
+            line-height: 1.9;
             position: relative;
+            transition: transform 0.4s ease;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
         }
 
         .letter-card i {
             color: #ffb7c5;
-            font-size: 2rem;
+            font-size: 2.5rem;
             margin-bottom: 20px;
         }
 
         /* TIMELINE ARIANA GRANDE */
         .timeline {
             position: relative;
-            padding-left: 30px;
+            padding-left: 35px;
         }
 
         .timeline::before {
             content: '';
             position: absolute;
-            left: 10px;
+            left: 12px;
             top: 0;
             height: 100%;
-            width: 3px;
+            width: 4px;
             background: linear-gradient(to bottom, var(--primary), var(--secondary));
-            border-radius: 3px;
+            border-radius: 4px;
         }
 
         .timeline-item {
             position: relative;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
             background: var(--card-bg);
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-            border: 1px solid rgba(255,255,255,0.8);
-            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.9);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .timeline-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(255, 183, 197, 0.3);
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 45px rgba(255, 183, 197, 0.35);
         }
 
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -27px;
-            top: 25px;
-            width: 16px;
-            height: 16px;
+            left: -32px;
+            top: 30px;
+            width: 18px;
+            height: 18px;
             background: var(--primary);
-            border: 3px solid white;
+            border: 4px solid white;
             border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,183,197,0.8);
         }
 
         .timeline-year {
             font-weight: 700;
             color: #c97ab6;
-            margin-bottom: 5px;
-            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-size: 1rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
 
         .timeline-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 10px;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
             color: var(--dark);
+        }
+
+        .timeline-img-wrap {
+            overflow: hidden;
+            border-radius: 16px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
         }
 
         .timeline-img {
             width: 100%;
-            height: 240px;
+            height: 260px;
             object-fit: cover;
-            border-radius: 12px;
-            margin-top: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease;
+            transition: transform 0.6s ease;
         }
 
-        .timeline-img:hover {
-            transform: scale(1.02);
+        .timeline-item:hover .timeline-img {
+            transform: scale(1.06);
         }
 
         /* GALLERY SECTION */
         .gallery-filter {
             display: flex;
             justify-content: center;
-            gap: 12px;
-            margin-bottom: 35px;
+            gap: 15px;
+            margin-bottom: 40px;
             flex-wrap: wrap;
         }
 
         .filter-btn {
             background: white;
-            border: 1px solid rgba(255, 183, 197, 0.6);
-            padding: 8px 20px;
-            border-radius: 20px;
+            border: 1px solid rgba(255, 183, 197, 0.7);
+            padding: 10px 24px;
+            border-radius: 25px;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-main);
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
         }
 
         .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: var(--dark);
-            box-shadow: 0 5px 15px rgba(255, 183, 197, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 183, 197, 0.5);
         }
 
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            gap: 25px;
         }
 
         .gallery-item {
             background: white;
-            border-radius: 16px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.9);
         }
 
         .gallery-item:hover {
-            transform: translateY(-8px);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(226, 192, 255, 0.4);
         }
 
         .gallery-img-wrap {
-            height: 250px;
+            height: 270px;
             overflow: hidden;
             position: relative;
         }
@@ -339,45 +396,53 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .gallery-item:hover .gallery-img-wrap img {
-            transform: scale(1.1);
+            transform: scale(1.12);
         }
 
         .gallery-caption {
-            padding: 15px;
+            padding: 18px;
             text-align: center;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--dark);
+            font-size: 1.05rem;
         }
 
         /* MUSIC PLAYER FLOATING */
         .music-player {
             position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            padding: 12px 20px;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 14px 22px;
             border-radius: 50px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
             z-index: 1000;
-            border: 1px solid rgba(255,183,197,0.4);
+            border: 1px solid rgba(255,183,197,0.6);
+            animation: floatPlayer 4s ease-in-out infinite;
+        }
+
+        @keyframes floatPlayer {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
 
         .vinyl-disc {
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
             background: #2d1e36;
             border-radius: 50%;
             border: 3px solid #ffb7c5;
             position: relative;
             animation: spinVinyl 3s linear infinite paused;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
         }
 
         .vinyl-disc.playing {
@@ -390,8 +455,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             background: #fff;
             border-radius: 50%;
         }
@@ -401,7 +466,7 @@
         }
 
         .music-info {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
         }
 
         .music-title {
@@ -411,39 +476,41 @@
 
         .music-artist {
             color: #7a6585;
+            font-size: 0.8rem;
         }
 
         .play-toggle-btn {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             border: none;
-            width: 35px;
-            height: 35px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             cursor: pointer;
             color: var(--dark);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: 0.2s;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(255,183,197,0.5);
         }
 
         .play-toggle-btn:hover {
-            transform: scale(1.1);
+            transform: scale(1.15) rotate(15deg);
         }
 
         footer {
             text-align: center;
-            padding: 40px;
-            font-size: 0.9rem;
+            padding: 50px;
+            font-size: 0.95rem;
             color: #7a6585;
             position: relative;
             z-index: 2;
         }
 
         @media (max-width: 768px) {
-            header h1 { font-size: 2.5rem; }
-            .curtain-title { font-size: 2.2rem; }
-            section { padding: 50px 15px; }
+            header h1 { font-size: 2.8rem; }
+            .curtain-title { font-size: 2.4rem; }
+            section { padding: 60px 15px; }
         }
     </style>
 </head>
@@ -452,17 +519,17 @@
     <!-- OPENING CURTAIN -->
     <div id="curtain">
         <div class="curtain-title">Special For Denaya ✨</div>
-        <div class="curtain-subtitle">Eksplorasi Dunia Ariana Grande & Cinta Kita</div>
+        <div class="curtain-subtitle">Dunia Magis Ariana Grande & Cinta Kita</div>
         <button class="open-btn" onclick="openWebsite()">Buka Kejutan 🤍</button>
     </div>
 
-    <!-- BACKGROUND STARS -->
+    <!-- BACKGROUND ANIMATED PARTICLES -->
     <div class="particles" id="particles"></div>
 
     <!-- HEADER -->
     <header>
         <h1>Untuk <span>Denaya</span> ☁️🤍</h1>
-        <p>Halaman spesial yang merayakan kecintaanmu pada Ariana Grande sekaligus tempat aku menyampaikan rasa sayangku padamu.</p>
+        <p>Halaman spesial penuh animasi yang merayakan kecintaanmu pada Ariana Grande sekaligus tempat aku menyampaikan rasa sayangku padamu.</p>
         <button class="heart-btn" onclick="triggerLoveShower()"><i class="fa-solid fa-heart"></i> Kirim Cinta Hari Ini</button>
     </header>
 
@@ -471,7 +538,7 @@
         <div class="section-title">Sebuah Pesan Untukmu</div>
         <div class="letter-card">
             <i class="fa-solid fa-quote-left"></i>
-            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku lebih berwarna. Website ini kubuat interaktif khusus buat kamu—menggabungkan perjalanan musik Ariana Grande favoritmu dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
+            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku lebih berwarna. Website ini kubuat dengan penuh animasi spesial khusus buat kamu—menggabungkan perjalanan musik Ariana Grande favoritmu dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, senyumanmu mengembang dan kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
         </div>
     </section>
 
@@ -484,28 +551,36 @@
                 <div class="timeline-year">2008 – 2012</div>
                 <div class="timeline-title">Era Broadway & Victorious (Cat Valentine)</div>
                 <p>Memulai karier akting panggung di Broadway dan mulai dikenal luas lewat peran ikonik berambut merah sebagai Cat Valentine di serial Nickelodeon, Victorious.</p>
-                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Ariana Era" class="timeline-img">
+                <div class="timeline-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Ariana Era" class="timeline-img">
+                </div>
             </div>
 
             <div class="timeline-item">
                 <div class="timeline-year">2013 – 2014</div>
                 <div class="timeline-title">Yours Truly & My Everything</div>
                 <p>Merilis album debut 'Yours Truly' yang memperdengarkan vokal bersuara empat oktaf, dilanjutkan kesuksesan besar album 'My Everything' lewat hits seperti "Problem" dan "Break Free".</p>
-                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Music Era" class="timeline-img">
+                <div class="timeline-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Music Era" class="timeline-img">
+                </div>
             </div>
 
             <div class="timeline-item">
                 <div class="timeline-year">2016 – 2018</div>
                 <div class="timeline-title">Dangerous Woman & Sweetener</div>
                 <p>Era matang dengan album 'Dangerous Woman' yang penuh kekuatan vokal, disusul kebangkitan emosional melalui album peraih Grammy 'Sweetener'.</p>
-                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Concert Era" class="timeline-img">
+                <div class="timeline-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Concert Era" class="timeline-img">
+                </div>
             </div>
 
             <div class="timeline-item">
                 <div class="timeline-year">2019 – 2024</div>
                 <div class="timeline-title">thank u, next, Positions & Eternal Sunshine</div>
                 <p>Masa kejayaan global dengan rekor-rekor streaming bersejarah lewat 'thank u, next', album R&B 'Positions', hingga mahakarya terbaru 'eternal sunshine'.</p>
-                <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Modern Era" class="timeline-img">
+                <div class="timeline-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Modern Era" class="timeline-img">
+                </div>
             </div>
 
         </div>
@@ -556,18 +631,42 @@
     </footer>
 
     <script>
-        // CREATE BACKGROUND STARS
+        // CREATE BACKGROUND PARTICLES & HEARTS
         const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 40; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            star.style.width = Math.random() * 3 + 1 + 'px';
-            star.style.height = star.style.width;
-            star.style.left = Math.random() * 100 + 'vw';
-            star.style.animationDuration = Math.random() * 5 + 3 + 's';
-            star.style.animationDelay = Math.random() * 5 + 's';
-            particlesContainer.appendChild(star);
+        const symbols = ['✨', '🤍', '🌸', '⭐'];
+        for (let i = 0; i < 45; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const isSymbol = Math.random() > 0.6;
+            if (isSymbol) {
+                p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                p.style.background = 'transparent';
+                p.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            } else {
+                p.style.width = Math.random() * 4 + 2 + 'px';
+                p.style.height = p.style.width;
+            }
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = Math.random() * 6 + 4 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(p);
         }
+
+        // CURSOR SPARKLE TRAIL EFFECT
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.3) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.innerHTML = ['✨', '🤍', '⭐'][Math.floor(Math.random() * 3)];
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 800);
+            }
+        });
 
         // OPEN CURTAIN
         function openWebsite() {
@@ -576,7 +675,7 @@
             playMusic();
         }
 
-        // GALLERY FILTER FUNCTION
+        // GALLERY FILTER FUNCTION WITH ANIMATION
         function filterGallery(category) {
             const buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(btn => btn.classList.remove('active'));
@@ -584,11 +683,19 @@
 
             const items = document.querySelectorAll('.gallery-item');
             items.forEach(item => {
-                if (category === 'all' || item.dataset.category === category) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
+                item.style.transform = 'scale(0.8)';
+                item.style.opacity = '0';
+                setTimeout(() => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.transform = 'scale(1)';
+                            item.style.opacity = '1';
+                        }, 50);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }, 200);
             });
         }
 
@@ -646,27 +753,27 @@
             }
         }
 
-        // LOVE SHOWER EFFECT
+        // LOVE SHOWER EXPLOSION EFFECT
         function triggerLoveShower() {
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < 25; i++) {
                 const heart = document.createElement('div');
-                heart.innerHTML = '🤍';
+                heart.innerHTML = ['🤍', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
                 heart.style.position = 'fixed';
-                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.left = (window.innerWidth / 2 + (Math.random() * 300 - 150)) + 'px';
                 heart.style.top = window.innerHeight + 'px';
-                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-                heart.style.transition = 'all 2s ease-out';
+                heart.style.fontSize = (Math.random() * 24 + 16) + 'px';
+                heart.style.transition = 'all 1.5s cubic-bezier(0.1, 1, 0.1, 1)';
                 heart.style.zIndex = '9998';
                 document.body.appendChild(heart);
 
                 setTimeout(() => {
-                    heart.style.top = (Math.random() * -200 - 50) + 'px';
+                    heart.style.transform = `translate(${(Math.random() * 400 - 200)}px, ${-(window.innerHeight + Math.random() * 200)}px) rotate(${Math.random() * 360}deg)`;
                     heart.style.opacity = '0';
                 }, 50);
 
                 setTimeout(() => {
                     heart.remove();
-                }, 2000);
+                }, 1600);
             }
         }
     </script>
