@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Denaya - Ariana Grande Universe</title>
+    <title>For Denaya - Ariana Grande Ultimate Universe</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -14,7 +14,7 @@
             --dark: #2d1e36;
             --light: #fff5f8;
             --text-main: #4a3b52;
-            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.88);
         }
 
         * {
@@ -32,14 +32,14 @@
             position: relative;
         }
 
-        /* CURTAIN / OPENING OVERLAY */
+        /* MAGICAL OPENING CURTAIN */
         #curtain {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100vh;
-            background: linear-gradient(135deg, #2d1e36, #4a154b, #280b2b);
+            background: linear-gradient(135deg, #1a0f24, #2d1e36, #4a154b);
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -47,59 +47,61 @@
             align-items: center;
             text-align: center;
             color: white;
-            transition: opacity 1s ease, visibility 1s ease;
+            transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1), visibility 1.2s;
             padding: 20px;
         }
 
         #curtain.hide {
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
         }
 
         .curtain-title {
             font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
+            font-size: 3.8rem;
             margin-bottom: 15px;
             background: linear-gradient(to right, #ffb7c5, #e2c0ff, #fff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: pulseGlow 2s infinite alternate;
+            animation: pulseGlow 2.5s infinite alternate;
         }
 
         @keyframes pulseGlow {
             0% { transform: scale(1); filter: brightness(1); }
-            100% { transform: scale(1.05); filter: brightness(1.2); }
+            100% { transform: scale(1.04); filter: brightness(1.25); }
         }
 
         .curtain-subtitle {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
+            font-size: 1.3rem;
+            margin-bottom: 35px;
             color: #d8b4e2;
             font-weight: 300;
+            letter-spacing: 1px;
         }
 
         .open-btn {
             background: linear-gradient(135deg, #ffb7c5, #e2c0ff);
             color: #2d1e36;
             border: none;
-            padding: 15px 45px;
-            font-size: 1.2rem;
+            padding: 16px 48px;
+            font-size: 1.25rem;
             font-weight: 700;
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 10px 30px rgba(255, 183, 197, 0.5);
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             animation: bounceBtn 2s infinite;
         }
 
         @keyframes bounceBtn {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-10px); }
         }
 
         .open-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 15px 40px rgba(226, 192, 255, 0.8);
+            transform: scale(1.12);
+            box-shadow: 0 18px 45px rgba(226, 192, 255, 0.8);
         }
 
         /* BACKGROUND ANIMATED PARTICLES */
@@ -122,7 +124,7 @@
 
         @keyframes floatParticle {
             0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            50% { opacity: 0.8; }
+            30% { opacity: 0.9; }
             100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
         }
 
@@ -130,14 +132,14 @@
         .sparkle {
             position: fixed;
             pointer-events: none;
-            font-size: 12px;
-            animation: sparkleAnim 0.8s linear forwards;
+            font-size: 14px;
+            animation: sparkleAnim 0.9s linear forwards;
             z-index: 9998;
         }
 
         @keyframes sparkleAnim {
-            0% { transform: scale(1) translateY(0); opacity: 1; }
-            100% { transform: scale(0.3) translateY(-30px); opacity: 0; }
+            0% { transform: scale(1.2) translateY(0); opacity: 1; }
+            100% { transform: scale(0.2) translateY(-40px); opacity: 0; }
         }
 
         /* HEADER / HERO */
@@ -150,65 +152,65 @@
             align-items: center;
             text-align: center;
             padding: 40px 20px;
-            background: radial-gradient(circle at center, rgba(255,183,197,0.25) 0%, rgba(226,192,255,0.15) 100%);
+            background: radial-gradient(circle at center, rgba(255,183,197,0.3) 0%, rgba(226,192,255,0.18) 100%);
             z-index: 2;
         }
 
         header h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 4rem;
-            margin-bottom: 15px;
+            font-size: 4.2rem;
+            margin-bottom: 20px;
             color: var(--dark);
-            animation: fadeInDown 1s ease;
+            animation: fadeInDown 1.2s ease;
         }
 
         header h1 span {
             color: #c97ab6;
-            text-shadow: 0 0 20px rgba(201, 122, 182, 0.3);
+            text-shadow: 0 0 25px rgba(201, 122, 182, 0.4);
         }
 
         header p {
-            font-size: 1.25rem;
-            max-width: 600px;
-            margin-bottom: 30px;
-            line-height: 1.6;
-            animation: fadeInUp 1s ease 0.3s both;
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+            animation: fadeInUp 1.2s ease 0.3s both;
         }
 
         .heart-btn {
             background: linear-gradient(135deg, #ffb7c5, #ffd1dc);
             color: var(--dark);
             border: none;
-            padding: 14px 32px;
-            border-radius: 30px;
+            padding: 15px 36px;
+            border-radius: 35px;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.1rem;
             cursor: pointer;
             box-shadow: 0 8px 25px rgba(255,183,197,0.4);
-            transition: all 0.3s ease;
-            animation: fadeInUp 1s ease 0.6s both;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1.2s ease 0.6s both;
         }
 
         .heart-btn:hover {
             background: linear-gradient(135deg, #ffa1b4, #ffb7c5);
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 12px 30px rgba(255,183,197,0.6);
+            transform: translateY(-5px) scale(1.06);
+            box-shadow: 0 14px 35px rgba(255,183,197,0.65);
         }
 
         @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
+            from { opacity: 0; transform: translateY(-40px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         /* SECTIONS */
         section {
-            padding: 90px 20px;
-            max-width: 1100px;
+            padding: 100px 20px;
+            max-width: 1200px;
             margin: 0 auto;
             position: relative;
             z-index: 2;
@@ -216,9 +218,9 @@
 
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
+            font-size: 3rem;
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 60px;
             color: var(--dark);
             position: relative;
         }
@@ -226,168 +228,262 @@
         .section-title::after {
             content: '';
             display: block;
-            width: 90px;
+            width: 100px;
             height: 4px;
             background: linear-gradient(to right, var(--primary), var(--secondary));
-            margin: 12px auto 0;
+            margin: 15px auto 0;
             border-radius: 2px;
         }
 
         /* LOVE LETTER SECTION */
         .letter-card {
             background: var(--card-bg);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            padding: 45px;
-            border-radius: 28px;
-            box-shadow: 0 20px 50px rgba(74, 59, 82, 0.08);
-            font-size: 1.2rem;
-            line-height: 1.9;
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 32px;
+            box-shadow: 0 25px 60px rgba(74, 59, 82, 0.1);
+            font-size: 1.25rem;
+            line-height: 2;
             position: relative;
-            transition: transform 0.4s ease;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
         .letter-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            box-shadow: 0 30px 70px rgba(226, 192, 255, 0.3);
         }
 
         .letter-card i {
             color: #ffb7c5;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
         }
 
-        /* TIMELINE ARIANA GRANDE */
-        .timeline {
-            position: relative;
-            padding-left: 35px;
+        /* SUPER INTERACTIVE TIMELINE / HISTORY ERA */
+        .history-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 12px;
-            top: 0;
-            height: 100%;
-            width: 4px;
-            background: linear-gradient(to bottom, var(--primary), var(--secondary));
-            border-radius: 4px;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 45px;
+        .era-card {
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            padding: 30px;
+            backdrop-filter: blur(15px);
             border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
             border: 1px solid rgba(255,255,255,0.9);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
         }
 
-        .timeline-item:hover {
-            transform: translateY(-8px) scale(1.01);
-            box-shadow: 0 20px 45px rgba(255, 183, 197, 0.35);
+        .era-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 183, 197, 0.4);
         }
 
-        .timeline-item::before {
-            content: '';
+        .era-img-wrap {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .era-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .era-card:hover .era-img-wrap img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .era-badge {
             position: absolute;
-            left: -32px;
-            top: 30px;
-            width: 18px;
-            height: 18px;
-            background: var(--primary);
-            border: 4px solid white;
-            border-radius: 50%;
-            box-shadow: 0 0 10px rgba(255,183,197,0.8);
-        }
-
-        .timeline-year {
+            top: 15px;
+            left: 15px;
+            background: rgba(45, 30, 54, 0.8);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
             font-weight: 700;
-            color: #c97ab6;
-            margin-bottom: 8px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
         }
 
-        .timeline-title {
+        .era-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .era-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             margin-bottom: 12px;
             color: var(--dark);
         }
 
-        .timeline-img-wrap {
-            overflow: hidden;
-            border-radius: 16px;
-            margin-top: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        .era-desc {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 20px;
         }
 
-        .timeline-img {
+        .era-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+            transition: 0.3s;
+            align-self: flex-start;
+        }
+
+        .era-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(255,183,197,0.5);
+        }
+
+        /* MODAL POPUP FOR HISTORY DETAILS */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            height: 260px;
+            height: 100%;
+            background: rgba(45, 30, 54, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 280px;
             object-fit: cover;
-            transition: transform 0.6s ease;
         }
 
-        .timeline-item:hover .timeline-img {
-            transform: scale(1.06);
+        .modal-body {
+            padding: 30px;
         }
 
-        /* GALLERY SECTION */
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            margin-bottom: 25px;
+        }
+
+        .close-modal {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            background: #4a154b;
+        }
+
+        /* INTERACTIVE GALLERY SECTION */
         .gallery-filter {
             display: flex;
             justify-content: center;
             gap: 15px;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
             flex-wrap: wrap;
         }
 
         .filter-btn {
             background: white;
-            border: 1px solid rgba(255, 183, 197, 0.7);
-            padding: 10px 24px;
-            border-radius: 25px;
+            border: 1px solid rgba(255, 183, 197, 0.8);
+            padding: 12px 28px;
+            border-radius: 30px;
             cursor: pointer;
             font-weight: 600;
             color: var(--text-main);
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
         }
 
         .filter-btn.active, .filter-btn:hover {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: var(--dark);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 183, 197, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255, 183, 197, 0.6);
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 30px;
         }
 
         .gallery-item {
             background: white;
-            border-radius: 20px;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
             transition: all 0.4s ease;
             border: 1px solid rgba(255,255,255,0.9);
         }
 
         .gallery-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(226, 192, 255, 0.4);
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(226, 192, 255, 0.5);
         }
 
         .gallery-img-wrap {
-            height: 270px;
+            height: 290px;
             overflow: hidden;
             position: relative;
         }
@@ -396,53 +492,53 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
         .gallery-item:hover .gallery-img-wrap img {
-            transform: scale(1.12);
+            transform: scale(1.15);
         }
 
         .gallery-caption {
-            padding: 18px;
+            padding: 20px;
             text-align: center;
             font-weight: 700;
             color: var(--dark);
-            font-size: 1.05rem;
+            font-size: 1.1rem;
         }
 
-        /* MUSIC PLAYER FLOATING */
+        /* FLOATING MUSIC PLAYER */
         .music-player {
             position: fixed;
             bottom: 30px;
             right: 30px;
             background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(15px);
-            padding: 14px 22px;
+            backdrop-filter: blur(18px);
+            padding: 15px 25px;
             border-radius: 50px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.18);
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 18px;
             z-index: 1000;
-            border: 1px solid rgba(255,183,197,0.6);
+            border: 1px solid rgba(255,183,197,0.7);
             animation: floatPlayer 4s ease-in-out infinite;
         }
 
         @keyframes floatPlayer {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-8px); }
         }
 
         .vinyl-disc {
-            width: 42px;
-            height: 42px;
+            width: 46px;
+            height: 46px;
             background: #2d1e36;
             border-radius: 50%;
             border: 3px solid #ffb7c5;
             position: relative;
             animation: spinVinyl 3s linear infinite paused;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            box-shadow: 0 0 12px rgba(0,0,0,0.25);
         }
 
         .vinyl-disc.playing {
@@ -455,8 +551,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 14px;
-            height: 14px;
+            width: 16px;
+            height: 16px;
             background: #fff;
             border-radius: 50%;
         }
@@ -466,7 +562,7 @@
         }
 
         .music-info {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
         }
 
         .music-title {
@@ -476,14 +572,14 @@
 
         .music-artist {
             color: #7a6585;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
         }
 
         .play-toggle-btn {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             border: none;
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             cursor: pointer;
             color: var(--dark);
@@ -491,17 +587,17 @@
             align-items: center;
             justify-content: center;
             transition: 0.3s;
-            box-shadow: 0 4px 10px rgba(255,183,197,0.5);
+            box-shadow: 0 5px 15px rgba(255,183,197,0.6);
         }
 
         .play-toggle-btn:hover {
-            transform: scale(1.15) rotate(15deg);
+            transform: scale(1.18) rotate(15deg);
         }
 
         footer {
             text-align: center;
-            padding: 50px;
-            font-size: 0.95rem;
+            padding: 60px;
+            font-size: 1rem;
             color: #7a6585;
             position: relative;
             z-index: 2;
@@ -510,16 +606,16 @@
         @media (max-width: 768px) {
             header h1 { font-size: 2.8rem; }
             .curtain-title { font-size: 2.4rem; }
-            section { padding: 60px 15px; }
+            section { padding: 70px 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- OPENING CURTAIN -->
+    <!-- MAGICAL OPENING CURTAIN -->
     <div id="curtain">
         <div class="curtain-title">Special For Denaya ✨</div>
-        <div class="curtain-subtitle">Dunia Magis Ariana Grande & Cinta Kita</div>
+        <div class="curtain-subtitle">Gerbang Menuju Dunia Magis Ariana Grande & Cinta Kita</div>
         <button class="open-btn" onclick="openWebsite()">Buka Kejutan 🤍</button>
     </div>
 
@@ -529,7 +625,7 @@
     <!-- HEADER -->
     <header>
         <h1>Untuk <span>Denaya</span> ☁️🤍</h1>
-        <p>Halaman spesial penuh animasi yang merayakan kecintaanmu pada Ariana Grande sekaligus tempat aku menyampaikan rasa sayangku padamu.</p>
+        <p>Halaman spesial super interaktif dan penuh animasi sinematik yang merayakan kecintaanmu pada Ariana Grande sekaligus tempat aku menyampaikan rasa sayangku padamu.</p>
         <button class="heart-btn" onclick="triggerLoveShower()"><i class="fa-solid fa-heart"></i> Kirim Cinta Hari Ini</button>
     </header>
 
@@ -538,48 +634,68 @@
         <div class="section-title">Sebuah Pesan Untukmu</div>
         <div class="letter-card">
             <i class="fa-solid fa-quote-left"></i>
-            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku lebih berwarna. Website ini kubuat dengan penuh animasi spesial khusus buat kamu—menggabungkan perjalanan musik Ariana Grande favoritmu dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, senyumanmu mengembang dan kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
+            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku jauh lebih berwarna. Website ini kubuat dengan tingkat keinteraktifan dan animasi maksimal khusus buat kamu—menggabungkan seluruh perjalanan sejarah musik Ariana Grande favoritmu dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, senyumanmu mengembang dan kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
         </div>
     </section>
 
-    <!-- ARIANA GRANDE TIMELINE -->
+    <!-- SUPER INTERACTIVE HISTORY ERAS (TIMELINE) -->
     <section>
-        <div class="section-title">Perjalanan Ariana Grande</div>
-        <div class="timeline">
+        <div class="section-title">Perjalanan Sejarah Ariana Grande</div>
+        <div class="history-container">
             
-            <div class="timeline-item">
-                <div class="timeline-year">2008 – 2012</div>
-                <div class="timeline-title">Era Broadway & Victorious (Cat Valentine)</div>
-                <p>Memulai karier akting panggung di Broadway dan mulai dikenal luas lewat peran ikonik berambut merah sebagai Cat Valentine di serial Nickelodeon, Victorious.</p>
-                <div class="timeline-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Ariana Era" class="timeline-img">
+            <div class="era-card" onclick="openModal('broadway')">
+                <div class="era-img-wrap">
+                    <span class="era-badge">2008 – 2012</span>
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Broadway Era">
+                </div>
+                <div class="era-content">
+                    <div>
+                        <div class="era-title">Broadway & Victorious</div>
+                        <div class="era-desc">Awal mula perjalanan gemilang di panggung teater Broadway hingga peran ikonik sebagai Cat Valentine.</div>
+                    </div>
+                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
                 </div>
             </div>
 
-            <div class="timeline-item">
-                <div class="timeline-year">2013 – 2014</div>
-                <div class="timeline-title">Yours Truly & My Everything</div>
-                <p>Merilis album debut 'Yours Truly' yang memperdengarkan vokal bersuara empat oktaf, dilanjutkan kesuksesan besar album 'My Everything' lewat hits seperti "Problem" dan "Break Free".</p>
-                <div class="timeline-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Music Era" class="timeline-img">
+            <div class="era-card" onclick="openModal('yoursTruly')">
+                <div class="era-img-wrap">
+                    <span class="era-badge">2013 – 2014</span>
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Yours Truly">
+                </div>
+                <div class="era-content">
+                    <div>
+                        <div class="era-title">Yours Truly & My Everything</div>
+                        <div class="era-desc">Debut album fenomenal yang memukau dunia lewat vokal 4 oktaf dan hits megah dunia.</div>
+                    </div>
+                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
                 </div>
             </div>
 
-            <div class="timeline-item">
-                <div class="timeline-year">2016 – 2018</div>
-                <div class="timeline-title">Dangerous Woman & Sweetener</div>
-                <p>Era matang dengan album 'Dangerous Woman' yang penuh kekuatan vokal, disusul kebangkitan emosional melalui album peraih Grammy 'Sweetener'.</p>
-                <div class="timeline-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Concert Era" class="timeline-img">
+            <div class="era-card" onclick="openModal('dangerousWoman')">
+                <div class="era-img-wrap">
+                    <span class="era-badge">2016 – 2018</span>
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Dangerous Woman">
+                </div>
+                <div class="era-content">
+                    <div>
+                        <div class="era-title">Dangerous Woman & Sweetener</div>
+                        <div class="era-desc">Era pendewasaan musikal, kekuatan vokal luar biasa, hingga kebangkitan emosional peraih Grammy.</div>
+                    </div>
+                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
                 </div>
             </div>
 
-            <div class="timeline-item">
-                <div class="timeline-year">2019 – 2024</div>
-                <div class="timeline-title">thank u, next, Positions & Eternal Sunshine</div>
-                <p>Masa kejayaan global dengan rekor-rekor streaming bersejarah lewat 'thank u, next', album R&B 'Positions', hingga mahakarya terbaru 'eternal sunshine'.</p>
-                <div class="timeline-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Modern Era" class="timeline-img">
+            <div class="era-card" onclick="openModal('eternalSunshine')">
+                <div class="era-img-wrap">
+                    <span class="era-badge">2019 – 2026</span>
+                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Eternal Sunshine">
+                </div>
+                <div class="era-content">
+                    <div>
+                        <div class="era-title">Positions & Eternal Sunshine</div>
+                        <div class="era-desc">Puncak kejayaan streaming global, mahakarya R&B modern, hingga petualangan di dunia perfilman Wicked.</div>
+                    </div>
+                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
                 </div>
             </div>
 
@@ -616,6 +732,18 @@
         </div>
     </section>
 
+    <!-- MODAL POPUP DETAIL HISTORY -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-box">
+            <img src="" id="modalImg" class="modal-img" alt="Era Detail">
+            <div class="modal-body">
+                <div class="modal-title" id="modalTitle">Judul Era</div>
+                <div class="modal-text" id="modalText">Deskripsi lengkap sejarah era Ariana Grande akan muncul di sini dengan sangat detail dan menyentuh hati.</div>
+                <button class="close-modal" onclick="closeModal()">Tutup ✨</button>
+            </div>
+        </div>
+    </div>
+
     <!-- FLOATING MUSIC PLAYER -->
     <div class="music-player">
         <div class="vinyl-disc" id="vinyl"></div>
@@ -631,40 +759,76 @@
     </footer>
 
     <script>
-        // CREATE BACKGROUND PARTICLES & HEARTS
+        // HISTORY DATA FOR POPUP MODAL
+        const eraDetails = {
+            broadway: {
+                title: "Era Broadway & Victorious (2008–2012)",
+                img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+                text: "Sebelum menjadi superstar global, Ariana Grande memulai langkah besarnya di panggung musikal Broadway dalam pertunjukan '13' saat usianya masih sangat muda. Tak lama kemudian, ia mencuri hati jutaan penonton televisi dunia lewat karakternya yang ceria, menggemaskan, dan berambut merah merah sebagai Cat Valentine di serial Nickelodeon 'Victorious' dan 'Sam & Cat'."
+            },
+            yoursTruly: {
+                title: "Yours Truly & My Everything (2013–2014)",
+                img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80",
+                text: "Album debut 'Yours Truly' langsung melesat ke posisi puncak Billboard 200, membuktikan bahwa vokal empat oktaf miliknya adalah sebuah mahakarya. Kesuksesan ini dilanjutkan dengan album kedua 'My Everything' yang memuat lagu-lagu legendaris seperti 'Problem', 'Break Free', dan 'Love Me Harder', menjadikannya ikon pop dunia baru."
+            },
+            dangerousWoman: {
+                title: "Dangerous Woman & Sweetener (2016–2018)",
+                img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
+                text: "Era 'Dangerous Woman' menampilkan sisi vokal matang dan penuh kekuatan yang memukau. Di tahun 2018, Ariana merilis album 'Sweetener' yang penuh warna pastel dan kehangatan emosional, yang kemudian membawanya memenangkan penghargaan Grammy Award pertamanya."
+            },
+            eternalSunshine: {
+                title: "Positions & Eternal Sunshine (2019–2026)",
+                img: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80",
+                text: "Masa kejayaan streaming global dipecahkan melalui mahakarya 'thank u, next' dan album R&B romantis 'Positions'. Di tahun-tahun berikutnya, Ariana memperluas bakat seninya dengan membintangi film adaptasi musikal kolosal 'Wicked' serta merilis album penuh emosi 'eternal sunshine'."
+            }
+        };
+
+        function openModal(eraKey) {
+            const data = eraDetails[eraKey];
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalImg').src = data.img;
+            document.getElementById('modalText').innerText = data.text;
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('historyModal').classList.remove('active');
+        }
+
+        // CREATE BACKGROUND PARTICLES & SYMBOLS
         const particlesContainer = document.getElementById('particles');
-        const symbols = ['✨', '🤍', '🌸', '⭐'];
-        for (let i = 0; i < 45; i++) {
+        const symbols = ['✨', '🤍', '🌸', '⭐', '💖'];
+        for (let i = 0; i < 55; i++) {
             const p = document.createElement('div');
             p.classList.add('particle');
-            const isSymbol = Math.random() > 0.6;
+            const isSymbol = Math.random() > 0.5;
             if (isSymbol) {
                 p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
                 p.style.background = 'transparent';
-                p.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                p.style.fontSize = (Math.random() * 16 + 10) + 'px';
             } else {
-                p.style.width = Math.random() * 4 + 2 + 'px';
+                p.style.width = Math.random() * 5 + 2 + 'px';
                 p.style.height = p.style.width;
             }
             p.style.left = Math.random() * 100 + 'vw';
-            p.style.animationDuration = Math.random() * 6 + 4 + 's';
-            p.style.animationDelay = Math.random() * 5 + 's';
+            p.style.animationDuration = Math.random() * 7 + 4 + 's';
+            p.style.animationDelay = Math.random() * 6 + 's';
             particlesContainer.appendChild(p);
         }
 
         // CURSOR SPARKLE TRAIL EFFECT
         document.addEventListener('mousemove', (e) => {
-            if (Math.random() > 0.3) {
+            if (Math.random() > 0.25) {
                 const sparkle = document.createElement('div');
                 sparkle.classList.add('sparkle');
-                sparkle.innerHTML = ['✨', '🤍', '⭐'][Math.floor(Math.random() * 3)];
+                sparkle.innerHTML = ['✨', '🤍', '⭐', '🌸'][Math.floor(Math.random() * 4)];
                 sparkle.style.left = e.pageX + 'px';
                 sparkle.style.top = e.pageY + 'px';
                 document.body.appendChild(sparkle);
 
                 setTimeout(() => {
                     sparkle.remove();
-                }, 800);
+                }, 900);
             }
         });
 
@@ -755,25 +919,25 @@
 
         // LOVE SHOWER EXPLOSION EFFECT
         function triggerLoveShower() {
-            for (let i = 0; i < 25; i++) {
+            for (let i = 0; i < 30; i++) {
                 const heart = document.createElement('div');
-                heart.innerHTML = ['🤍', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+                heart.innerHTML = ['🤍', '💖', '✨', '🌸', '⭐'][Math.floor(Math.random() * 5)];
                 heart.style.position = 'fixed';
-                heart.style.left = (window.innerWidth / 2 + (Math.random() * 300 - 150)) + 'px';
+                heart.style.left = (window.innerWidth / 2 + (Math.random() * 350 - 175)) + 'px';
                 heart.style.top = window.innerHeight + 'px';
-                heart.style.fontSize = (Math.random() * 24 + 16) + 'px';
-                heart.style.transition = 'all 1.5s cubic-bezier(0.1, 1, 0.1, 1)';
+                heart.style.fontSize = (Math.random() * 26 + 18) + 'px';
+                heart.style.transition = 'all 1.6s cubic-bezier(0.1, 1, 0.1, 1)';
                 heart.style.zIndex = '9998';
                 document.body.appendChild(heart);
 
                 setTimeout(() => {
-                    heart.style.transform = `translate(${(Math.random() * 400 - 200)}px, ${-(window.innerHeight + Math.random() * 200)}px) rotate(${Math.random() * 360}deg)`;
+                    heart.style.transform = `translate(${(Math.random() * 450 - 225)}px, ${-(window.innerHeight + Math.random() * 250)}px) rotate(${Math.random() * 360}deg)`;
                     heart.style.opacity = '0';
                 }, 50);
 
                 setTimeout(() => {
                     heart.remove();
-                }, 1600);
+                }, 1700);
             }
         }
     </script>
