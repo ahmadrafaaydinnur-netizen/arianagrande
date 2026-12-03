@@ -1,1 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Denaya - Ariana Grande Universe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ffb7c5;
+            --secondary: #e2c0ff;
+            --accent: #ffd1dc;
+            --dark: #2d1e36;
+            --light: #fff5f8;
+            --text-main: #4a3b52;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* CURTAIN / OPENING OVERLAY */
+        #curtain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #2d1e36, #4a154b, #280b2b);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            transition: opacity 1s ease, visibility 1s ease;
+            padding: 20px;
+        }
+
+        #curtain.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .curtain-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffb7c5, #e2c0ff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        .curtain-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #d8b4e2;
+            font-weight: 300;
+        }
+
+        .open-btn {
+            background: linear-gradient(135deg, #ffb7c5, #e2c0ff);
+            color: #2d1e36;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 183, 197, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(226, 192, 255, 0.6);
+        }
+
+        /* BACKGROUND PARTICLES */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: floatStar linear infinite;
+        }
+
+        @keyframes floatStar {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* HEADER / HERO */
+        header {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: radial-gradient(circle at center, rgba(255,183,197,0.2) 0%, rgba(226,192,255,0.1) 100%);
+            z-index: 2;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        header h1 span {
+            color: #c97ab6;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .heart-btn {
+            background: #ffb7c5;
+            color: var(--dark);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .heart-btn:hover {
+            background: #ffa1b4;
+            transform: translateY(-3px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* LOVE LETTER SECTION */
+        .letter-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(74, 59, 82, 0.06);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .letter-card i {
+            color: #ffb7c5;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* TIMELINE ARIANA GRANDE */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #c97ab6;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .timeline-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* MUSIC PLAYER FLOATING */
+        .music-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            border: 1px solid rgba(255,183,197,0.4);
+        }
+
+        .vinyl-disc {
+            width: 38px;
+            height: 38px;
+            background: #2d1e36;
+            border-radius: 50%;
+            border: 3px solid #ffb7c5;
+            position: relative;
+            animation: spinVinyl 3s linear infinite paused;
+        }
+
+        .vinyl-disc.playing {
+            animation-play-state: running;
+        }
+
+        .vinyl-disc::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+        }
+
+        @keyframes spinVinyl {
+            100% { transform: rotate(360deg); }
+        }
+
+        .music-info {
+            font-size: 0.85rem;
+        }
+
+        .music-title {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .music-artist {
+            color: #7a6585;
+        }
+
+        .play-toggle-btn {
+            background: var(--primary);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .play-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #7a6585;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .curtain-title { font-size: 2.2rem; }
+            section { padding: 50px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OPENING CURTAIN -->
+    <div id="curtain">
+        <div class="curtain-title">Special For Denaya ✨</div>
+        <div class="curtain-subtitle">Sebuah dunia kecil terinspirasi oleh Ariana Grande & Cinta</div>
+        <button class="open-btn" onclick="openWebsite()">Buka Kejutan 🤍</button>
+    </div>
+
+    <!-- BACKGROUND STARS -->
+    <div class="particles" id="particles"></div>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Untuk <span>Denaya</span> ☁️🤍</h1>
+        <p>Halaman spesial yang merayakan kecintaanmu pada Ariana Grande sekaligus tempat aku menyampaikan rasa sayangku padamu.</p>
+        <button class="heart-btn" onclick="triggerLoveShower()"><i class="fa-solid fa-heart"></i> Kirim Cinta Hari Ini</button>
+    </header>
+
+    <!-- LOVE LETTER -->
+    <section>
+        <div class="section-title">Sebuah Pesan Untukmu</div>
+        <div class="letter-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku lebih cerah. Website ini kubuat khusus buat kamu—menggabungkan salah satu hal yang paling kamu suka, yaitu perjalanan musik dan karier Ariana Grande, dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
+        </div>
+    </section>
+
+    <!-- ARIANA GRANDE TIMELINE -->
+    <section>
+        <div class="section-title">Perjalanan Ariana Grande</div>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2008 – 2012</div>
+                <div class="timeline-title">Era Broadway & Victorious (Cat Valentine)</div>
+                <p>Memulai karier akting panggung di Broadway dan mulai dikenal luas lewat peran ikonik berambut merah sebagai Cat Valentine di serial Nickelodeon, Victorious.</p>
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Ariana Era" class="timeline-img">
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2013 – 2014</div>
+                <div class="timeline-title">Yours Truly & My Everything</div>
+                <p>Merilis album debut 'Yours Truly' yang memperdengarkan vokal bersuara empat oktaf, dilanjutkan kesuksesan besar album 'My Everything' lewat hits seperti "Problem" dan "Break Free".</p>
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Music Era" class="timeline-img">
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2016 – 2018</div>
+                <div class="timeline-title">Dangerous Woman & Sweetener</div>
+                <p>Era matang dengan album 'Dangerous Woman' yang penuh kekuatan vokal, disusul kebangkitan emosional melalui album peraih Grammy 'Sweetener'.</p>
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Concert Era" class="timeline-img">
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2019 – 2024</div>
+                <div class="timeline-title">thank u, next, Positions & Eternal Sunshine</div>
+                <p>Masa kejayaan global dengan rekor-rekor streaming bersejarah lewat 'thank u, next', album R&B 'Positions', hingga mahakarya terbaru 'eternal sunshine'.</p>
+                <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Modern Era" class="timeline-img">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FLOATING MUSIC PLAYER -->
+    <div class="music-player">
+        <div class="vinyl-disc" id="vinyl"></div>
+        <div class="music-info">
+            <div class="music-title">pov (Ariana Grande)</div>
+            <div class="music-artist">Special for Denaya</div>
+        </div>
+        <button class="play-toggle-btn" id="playBtn" onclick="toggleMusic()"><i class="fa-solid fa-play" id="playIcon"></i></button>
+    </div>
+
+    <footer>
+        <p>Made with 🤍 for Denaya • Powered by Ariana Grande Universe</p>
+    </footer>
+
+    <script>
+        // CREATE BACKGROUND STARS
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = Math.random() * 3 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = Math.random() * 5 + 3 + 's';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            particlesContainer.appendChild(star);
+        }
+
+        // OPEN CURTAIN
+        function openWebsite() {
+            const curtain = document.getElementById('curtain');
+            curtain.classList.add('hide');
+            playMusic();
+        }
+
+        // WEB AUDIO API SYNTHESIZER (MELODY)
+        let audioCtx = null;
+        let isPlaying = false;
+        let timer = null;
+
+        function playMelodyNote() {
+            if (!isPlaying) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77];
+                const note = notes[Math.floor(Math.random() * notes.length)];
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(note, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.2);
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        function toggleMusic() {
+            const vinyl = document.getElementById('vinyl');
+            const playIcon = document.getElementById('playIcon');
+
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                vinyl.classList.add('playing');
+                playIcon.className = 'fa-solid fa-pause';
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                timer = setInterval(playMelodyNote, 800);
+            } else {
+                vinyl.classList.remove('playing');
+                playIcon.className = 'fa-solid fa-play';
+                clearInterval(timer);
+            }
+        }
+
+        function playMusic() {
+            if (!isPlaying) {
+                toggleMusic();
+            }
+        }
+
+        // LOVE SHOWER EFFECT
+        function triggerLoveShower() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '🤍';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = window.innerHeight + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.transition = 'all 2s ease-out';
+                heart.style.zIndex = '9998';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.style.top = (Math.random() * -200 - 50) + 'px';
+                    heart.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
