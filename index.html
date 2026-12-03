@@ -63,7 +63,6 @@
             background: linear-gradient(to right, #ffb7c5, #e2c0ff, #fff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: pulseGlow 2s infinite alternate;
         }
 
         .curtain-subtitle {
@@ -88,7 +87,6 @@
 
         .open-btn:hover {
             transform: scale(1.08);
-            box-shadow: 0 15px 35px rgba(226, 192, 255, 0.6);
         }
 
         /* BACKGROUND PARTICLES */
@@ -236,11 +234,12 @@
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.04);
             border: 1px solid rgba(255,255,255,0.8);
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .timeline-item:hover {
             transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 183, 197, 0.3);
         }
 
         .timeline-item::before {
@@ -273,11 +272,85 @@
 
         .timeline-img {
             width: 100%;
-            height: 220px;
+            height: 240px;
             object-fit: cover;
             border-radius: 12px;
             margin-top: 15px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* GALLERY SECTION */
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid rgba(255, 183, 197, 0.6);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            box-shadow: 0 5px 15px rgba(255, 183, 197, 0.4);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .gallery-img-wrap {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
         }
 
         /* MUSIC PLAYER FLOATING */
@@ -379,7 +452,7 @@
     <!-- OPENING CURTAIN -->
     <div id="curtain">
         <div class="curtain-title">Special For Denaya ✨</div>
-        <div class="curtain-subtitle">Sebuah dunia kecil terinspirasi oleh Ariana Grande & Cinta</div>
+        <div class="curtain-subtitle">Eksplorasi Dunia Ariana Grande & Cinta Kita</div>
         <button class="open-btn" onclick="openWebsite()">Buka Kejutan 🤍</button>
     </div>
 
@@ -398,7 +471,7 @@
         <div class="section-title">Sebuah Pesan Untukmu</div>
         <div class="letter-card">
             <i class="fa-solid fa-quote-left"></i>
-            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku lebih cerah. Website ini kubuat khusus buat kamu—menggabungkan salah satu hal yang paling kamu suka, yaitu perjalanan musik dan karier Ariana Grande, dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
+            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku lebih berwarna. Website ini kubuat interaktif khusus buat kamu—menggabungkan perjalanan musik Ariana Grande favoritmu dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
         </div>
     </section>
 
@@ -438,6 +511,36 @@
         </div>
     </section>
 
+    <!-- INTERACTIVE GALLERY SECTION -->
+    <section>
+        <div class="section-title">Galeri Istimewa</div>
+        <div class="gallery-filter">
+            <button class="filter-btn active" onclick="filterGallery('all')">Semua</button>
+            <button class="filter-btn" onclick="filterGallery('iconic')">Ikonik</button>
+            <button class="filter-btn" onclick="filterGallery('concert')">Konser</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item" data-category="iconic">
+                <div class="gallery-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Ariana 1">
+                </div>
+                <div class="gallery-caption">Sweetener Era ✨</div>
+            </div>
+            <div class="gallery-item" data-category="concert">
+                <div class="gallery-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" alt="Ariana 2">
+                </div>
+                <div class="gallery-caption">Live Performance 🎤</div>
+            </div>
+            <div class="gallery-item" data-category="iconic">
+                <div class="gallery-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Ariana 3">
+                </div>
+                <div class="gallery-caption">Dangerous Woman Vibe 🖤</div>
+            </div>
+        </div>
+    </section>
+
     <!-- FLOATING MUSIC PLAYER -->
     <div class="music-player">
         <div class="vinyl-disc" id="vinyl"></div>
@@ -471,6 +574,22 @@
             const curtain = document.getElementById('curtain');
             curtain.classList.add('hide');
             playMusic();
+        }
+
+        // GALLERY FILTER FUNCTION
+        function filterGallery(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
         }
 
         // WEB AUDIO API SYNTHESIZER (MELODY)
