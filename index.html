@@ -1,945 +1,1327 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Denaya - Ariana Grande Ultimate Universe</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>For Denaya, My Moonlight | Ariana Grande Universe</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        display: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        pearl: '#FFF9FC',
+                        blush: '#FCE7F3',
+                        babyPink: '#FBCFE8',
+                        roseGold: '#E11D48',
+                        lilac: '#E9D5FF',
+                        lavender: '#C084FC',
+                        plum: '#2E1042',
+                        plumSoft: '#6B4C7A'
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root {
-            --primary: #ffb7c5;
-            --secondary: #e2c0ff;
-            --accent: #ffd1dc;
-            --dark: #2d1e36;
-            --light: #fff5f8;
-            --text-main: #4a3b52;
-            --card-bg: rgba(255, 255, 255, 0.88);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            scroll-behavior: smooth;
-        }
-
+        /* =========================================
+           CUSTOM ANIMATIONS & DREAMY AESTHETICS
+           ========================================= */
         body {
-            background-color: var(--light);
-            color: var(--text-main);
+            background-color: #FFF9FC;
+            color: #2E1042;
             overflow-x: hidden;
+        }
+
+        /* Latar Belakang Aurora Pastel Bergerak */
+        .dreamy-aurora {
+            background: linear-gradient(-45deg, #FFF9FC, #FCE7F3, #F3E8FF, #FFE4E6, #F5D0FE);
+            background-size: 400% 400%;
+            animation: auroraShift 16s ease infinite;
+        }
+
+        @keyframes auroraShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Card dengan Shimmer Sweep */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 12px 40px -12px rgba(192, 132, 252, 0.22);
             position: relative;
+            overflow: hidden;
         }
 
-        /* MAGICAL OPENING CURTAIN */
-        #curtain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, #1a0f24, #2d1e36, #4a154b);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            transition: opacity 1.2s cubic-bezier(0.77, 0, 0.175, 1), visibility 1.2s;
-            padding: 20px;
-        }
-
-        #curtain.hide {
-            opacity: 0;
-            visibility: hidden;
+        .shimmer-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.65) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            transition: all 0.75s ease;
             pointer-events: none;
         }
 
-        .curtain-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.8rem;
-            margin-bottom: 15px;
-            background: linear-gradient(to right, #ffb7c5, #e2c0ff, #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulseGlow 2.5s infinite alternate;
+        .shimmer-card:hover::after {
+            left: 130%;
         }
 
-        @keyframes pulseGlow {
-            0% { transform: scale(1); filter: brightness(1); }
-            100% { transform: scale(1.04); filter: brightness(1.25); }
+        /* 3D Tilt Wrapper */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+            will-change: transform;
         }
 
-        .curtain-subtitle {
-            font-size: 1.3rem;
-            margin-bottom: 35px;
-            color: #d8b4e2;
-            font-weight: 300;
-            letter-spacing: 1px;
+        /* Animasi Mengambang */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(3deg); }
         }
+        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
 
-        .open-btn {
-            background: linear-gradient(135deg, #ffb7c5, #e2c0ff);
-            color: #2d1e36;
-            border: none;
-            padding: 16px 48px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(255, 183, 197, 0.5);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            animation: bounceBtn 2s infinite;
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(14px) rotate(-3deg); }
         }
+        .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
 
-        @keyframes bounceBtn {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .open-btn:hover {
-            transform: scale(1.12);
-            box-shadow: 0 18px 45px rgba(226, 192, 255, 0.8);
-        }
-
-        /* BACKGROUND ANIMATED PARTICLES */
-        .particles {
+        /* Animasi Bintang Jatuh (Shooting Stars) */
+        .shooting-star {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            width: 110px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(244, 114, 182, 0.95), rgba(192, 132, 252, 0.4), transparent);
+            border-radius: 999px;
             pointer-events: none;
             z-index: 1;
+            opacity: 0;
+            transform: rotate(-35deg);
+            animation: shoot 5.5s linear infinite;
         }
 
-        .particle {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            animation: floatParticle linear infinite;
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(-35deg) scale(0.6);
+            }
+            10% { opacity: 1; }
+            35% {
+                opacity: 0;
+                transform: translate(-550px, 380px) rotate(-35deg) scale(1.1);
+            }
+            100% { opacity: 0; }
         }
 
-        @keyframes floatParticle {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-            30% { opacity: 0.9; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        /* Scroll Reveal Animations */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(36px) scale(0.97);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .revealed {
+            opacity: 1 !important;
+            transform: translate(0, 0) scale(1) !important;
         }
 
-        /* CURSOR TRAIL SPARKLE */
-        .sparkle {
+        /* Piringan Hitam (Vinyl) & Jarum Tonearm */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-disc {
+            background: repeating-radial-gradient(
+                circle at center,
+                #1a1025 0px,
+                #1a1025 4px,
+                #2c1c3d 5px,
+                #1a1025 6px
+            );
+            animation: spinVinyl 10s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+
+        .tonearm {
+            transform-origin: 22px 22px;
+            transform: rotate(-28deg);
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .tonearm-playing {
+            transform: rotate(4deg);
+        }
+
+        /* Preloader Curtain */
+        #openingCurtain {
+            transition: opacity 0.9s ease, transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .curtain-open {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        /* Partikel Kursor & Burst */
+        .sparkle-particle {
             position: fixed;
             pointer-events: none;
-            font-size: 14px;
-            animation: sparkleAnim 0.9s linear forwards;
-            z-index: 9998;
+            z-index: 60;
+            animation: sparkleFade 0.9s ease-out forwards;
+        }
+        @keyframes sparkleFade {
+            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-50%, -95%) scale(1.25) rotate(180deg); opacity: 0; }
         }
 
-        @keyframes sparkleAnim {
-            0% { transform: scale(1.2) translateY(0); opacity: 1; }
-            100% { transform: scale(0.2) translateY(-40px); opacity: 0; }
-        }
-
-        /* HEADER / HERO */
-        header {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-            background: radial-gradient(circle at center, rgba(255,183,197,0.3) 0%, rgba(226,192,255,0.18) 100%);
-            z-index: 2;
-        }
-
-        header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.2rem;
-            margin-bottom: 20px;
-            color: var(--dark);
-            animation: fadeInDown 1.2s ease;
-        }
-
-        header h1 span {
-            color: #c97ab6;
-            text-shadow: 0 0 25px rgba(201, 122, 182, 0.4);
-        }
-
-        header p {
-            font-size: 1.3rem;
-            max-width: 650px;
-            margin-bottom: 35px;
-            line-height: 1.7;
-            animation: fadeInUp 1.2s ease 0.3s both;
-        }
-
-        .heart-btn {
-            background: linear-gradient(135deg, #ffb7c5, #ffd1dc);
-            color: var(--dark);
-            border: none;
-            padding: 15px 36px;
-            border-radius: 35px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(255,183,197,0.4);
-            transition: all 0.4s ease;
-            animation: fadeInUp 1.2s ease 0.6s both;
-        }
-
-        .heart-btn:hover {
-            background: linear-gradient(135deg, #ffa1b4, #ffb7c5);
-            transform: translateY(-5px) scale(1.06);
-            box-shadow: 0 14px 35px rgba(255,183,197,0.65);
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* SECTIONS */
-        section {
-            padding: 100px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 60px;
-            color: var(--dark);
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            margin: 15px auto 0;
-            border-radius: 2px;
-        }
-
-        /* LOVE LETTER SECTION */
-        .letter-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            padding: 50px;
-            border-radius: 32px;
-            box-shadow: 0 25px 60px rgba(74, 59, 82, 0.1);
-            font-size: 1.25rem;
-            line-height: 2;
-            position: relative;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .letter-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 30px 70px rgba(226, 192, 255, 0.3);
-        }
-
-        .letter-card i {
-            color: #ffb7c5;
-            font-size: 2.8rem;
-            margin-bottom: 25px;
-        }
-
-        /* SUPER INTERACTIVE TIMELINE / HISTORY ERA */
-        .history-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .era-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(15px);
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-            border: 1px solid rgba(255,255,255,0.9);
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .era-card:hover {
-            transform: translateY(-12px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(255, 183, 197, 0.4);
-        }
-
-        .era-img-wrap {
-            height: 240px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .era-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .era-card:hover .era-img-wrap img {
-            transform: scale(1.15) rotate(2deg);
-        }
-
-        .era-badge {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(45, 30, 54, 0.8);
-            backdrop-filter: blur(8px);
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .era-content {
-            padding: 25px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .era-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-            color: var(--dark);
-        }
-
-        .era-desc {
-            font-size: 0.98rem;
-            line-height: 1.6;
-            color: var(--text-main);
-            margin-bottom: 20px;
-        }
-
-        .era-btn {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: 700;
-            color: var(--dark);
-            cursor: pointer;
-            transition: 0.3s;
-            align-self: flex-start;
-        }
-
-        .era-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 5px 15px rgba(255,183,197,0.5);
-        }
-
-        /* MODAL POPUP FOR HISTORY DETAILS */
-        .modal-overlay {
+        .love-burst-item {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(45, 30, 54, 0.7);
-            backdrop-filter: blur(10px);
-            z-index: 10000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
-            padding: 20px;
+            pointer-events: none;
+            z-index: 70;
+            animation: burstFly var(--dur, 2.2s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes burstFly {
+            0% {
+                transform: translate(0, 0) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            70% { opacity: 1; }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
         }
 
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
+        /* Typewriter Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blinkCursor 0.8s infinite;
+            color: #ec4899;
         }
-
-        .modal-box {
-            background: white;
-            width: 100%;
-            max-width: 600px;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-            transform: scale(0.8);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-        }
-
-        .modal-overlay.active .modal-box {
-            transform: scale(1);
-        }
-
-        .modal-img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-        }
-
-        .modal-body {
-            padding: 30px;
-        }
-
-        .modal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--dark);
-            margin-bottom: 10px;
-        }
-
-        .modal-text {
-            font-size: 1.05rem;
-            line-height: 1.8;
-            color: var(--text-main);
-            margin-bottom: 25px;
-        }
-
-        .close-modal {
-            background: var(--dark);
-            color: white;
-            border: none;
-            padding: 10px 25px;
-            border-radius: 20px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .close-modal:hover {
-            background: #4a154b;
-        }
-
-        /* INTERACTIVE GALLERY SECTION */
-        .gallery-filter {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 45px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: white;
-            border: 1px solid rgba(255, 183, 197, 0.8);
-            padding: 12px 28px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 600;
-            color: var(--text-main);
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--dark);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(255, 183, 197, 0.6);
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 30px;
-        }
-
-        .gallery-item {
-            background: white;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
-            transition: all 0.4s ease;
-            border: 1px solid rgba(255,255,255,0.9);
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 25px 50px rgba(226, 192, 255, 0.5);
-        }
-
-        .gallery-img-wrap {
-            height: 290px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .gallery-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        .gallery-item:hover .gallery-img-wrap img {
-            transform: scale(1.15);
-        }
-
-        .gallery-caption {
-            padding: 20px;
-            text-align: center;
-            font-weight: 700;
-            color: var(--dark);
-            font-size: 1.1rem;
-        }
-
-        /* FLOATING MUSIC PLAYER */
-        .music-player {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(18px);
-            padding: 15px 25px;
-            border-radius: 50px;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.18);
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            z-index: 1000;
-            border: 1px solid rgba(255,183,197,0.7);
-            animation: floatPlayer 4s ease-in-out infinite;
-        }
-
-        @keyframes floatPlayer {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .vinyl-disc {
-            width: 46px;
-            height: 46px;
-            background: #2d1e36;
-            border-radius: 50%;
-            border: 3px solid #ffb7c5;
-            position: relative;
-            animation: spinVinyl 3s linear infinite paused;
-            box-shadow: 0 0 12px rgba(0,0,0,0.25);
-        }
-
-        .vinyl-disc.playing {
-            animation-play-state: running;
-        }
-
-        .vinyl-disc::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 16px;
-            height: 16px;
-            background: #fff;
-            border-radius: 50%;
-        }
-
-        @keyframes spinVinyl {
-            100% { transform: rotate(360deg); }
-        }
-
-        .music-info {
-            font-size: 0.95rem;
-        }
-
-        .music-title {
-            font-weight: 700;
-            color: var(--dark);
-        }
-
-        .music-artist {
-            color: #7a6585;
-            font-size: 0.82rem;
-        }
-
-        .play-toggle-btn {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            color: var(--dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(255,183,197,0.6);
-        }
-
-        .play-toggle-btn:hover {
-            transform: scale(1.18) rotate(15deg);
-        }
-
-        footer {
-            text-align: center;
-            padding: 60px;
-            font-size: 1rem;
-            color: #7a6585;
-            position: relative;
-            z-index: 2;
-        }
-
-        @media (max-width: 768px) {
-            header h1 { font-size: 2.8rem; }
-            .curtain-title { font-size: 2.4rem; }
-            section { padding: 70px 15px; }
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
     </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-pink-200 selection:text-plum">
 
-    <!-- MAGICAL OPENING CURTAIN -->
-    <div id="curtain">
-        <div class="curtain-title">Special For Denaya ✨</div>
-        <div class="curtain-subtitle">Gerbang Menuju Dunia Magis Ariana Grande & Cinta Kita</div>
-        <button class="open-btn" onclick="openWebsite()">Buka Kejutan 🤍</button>
+    <!-- ==========================================================
+         0. OPENING CURTAIN / PRELOADER SPESIAL UNTUK DENAYA
+         ========================================================== -->
+    <div id="openingCurtain" class="fixed inset-0 z-50 dreamy-aurora flex flex-col items-center justify-center p-6 text-center">
+        <div class="relative mb-6">
+            <div class="w-24 h-24 rounded-full bg-white/80 shadow-xl flex items-center justify-center text-5xl animate-float-slow border border-pink-200">
+                🌙
+            </div>
+            <span class="absolute -top-2 -right-3 text-2xl text-pink-400 animate-ping">✦</span>
+            <span class="absolute -bottom-1 -left-3 text-xl text-purple-400 animate-pulse">✧</span>
+        </div>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-pink-500 font-semibold mb-2">
+            A Little Universe Made Specially For
+        </p>
+        <h1 class="font-display italic text-5xl sm:text-7xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-rose-500 bg-clip-text text-transparent mb-4 drop-shadow-sm">
+            Denaya
+        </h1>
+        <p class="text-plumSoft text-sm sm:text-base max-w-md mb-8 leading-relaxed">
+            Sebuah ruang kecil berisi kisah perjalanan idola kesayanganmu, melodi manis, dan ucapan cinta khusus untukmu.
+        </p>
+
+        <button onclick="enterUniverse(event)" class="group relative px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 bg-[length:200%_auto] hover:bg-right text-white font-semibold text-sm sm:text-base shadow-xl shadow-pink-300/50 transition-all duration-500 transform hover:scale-105 active:scale-95 flex items-center gap-3">
+            <i class="fa-solid fa-sparkles animate-pulse"></i>
+            <span>Buka Kejutan Untuk Denaya</span>
+            <i class="fa-solid fa-heart text-pink-100 group-hover:scale-125 transition-transform"></i>
+        </button>
     </div>
 
-    <!-- BACKGROUND ANIMATED PARTICLES -->
-    <div class="particles" id="particles"></div>
+    <!-- ==========================================================
+         DEKORASI BINTANG JATUH & PARTIKEL LATAR BELAKANG
+         ========================================================== -->
+    <div class="shooting-star" style="top: 8%; left: 85%; animation-delay: 0.5s;"></div>
+    <div class="shooting-star" style="top: 22%; left: 95%; animation-delay: 2.8s;"></div>
+    <div class="shooting-star" style="top: 45%; left: 80%; animation-delay: 4.5s;"></div>
+    <div id="floatingAmbientLayer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Untuk <span>Denaya</span> ☁️🤍</h1>
-        <p>Halaman spesial super interaktif dan penuh animasi sinematik yang merayakan kecintaanmu pada Ariana Grande sekaligus tempat aku menyampaikan rasa sayangku padamu.</p>
-        <button class="heart-btn" onclick="triggerLoveShower()"><i class="fa-solid fa-heart"></i> Kirim Cinta Hari Ini</button>
+    <!-- ==========================================================
+         FLOATING NAVBAR
+         ========================================================== -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-5xl glass-card rounded-full px-5 sm:px-7 py-3 flex items-center justify-between">
+        <a href="#home" class="font-display italic font-bold text-xl sm:text-2xl text-plum flex items-center gap-2">
+            <span class="text-pink-500 animate-pulse">🌙</span>
+            <span>Denaya's Universe</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-plumSoft">
+            <a href="#home" class="hover:text-pink-600 transition">For Denaya</a>
+            <a href="#journey" class="hover:text-pink-600 transition">Ariana's Journey</a>
+            <a href="#gallery" class="hover:text-pink-600 transition">Gallery</a>
+            <a href="#music" class="hover:text-pink-600 transition">Our Songs</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="triggerLoveBurst(event)" class="px-3.5 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 text-xs font-semibold transition transform active:scale-90 flex items-center gap-1.5" title="Kirim Cinta ke Denaya">
+                <span>💖</span>
+                <span class="hidden sm:inline">Send Love</span>
+            </button>
+            <button onclick="openLoveLetterModal()" class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-xs sm:text-sm font-medium shadow-md transition transform active:scale-95 flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>Surat Cinta</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================================
+         1. HERO SECTION: FOR DENAYA, MY MOONLIGHT
+         ========================================================== -->
+    <header id="home" class="relative min-h-screen dreamy-aurora flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 overflow-hidden">
+        <!-- Awan & Simbol Melayang -->
+        <div class="absolute top-28 left-6 sm:left-20 text-4xl sm:text-5xl opacity-60 animate-float-slow select-none pointer-events-none">☁️</div>
+        <div class="absolute top-36 right-8 sm:right-24 text-3xl sm:text-4xl text-pink-400 opacity-70 animate-float-reverse select-none pointer-events-none">✨</div>
+        <div class="absolute bottom-24 left-10 sm:left-28 text-3xl text-purple-400 opacity-60 animate-float-reverse select-none pointer-events-none">🫧</div>
+        <div class="absolute bottom-28 right-8 sm:right-24 text-4xl sm:text-5xl opacity-60 animate-float-slow select-none pointer-events-none">☁️</div>
+
+        <div class="max-w-4xl mx-auto text-center z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-pink-200 text-pink-600 text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-bounce">
+                <span>🌙</span>
+                <span>Dedicated Exclusively to Denaya</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-plum leading-[1.08] mb-5">
+                For <span class="italic bg-gradient-to-r from-pink-500 via-purple-500 to-rose-500 bg-clip-text text-transparent">Denaya</span>,<br>
+                <span class="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold text-plum/90">My Favorite Moonlight</span>
+            </h1>
+
+            <!-- Kartu Pesan Utama dengan Efek Typewriter -->
+            <div class="glass-card shimmer-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto mb-9 shadow-xl">
+                <div class="flex items-center justify-center gap-2 text-pink-500 mb-3">
+                    <i class="fa-solid fa-heart animate-pulse"></i>
+                    <span class="text-xs uppercase tracking-widest font-bold">A Note From My Heart</span>
+                    <i class="fa-solid fa-heart animate-pulse"></i>
+                </div>
+
+                <p id="typewriterHeroText" class="font-serif italic text-plum text-base sm:text-xl leading-relaxed min-h-[96px] typing-cursor"></p>
+
+                <div class="mt-6 pt-4 border-t border-pink-100 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="triggerLoveBurst(event)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-2">
+                        <span>🌸</span>
+                        <span>Taburkan Cinta untuk Denaya</span>
+                    </button>
+                    <button onclick="openLoveLetterModal()" class="px-5 py-2.5 rounded-full bg-white hover:bg-pink-50 text-plum border border-pink-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-feather-pointed text-purple-500"></i>
+                        <span>Baca Surat Lengkap</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tombol Navigasi Cepat -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#journey" class="px-7 py-3.5 rounded-full bg-plum text-white font-medium text-sm sm:text-base hover:bg-purple-900 transition shadow-lg flex items-center gap-2.5 group">
+                    <span>Perjalanan Ariana Grande</span>
+                    <i class="fa-solid fa-arrow-down text-xs group-hover:translate-y-1 transition-transform"></i>
+                </a>
+                <a href="#music" class="px-7 py-3.5 rounded-full bg-white/90 text-plum border border-pink-200 font-medium text-sm sm:text-base hover:bg-pink-50 transition shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-compact-disc text-pink-500 animate-spin"></i>
+                    <span>Putar Lagu Untuk Denaya</span>
+                </a>
+            </div>
+        </div>
     </header>
 
-    <!-- LOVE LETTER -->
-    <section>
-        <div class="section-title">Sebuah Pesan Untukmu</div>
-        <div class="letter-card">
-            <i class="fa-solid fa-quote-left"></i>
-            <p>Hai Denaya, gadis manis yang selalu bikin hari-hariku jauh lebih berwarna. Website ini kubuat dengan tingkat keinteraktifan dan animasi maksimal khusus buat kamu—menggabungkan seluruh perjalanan sejarah musik Ariana Grande favoritmu dengan rasa sayangku ke kamu. Semoga setiap kali kamu buka halaman ini, senyumanmu mengembang dan kamu inget kalau ada seseorang yang selalu support dan sayang sama kamu. <i>Positions, thank u, next, and forever with you.</i> 🤍</p>
+    <!-- ==========================================================
+         2. HISTORIC JOURNEY TIMELINE (2008 – PRESENT)
+         ========================================================== -->
+    <section id="journey" class="py-24 px-4 sm:px-6 max-w-6xl mx-auto relative">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal-item">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-widest mb-3">
+                Complete Historic Timeline
+            </span>
+            <h2 class="font-display italic text-4xl sm:text-6xl font-bold text-plum mb-4">
+                The Journey of Ariana Grande
+            </h2>
+            <p class="text-plumSoft text-sm sm:text-base leading-relaxed">
+                Dari panggung teater Broadway hingga menjadi ikon pop legendaris dunia—inilah kisah lengkap di balik setiap era kesayangan <strong>Denaya</strong>.
+            </p>
+        </div>
+
+        <!-- Kontainer Timeline Vertikal -->
+        <div class="relative">
+            <!-- Garis Latar Timeline -->
+            <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-pink-200/70 rounded-full"></div>
+            <!-- Garis Progres Cahaya (Terisi saat di-scroll) -->
+            <div id="timelineProgressLine" class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 w-1 bg-gradient-to-b from-pink-500 via-purple-500 to-rose-400 rounded-full shadow-[0_0_12px_rgba(236,72,153,0.7)]" style="height: 0%;"></div>
+
+            <!-- Item Timeline di-render oleh JS -->
+            <div id="timelineContainer" class="space-y-12 md:space-y-16"></div>
         </div>
     </section>
 
-    <!-- SUPER INTERACTIVE HISTORY ERAS (TIMELINE) -->
-    <section>
-        <div class="section-title">Perjalanan Sejarah Ariana Grande</div>
-        <div class="history-container">
-            
-            <div class="era-card" onclick="openModal('broadway')">
-                <div class="era-img-wrap">
-                    <span class="era-badge">2008 – 2012</span>
-                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Broadway Era">
-                </div>
-                <div class="era-content">
-                    <div>
-                        <div class="era-title">Broadway & Victorious</div>
-                        <div class="era-desc">Awal mula perjalanan gemilang di panggung teater Broadway hingga peran ikonik sebagai Cat Valentine.</div>
-                    </div>
-                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
-                </div>
+    <!-- ==========================================================
+         3. AESTHETIC & INTERACTIVE PHOTO GALLERY
+         ========================================================== -->
+    <section id="gallery" class="py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-pink-100/50 to-transparent">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-bold uppercase tracking-widest mb-3">
+                    Curated Visuals For Denaya
+                </span>
+                <h2 class="font-display italic text-4xl sm:text-6xl font-bold text-plum mb-4">
+                    Iconic Gallery & Moments
+                </h2>
+                <p class="text-plumSoft text-sm sm:text-base">
+                    Potret bersejarah Ariana di berbagai era. Klik foto mana saja untuk melihat detail cerita dan pesan kecil untuk Denaya.
+                </p>
             </div>
 
-            <div class="era-card" onclick="openModal('yoursTruly')">
-                <div class="era-img-wrap">
-                    <span class="era-badge">2013 – 2014</span>
-                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Yours Truly">
-                </div>
-                <div class="era-content">
-                    <div>
-                        <div class="era-title">Yours Truly & My Everything</div>
-                        <div class="era-desc">Debut album fenomenal yang memukau dunia lewat vokal 4 oktaf dan hits megah dunia.</div>
-                    </div>
-                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
-                </div>
+            <!-- Tombol Filter Kategori -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal-item">
+                <button onclick="filterGallery('all')" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-plum text-white shadow-md transition-all" data-filter="all">
+                    ✨ Semua Momen
+                </button>
+                <button onclick="filterGallery('eras')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/85 text-plum hover:bg-pink-100 transition-all" data-filter="eras">
+                    💿 Iconic Eras
+                </button>
+                <button onclick="filterGallery('stage')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/85 text-plum hover:bg-pink-100 transition-all" data-filter="stage">
+                    🎤 Red Carpet & Stage
+                </button>
+                <button onclick="filterGallery('aesthetic')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/85 text-plum hover:bg-pink-100 transition-all" data-filter="aesthetic">
+                    🫧 Aesthetic & Wicked
+                </button>
             </div>
 
-            <div class="era-card" onclick="openModal('dangerousWoman')">
-                <div class="era-img-wrap">
-                    <span class="era-badge">2016 – 2018</span>
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Dangerous Woman">
-                </div>
-                <div class="era-content">
-                    <div>
-                        <div class="era-title">Dangerous Woman & Sweetener</div>
-                        <div class="era-desc">Era pendewasaan musikal, kekuatan vokal luar biasa, hingga kebangkitan emosional peraih Grammy.</div>
-                    </div>
-                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
-                </div>
-            </div>
-
-            <div class="era-card" onclick="openModal('eternalSunshine')">
-                <div class="era-img-wrap">
-                    <span class="era-badge">2019 – 2026</span>
-                    <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80" alt="Eternal Sunshine">
-                </div>
-                <div class="era-content">
-                    <div>
-                        <div class="era-title">Positions & Eternal Sunshine</div>
-                        <div class="era-desc">Puncak kejayaan streaming global, mahakarya R&B modern, hingga petualangan di dunia perfilman Wicked.</div>
-                    </div>
-                    <button class="era-btn">Baca Kisah Lengkap ✨</button>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- INTERACTIVE GALLERY SECTION -->
-    <section>
-        <div class="section-title">Galeri Istimewa</div>
-        <div class="gallery-filter">
-            <button class="filter-btn active" onclick="filterGallery('all')">Semua</button>
-            <button class="filter-btn" onclick="filterGallery('iconic')">Ikonik</button>
-            <button class="filter-btn" onclick="filterGallery('concert')">Konser</button>
-        </div>
-        <div class="gallery-grid" id="galleryGrid">
-            <div class="gallery-item" data-category="iconic">
-                <div class="gallery-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Ariana 1">
-                </div>
-                <div class="gallery-caption">Sweetener Era ✨</div>
-            </div>
-            <div class="gallery-item" data-category="concert">
-                <div class="gallery-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" alt="Ariana 2">
-                </div>
-                <div class="gallery-caption">Live Performance 🎤</div>
-            </div>
-            <div class="gallery-item" data-category="iconic">
-                <div class="gallery-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" alt="Ariana 3">
-                </div>
-                <div class="gallery-caption">Dangerous Woman Vibe 🖤</div>
+            <!-- Grid Galeri -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Diisi oleh JS -->
             </div>
         </div>
     </section>
 
-    <!-- MODAL POPUP DETAIL HISTORY -->
-    <div class="modal-overlay" id="historyModal">
-        <div class="modal-box">
-            <img src="" id="modalImg" class="modal-img" alt="Era Detail">
-            <div class="modal-body">
-                <div class="modal-title" id="modalTitle">Judul Era</div>
-                <div class="modal-text" id="modalText">Deskripsi lengkap sejarah era Ariana Grande akan muncul di sini dengan sangat detail dan menyentuh hati.</div>
-                <button class="close-modal" onclick="closeModal()">Tutup ✨</button>
+    <!-- ==========================================================
+         4. INTERACTIVE VINYL MUSIC PLAYER (WEB AUDIO SYNTH)
+         ========================================================== -->
+    <section id="music" class="py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-widest mb-3">
+                Denaya's Soundtrack
+            </span>
+            <h2 class="font-display italic text-4xl sm:text-6xl font-bold text-plum mb-4">
+                Melodies Made For You
+            </h2>
+            <p class="text-plumSoft text-sm sm:text-base">
+                Tekan tombol <strong>Play</strong> untuk memutar piringan hitam dan mendengarkan melodi lembut yang terinspirasi dari lagu-lagu Ariana Grande favoritmu.
+            </p>
+        </div>
+
+        <div class="glass-card rounded-[2rem] p-6 sm:p-10 shadow-2xl reveal-item">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Kiri: Turntable Vinyl + Tonearm -->
+                <div class="lg:col-span-5 flex flex-col items-center text-center">
+                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-gradient-to-br from-pink-100/90 via-purple-100/80 to-white p-5 shadow-inner border border-white flex items-center justify-center mb-6">
+                        <!-- Jarum Pemutar (Tonearm) -->
+                        <div id="vinylTonearm" class="tonearm absolute top-3 right-3 z-20 pointer-events-none">
+                            <svg width="70" height="135" viewBox="0 0 70 135" fill="none">
+                                <circle cx="48" cy="22" r="14" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
+                                <circle cx="48" cy="22" r="5" fill="#2E1042"/>
+                                <path d="M48 22 L28 85 L18 112" stroke="#6B4C7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="10" y="106" width="14" height="20" rx="3" transform="rotate(20 10 106)" fill="#EC4899"/>
+                            </svg>
+                        </div>
+
+                        <!-- Piringan Hitam -->
+                        <div id="vinylDisc" class="vinyl-disc vinyl-paused w-52 h-52 sm:w-56 sm:h-56 rounded-full shadow-2xl flex items-center justify-center border-4 border-purple-300/40">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-300 via-rose-200 to-purple-200 border-4 border-white flex flex-col items-center justify-center p-2 shadow-md">
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-plum">For Denaya</span>
+                                <span id="vinylCenterEra" class="font-display italic font-bold text-sm text-pink-700 leading-tight mt-0.5">Positions</span>
+                                <div class="w-2.5 h-2.5 rounded-full bg-plum mt-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Lagu Aktif -->
+                    <h3 id="playerTitle" class="font-serif text-2xl font-bold text-plum">pov (For Denaya)</h3>
+                    <p id="playerSubtitle" class="text-xs font-semibold uppercase tracking-wider text-pink-500 mt-1">Positions Era • 2020</p>
+                    <p id="playerMessage" class="text-xs sm:text-sm text-plumSoft mt-3 max-w-xs leading-relaxed italic">
+                        "Aku ingin mencintaimu seindah cara kamu membuat duniaku terasa begitu hangat, Denaya."
+                    </p>
+
+                    <!-- Audio Visualizer Spectrum -->
+                    <div id="spectrumBars" class="flex items-end justify-center gap-1.5 h-10 mt-5 mb-3">
+                        <div class="spec-bar w-1.5 bg-pink-400 rounded-full h-2 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-purple-400 rounded-full h-3 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-rose-400 rounded-full h-2 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-pink-500 rounded-full h-4 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-purple-500 rounded-full h-2 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-pink-400 rounded-full h-3 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-indigo-400 rounded-full h-2 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-rose-400 rounded-full h-3 transition-all duration-150"></div>
+                        <div class="spec-bar w-1.5 bg-purple-400 rounded-full h-2 transition-all duration-150"></div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full max-w-xs mb-4">
+                        <div class="w-full h-1.5 bg-pink-100 rounded-full overflow-hidden">
+                            <div id="songProgressBar" class="h-full bg-gradient-to-r from-pink-500 to-purple-500 w-0 transition-all duration-300"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-plumSoft mt-1 font-medium">
+                            <span id="currentTimeLabel">0:00</span>
+                            <span id="totalTimeLabel">3:21</span>
+                        </div>
+                    </div>
+
+                    <!-- Kontrol Pemutar -->
+                    <div class="flex items-center gap-5">
+                        <button onclick="prevTrack()" class="w-11 h-11 rounded-full bg-white hover:bg-pink-50 text-plum shadow-sm border border-pink-100 flex items-center justify-center transition transform active:scale-90">
+                            <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <button onclick="toggleMusicPlay()" class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-xl shadow-xl shadow-pink-300/50 flex items-center justify-center transition transform hover:scale-105 active:scale-95">
+                            <i id="mainPlayIcon" class="fa-solid fa-play ml-0.5"></i>
+                        </button>
+                        <button onclick="nextTrack()" class="w-11 h-11 rounded-full bg-white hover:bg-pink-50 text-plum shadow-sm border border-pink-100 flex items-center justify-center transition transform active:scale-90">
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanan: Playlist Lagu -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-serif text-xl font-bold text-plum">Denaya's Special Tracklist</h4>
+                        <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold">
+                            <i class="fa-solid fa-music mr-1"></i>5 Melodies
+                        </span>
+                    </div>
+
+                    <div id="tracklistContainer" class="space-y-3">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-100 flex items-center justify-between gap-4">
+                        <div class="text-xs text-plumSoft">
+                            <p class="font-bold text-plum">Suka dengan melodinya, Denaya?</p>
+                            <p class="mt-0.5">Klik tombol di samping untuk merayakan momen ini dengan hujan cinta!</p>
+                        </div>
+                        <button onclick="triggerLoveBurst(event)" class="shrink-0 px-4 py-2.5 rounded-full bg-white hover:bg-pink-100 text-pink-600 text-xs font-bold shadow-sm border border-pink-200 transition transform active:scale-95">
+                            ✨ Rayakan
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- FLOATING MUSIC PLAYER -->
-    <div class="music-player">
-        <div class="vinyl-disc" id="vinyl"></div>
-        <div class="music-info">
-            <div class="music-title">pov (Ariana Grande)</div>
-            <div class="music-artist">Special for Denaya</div>
+    <!-- ==========================================================
+         FOOTER PENUTUP ROMANTIS
+         ========================================================== -->
+    <footer class="py-16 px-4 text-center border-t border-pink-200/60 bg-white/50 relative overflow-hidden">
+        <div class="max-w-xl mx-auto">
+            <div class="text-3xl mb-3 animate-float-slow">🌙✨💖</div>
+            <h3 class="font-display italic text-3xl sm:text-4xl font-bold text-plum mb-3">
+                "In every lifetime, I'd still find you, Denaya."
+            </h3>
+            <p class="text-plumSoft text-xs sm:text-sm mb-6">
+                Dibuat khusus sebagai hadiah kecil untuk merayakan senyummu dan semua hal yang kamu sukai.
+            </p>
+            <button onclick="triggerLoveBurst(event)" class="px-6 py-2.5 rounded-full bg-plum text-white text-xs font-semibold hover:bg-purple-900 transition shadow">
+                Kirim Pelukan & Cinta Lagi 💕
+            </button>
         </div>
-        <button class="play-toggle-btn" id="playBtn" onclick="toggleMusic()"><i class="fa-solid fa-play" id="playIcon"></i></button>
-    </div>
-
-    <footer>
-        <p>Made with 🤍 for Denaya • Powered by Ariana Grande Universe</p>
     </footer>
 
+    <!-- ==========================================================
+         MODAL LIGHTBOX GALERI (DENGAN NAVIGASI NEXT/PREV)
+         ========================================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-plum/75 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightboxModal(event)">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative transform transition-all" onclick="event.stopPropagation()">
+            <button onclick="closeLightboxModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-pink-100 text-plum flex items-center justify-center shadow-md transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Tombol Navigasi Kiri/Kanan -->
+            <button onclick="navigateLightbox(-1)" class="absolute left-3 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-plum flex items-center justify-center shadow-md transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="navigateLightbox(1)" class="absolute right-3 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-plum flex items-center justify-center shadow-md transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="w-full h-72 sm:h-96 bg-pink-50 overflow-hidden">
+                <img id="lbImage" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <span id="lbEra" class="text-xs font-bold uppercase tracking-widest text-pink-500">Era</span>
+                <h3 id="lbTitle" class="font-serif text-2xl sm:text-3xl font-bold text-plum mt-1">Judul</h3>
+                <p id="lbStory" class="text-sm text-plumSoft mt-2 leading-relaxed">Cerita foto</p>
+                <div class="mt-4 p-3.5 rounded-2xl bg-pink-50 border border-pink-100 text-xs text-pink-700 italic font-medium">
+                    <i class="fa-solid fa-heart mr-1.5 text-pink-500"></i>
+                    <span id="lbDenayaNote">Catatan untuk Denaya</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         MODAL SURAT CINTA SPESIAL UNTUK DENAYA
+         ========================================================== -->
+    <div id="loveLetterModal" class="fixed inset-0 z-50 hidden bg-plum/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLoveLetterModal(event)">
+        <div class="glass-card bg-white/95 rounded-[2rem] max-w-lg w-full p-7 sm:p-10 shadow-2xl relative text-center" onclick="event.stopPropagation()">
+            <button onclick="closeLoveLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-plum flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 text-3xl flex items-center justify-center mx-auto mb-4 shadow-inner animate-float-slow">
+                💌
+            </div>
+
+            <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Special Love Letter</span>
+            <h3 class="font-display italic text-3xl sm:text-4xl font-bold text-plum mt-1 mb-4">
+                Untuk Denaya Tersayang
+            </h3>
+
+            <div class="text-left bg-pearl/90 rounded-2xl p-5 border border-pink-100 space-y-3 text-sm text-plumSoft leading-relaxed mb-6">
+                <p>Hai <strong>Denaya</strong>,</p>
+                <p>
+                    Aku tahu betapa kamu menyukai lagu-lagu dan setiap perjalanan karier Ariana Grande. Jadi, aku membuat halaman kecil ini khusus untukmu—supaya setiap kali kamu membukanya, kamu selalu ingat betapa berharganya kamu buatku.
+                </p>
+                <p>
+                    Sama seperti lirik lagu <em>"Moonlight"</em> dan <em>"pov"</em>, kehadiranku di sisimu selalu ingin menjadi tempat paling nyaman yang bikin kamu tersenyum setiap hari.
+                </p>
+                <p class="font-serif italic text-plum font-semibold pt-1">
+                    Terima kasih sudah menjadi bagian terindah di hariku, Denaya. 🌙💖
+                </p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="triggerLoveBurst(event)" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs sm:text-sm font-semibold shadow-md hover:opacity-95 transition">
+                    💖 Kirim Cinta Balik
+                </button>
+                <button onclick="closeLoveLetterModal()" class="px-5 py-3 rounded-full bg-pink-50 text-plum text-xs sm:text-sm font-semibold hover:bg-pink-100 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         JAVASCRIPT: ANIMASI, TIMELINE, GALERI & WEB AUDIO
+         ========================================================== -->
     <script>
-        // HISTORY DATA FOR POPUP MODAL
-        const eraDetails = {
-            broadway: {
-                title: "Era Broadway & Victorious (2008–2012)",
-                img: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
-                text: "Sebelum menjadi superstar global, Ariana Grande memulai langkah besarnya di panggung musikal Broadway dalam pertunjukan '13' saat usianya masih sangat muda. Tak lama kemudian, ia mencuri hati jutaan penonton televisi dunia lewat karakternya yang ceria, menggemaskan, dan berambut merah merah sebagai Cat Valentine di serial Nickelodeon 'Victorious' dan 'Sam & Cat'."
-            },
-            yoursTruly: {
-                title: "Yours Truly & My Everything (2013–2014)",
-                img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80",
-                text: "Album debut 'Yours Truly' langsung melesat ke posisi puncak Billboard 200, membuktikan bahwa vokal empat oktaf miliknya adalah sebuah mahakarya. Kesuksesan ini dilanjutkan dengan album kedua 'My Everything' yang memuat lagu-lagu legendaris seperti 'Problem', 'Break Free', dan 'Love Me Harder', menjadikannya ikon pop dunia baru."
-            },
-            dangerousWoman: {
-                title: "Dangerous Woman & Sweetener (2016–2018)",
-                img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80",
-                text: "Era 'Dangerous Woman' menampilkan sisi vokal matang dan penuh kekuatan yang memukau. Di tahun 2018, Ariana merilis album 'Sweetener' yang penuh warna pastel dan kehangatan emosional, yang kemudian membawanya memenangkan penghargaan Grammy Award pertamanya."
-            },
-            eternalSunshine: {
-                title: "Positions & Eternal Sunshine (2019–2026)",
-                img: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80",
-                text: "Masa kejayaan streaming global dipecahkan melalui mahakarya 'thank u, next' dan album R&B romantis 'Positions'. Di tahun-tahun berikutnya, Ariana memperluas bakat seninya dengan membintangi film adaptasi musikal kolosal 'Wicked' serta merilis album penuh emosi 'eternal sunshine'."
+        // ==========================================
+        // 1. PRELOADER & TYPEWRITER HERO
+        // ==========================================
+        const heroQuote = "Sama seperti melodi Ariana Grande yang selalu menenangkan hati, senyummu adalah hal terindah yang selalu kutunggu setiap hari, Denaya. Selamat menjelajahi dunia kecil yang kubuat khusus untukmu.";
+        let charIndex = 0;
+
+        function startHeroTypewriter() {
+            const target = document.getElementById('typewriterHeroText');
+            if (!target) return;
+            target.textContent = '';
+            charIndex = 0;
+
+            function typeChar() {
+                if (charIndex < heroQuote.length) {
+                    target.textContent += heroQuote.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeChar, 28);
+                } else {
+                    target.classList.remove('typing-cursor');
+                }
             }
-        };
-
-        function openModal(eraKey) {
-            const data = eraDetails[eraKey];
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalImg').src = data.img;
-            document.getElementById('modalText').innerText = data.text;
-            document.getElementById('historyModal').classList.add('active');
+            typeChar();
         }
 
-        function closeModal() {
-            document.getElementById('historyModal').classList.remove('active');
+        function enterUniverse(event) {
+            const curtain = document.getElementById('openingCurtain');
+            curtain.classList.add('curtain-open');
+            triggerLoveBurst(event);
+            setTimeout(() => {
+                startHeroTypewriter();
+            }, 450);
         }
 
-        // CREATE BACKGROUND PARTICLES & SYMBOLS
-        const particlesContainer = document.getElementById('particles');
-        const symbols = ['✨', '🤍', '🌸', '⭐', '💖'];
-        for (let i = 0; i < 55; i++) {
-            const p = document.createElement('div');
-            p.classList.add('particle');
-            const isSymbol = Math.random() > 0.5;
-            if (isSymbol) {
-                p.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
-                p.style.background = 'transparent';
-                p.style.fontSize = (Math.random() * 16 + 10) + 'px';
-            } else {
-                p.style.width = Math.random() * 5 + 2 + 'px';
-                p.style.height = p.style.width;
+        // ==========================================
+        // 2. PARTIKEL AMBIENT, KURSOR SPARKLE & LOVE BURST
+        // ==========================================
+        function initAmbientParticles() {
+            const layer = document.getElementById('floatingAmbientLayer');
+            const icons = ['✦', '✧', '♡', '🫧', '♪', '☁️'];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('div');
+                el.textContent = icons[i % icons.length];
+                el.className = 'absolute text-pink-300/60 select-none animate-float-slow';
+                el.style.left = `${Math.random() * 96}%`;
+                el.style.top = `${Math.random() * 96}%`;
+                el.style.fontSize = `${Math.floor(Math.random() * 14) + 12}px`;
+                el.style.animationDelay = `${(Math.random() * 5).toFixed(1)}s`;
+                layer.appendChild(el);
             }
-            p.style.left = Math.random() * 100 + 'vw';
-            p.style.animationDuration = Math.random() * 7 + 4 + 's';
-            p.style.animationDelay = Math.random() * 6 + 's';
-            particlesContainer.appendChild(p);
         }
 
-        // CURSOR SPARKLE TRAIL EFFECT
-        document.addEventListener('mousemove', (e) => {
-            if (Math.random() > 0.25) {
-                const sparkle = document.createElement('div');
-                sparkle.classList.add('sparkle');
-                sparkle.innerHTML = ['✨', '🤍', '⭐', '🌸'][Math.floor(Math.random() * 4)];
-                sparkle.style.left = e.pageX + 'px';
-                sparkle.style.top = e.pageY + 'px';
-                document.body.appendChild(sparkle);
+        // Kilau mengikuti gerakan mouse / sentuhan
+        let lastSparkleTime = 0;
+        function spawnCursorSparkle(x, y) {
+            const now = Date.now();
+            if (now - lastSparkleTime < 55) return;
+            lastSparkleTime = now;
 
-                setTimeout(() => {
-                    sparkle.remove();
-                }, 900);
+            const sparkles = ['✦', '✧', '💖', '✨', '🌸'];
+            const sp = document.createElement('span');
+            sp.className = 'sparkle-particle text-pink-400 text-sm select-none';
+            sp.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+            sp.style.left = `${x}px`;
+            sp.style.top = `${y}px`;
+            document.body.appendChild(sp);
+
+            setTimeout(() => sp.remove(), 900);
+        }
+
+        window.addEventListener('mousemove', (e) => spawnCursorSparkle(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches[0]) spawnCursorSparkle(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        // Ledakan Cinta & Kelopak Bunga untuk Denaya
+        function triggerLoveBurst(event) {
+            const originX = event && event.clientX ? event.clientX : window.innerWidth / 2;
+            const originY = event && event.clientY ? event.clientY : window.innerHeight / 2;
+            const emojis = ['💖', '🌸', '✨', '🌙', '💜', '🫧', '🦋', '💕'];
+
+            for (let i = 0; i < 26; i++) {
+                const item = document.createElement('span');
+                item.className = 'love-burst-item text-xl sm:text-2xl select-none';
+                item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                item.style.left = `${originX}px`;
+                item.style.top = `${originY}px`;
+
+                const angle = (Math.PI * 2 * i) / 26 + (Math.random() * 0.4);
+                const distance = 90 + Math.random() * 210;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 60;
+                const rot = (Math.random() - 0.5) * 360;
+                const dur = (1.5 + Math.random() * 1.1).toFixed(2) + 's';
+
+                item.style.setProperty('--tx', `${tx}px`);
+                item.style.setProperty('--ty', `${ty}px`);
+                item.style.setProperty('--rot', `${rot}deg`);
+                item.style.setProperty('--dur', dur);
+
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 2600);
             }
-        });
-
-        // OPEN CURTAIN
-        function openWebsite() {
-            const curtain = document.getElementById('curtain');
-            curtain.classList.add('hide');
-            playMusic();
         }
 
-        // GALLERY FILTER FUNCTION WITH ANIMATION
+        // ==========================================
+        // 3. DATA PERJALANAN KARIER LENGKAP ARIANA GRANDE
+        // ==========================================
+        const journeyData = [
+            {
+                year: '2008 – 2012',
+                era: 'Broadway & Nickelodeon Beginnings',
+                badge: 'Where It All Started 🎭',
+                story: 'Perjalanan Ariana dimulai di panggung teater Broadway lewat musikal "13" pada tahun 2008. Namanya kemudian melambung di seluruh dunia sebagai Cat Valentine yang menggemaskan dalam serial Nickelodeon "Victorious" dan "Sam & Cat", di mana ia mulai mengunggah cover lagu Mariah Carey dan Whitney Houston yang memamerkan jangkauan vokal 4 oktafnya.',
+                funFact: 'Ariana mewarnai rambutnya menjadi merah terang setiap dua minggu sekali demi memerankan Cat Valentine!',
+                image: 'https://placehold.co/600x400/FCE7F3/831843?text=2008-2012:+Broadway+%26+Victorious'
+            },
+            {
+                year: '2013',
+                era: 'Yours Truly Era',
+                badge: 'Debut #1 Billboard 200 🎀',
+                story: 'Ariana resmi memulai karier musik solonya lewat album debut "Yours Truly". Dengan single hits "The Way" dan nuansa R&B pop klasik era 90-an, album ini langsung debut di posisi #1 Billboard 200 dan menjadikannya vokalis muda paling menjanjikan di industri musik.',
+                funFact: 'Judul awal album ini sebenarnya adalah "Daydreamin\'" sebelum akhirnya diubah menjadi "Yours Truly".',
+                image: 'https://placehold.co/600x400/FFE4E6/9F1239?text=2013:+Yours+Truly+Era'
+            },
+            {
+                year: '2014',
+                era: 'My Everything Era',
+                badge: 'Global Pop Sensation ✨',
+                story: 'Lewat album kedua "My Everything", Ariana menjelma menjadi superstar pop global. Deretan lagu raksasa seperti "Problem", "Break Free", "Bang Bang", dan "Love Me Harder" mendominasi radio dunia sekaligus mempopulerkan gaya kuncir kuda tinggi (high ponytail) yang ikonik.',
+                funFact: 'Ariana mencetak sejarah dengan menempatkan tiga lagu sekaligus di Top 10 Billboard Hot 100 di era ini.',
+                image: 'https://placehold.co/600x400/F3E8FF/6B21A8?text=2014:+My+Everything+Era'
+            },
+            {
+                year: '2016',
+                era: 'Dangerous Woman Era',
+                badge: 'Vocal Maturity & Confidence 🖤',
+                story: 'Menunjukkan sisi yang lebih dewasa dan berani, "Dangerous Woman" memadukan pop, R&B, dan dance-pop penuh tenaga. Lagu-lagu seperti "Into You" dan "Dangerous Woman" membuktikan kendali vokalnya yang luar biasa dan memberinya nominasi Grammy untuk Best Pop Vocal Album.',
+                funFact: 'Lagu "Into You" sering disebut oleh para kritikus musik sebagai salah satu lagu pop paling sempurna di dekade 2010-an.',
+                image: 'https://placehold.co/600x400/E9D5FF/4C1D95?text=2016:+Dangerous+Woman+Era'
+            },
+            {
+                year: '2018',
+                era: 'Sweetener Era',
+                badge: 'First Grammy Win & Healing ☁️',
+                story: 'Setelah melewati masa-masa sulit, Ariana merilis "Sweetener" sebagai simbol cahaya, penyembuhan, dan harapan. Diproduseri bersama Pharrell Williams dan Max Martin, lagu "no tears left to cry" dan "God is a woman" mengantarkannya meraih piala Grammy pertamanya.',
+                funFact: 'Sampul album dan judul lagu di era Sweetener banyak ditulis terbalik (upside-down) sebagai simbol cara baru melihat dunia.',
+                image: 'https://placehold.co/600x400/FEF3C7/92400E?text=2018:+Sweetener+Era'
+            },
+            {
+                year: '2019',
+                era: 'thank u, next Era',
+                badge: 'Historic Billboard Record 💍',
+                story: 'Hanya berselang enam bulan dari Sweetener, Ariana merilis album paling jujur dan bersejarah: "thank u, next". Ia memecahkan rekor legendaris dengan menguasai posisi #1 ("7 rings"), #2 ("break up with your girlfriend"), dan #3 ("thank u, next") di Billboard Hot 100 secara bersamaan—rekor yang terakhir kali dicapai The Beatles pada 1964.',
+                funFact: 'Lagu "thank u, next" ditulis dan direkam sebagai bentuk rasa syukur dan mencintai diri sendiri.',
+                image: 'https://placehold.co/600x400/FBCFE8/9D174D?text=2019:+thank+u,+next+Era'
+            },
+            {
+                year: '2020',
+                era: 'Positions Era',
+                badge: 'Romantic R&B & Orchestral Strings 🎻',
+                story: 'Di era "Positions", Ariana menghadirkan nuansa R&B lembut yang dipadukan dengan petikan biola orkestra yang romantis. Album ini melahirkan lagu "positions" dan balada cinta abadi "pov"—sebuah lagu tentang keinginan untuk mencintai diri sendiri seindah pasangan kita mencintai kita.',
+                funFact: 'Lagu "pov" menjadi salah satu lagu paling romantis yang sangat cocok didedikasikan untuk Denaya!',
+                image: 'https://placehold.co/600x400/DCFCE7/166534?text=2020:+Positions+Era'
+            },
+            {
+                year: '2024 – Present',
+                era: 'Eternal Sunshine & Wicked Era',
+                badge: 'Childhood Dream Come True 🫧☀️',
+                story: 'Ariana kembali memukau dunia lewat album ketujuh "eternal sunshine" dengan hits emosional "we can\'t be friends", sekaligus mewujudkan impian masa kecilnya memerankan Glinda the Good dalam film musikal "Wicked" yang mengantarkannya meraih nominasi Oscar.',
+                funFact: 'Sejak usia 10 tahun, Ariana sudah bermimpi memerankan Glinda di panggung maupun layar lebar.',
+                image: 'https://placehold.co/600x400/FFE4E6/BE123C?text=2024-Present:+Eternal+Sunshine+%26+Wicked'
+            }
+        ];
+
+        function renderTimeline() {
+            const container = document.getElementById('timelineContainer');
+            container.innerHTML = journeyData.map((item, idx) => {
+                const isEven = idx % 2 === 0;
+                return `
+                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 ${isEven ? '' : 'md:flex-row-reverse'}">
+                        <!-- Titik Bulan/Bintang Tengah -->
+                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white border-4 border-pink-400 shadow-lg items-center justify-center text-base z-10 animate-pulse">
+                            🌙
+                        </div>
+
+                        <!-- Kartu Era (Setengah Lebar di Desktop) -->
+                        <div class="w-full md:w-[46%] ${isEven ? 'reveal-left' : 'reveal-right'}">
+                            <div class="tilt-card glass-card shimmer-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl">
+                                <div class="relative h-52 overflow-hidden bg-pink-50">
+                                    <img src="${item.image}" alt="${item.era}" 
+                                         onerror="this.src='https://placehold.co/600x400/FCE7F3/2E1042?text=${encodeURIComponent(item.era)}'"
+                                         class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                                    <div class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-plum/85 backdrop-blur-sm text-white text-xs font-bold">
+                                        ${item.year}
+                                    </div>
+                                    <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/90 text-pink-600 text-[11px] font-semibold shadow-sm">
+                                        ${item.badge}
+                                    </div>
+                                </div>
+
+                                <div class="p-6 sm:p-7">
+                                    <h3 class="font-serif text-2xl font-bold text-plum mb-2">${item.era}</h3>
+                                    <p class="text-plumSoft text-xs sm:text-sm leading-relaxed mb-4">
+                                        ${item.story}
+                                    </p>
+                                    <div class="p-3.5 rounded-2xl bg-pink-50/90 border border-pink-100 text-xs text-plumSoft flex items-start gap-2.5">
+                                        <span class="text-pink-500 text-sm">✨</span>
+                                        <div>
+                                            <strong class="text-plum">Fun Fact:</strong> ${item.funFact}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spacer Keseimbangan untuk Desktop -->
+                        <div class="hidden md:block md:w-[46%]"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Garis Progres Timeline saat Scroll
+        function updateTimelineProgress() {
+            const section = document.getElementById('journey');
+            const line = document.getElementById('timelineProgressLine');
+            if (!section || !line) return;
+
+            const rect = section.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            const totalScrollable = rect.height - windowHeight * 0.4;
+            const scrolled = windowHeight * 0.55 - rect.top;
+
+            let percent = (scrolled / totalScrollable) * 100;
+            percent = Math.max(0, Math.min(100, percent));
+            line.style.height = `${percent}%`;
+        }
+
+        // ==========================================
+        // 4. GALERI INTERAKTIF & LIGHTBOX
+        // ==========================================
+        const galleryItems = [
+            {
+                id: 0,
+                category: 'eras',
+                era: 'Sweetener World Tour',
+                title: 'Singing Beneath the Moon',
+                story: 'Momen magis saat Ariana tampil di bawah instalasi bulan raksasa bercahaya di atas panggung tur dunianya.',
+                denayaNote: 'Setiap kali melihat bulan, aku selalu ingat kamu, Denaya 🌙',
+                image: 'https://placehold.co/600x700/E9D5FF/3B1E4A?text=Sweetener+Moon+Stage'
+            },
+            {
+                id: 1,
+                category: 'stage',
+                era: 'Grammys Red Carpet',
+                title: 'The Iconic Cloud Dress',
+                story: 'Gaun tulle abu-abu berlapis raksasa yang mencuri perhatian seluruh dunia di karpet merah Grammy Awards.',
+                denayaNote: 'Elegan dan memukau, persis seperti pesona kamu di mataku ✨',
+                image: 'https://placehold.co/600x700/FCE7F3/831843?text=Grammys+Cloud+Gown'
+            },
+            {
+                id: 2,
+                category: 'aesthetic',
+                era: 'Wicked: Glinda',
+                title: 'Pastel Pink Perfection',
+                story: 'Pesona bak putri negeri dongeng dalam balutan gaun pink berkilau saat menghidupkan karakter Glinda.',
+                denayaNote: 'Warna pink lembut yang selalu bikin hati adem saat melihatnya 🌸',
+                image: 'https://placehold.co/600x700/FBCFE8/9D174D?text=Glinda+Pastel+Pink'
+            },
+            {
+                id: 3,
+                category: 'eras',
+                era: 'eternal sunshine',
+                title: 'Warmth & Memories',
+                story: 'Estetika hangat dari era album ketujuh Ariana yang bercerita tentang ketulusan cinta dan kenangan indah.',
+                denayaNote: 'Kenangan terindahku adalah setiap detik yang kuhabiskan bersamamu, Denaya ☀️',
+                image: 'https://placehold.co/600x700/FFE4E6/881337?text=eternal+sunshine+Era'
+            },
+            {
+                id: 4,
+                category: 'stage',
+                era: 'One Love Manchester',
+                title: 'Light in the Darkness',
+                story: 'Konser amal bersejarah yang membuktikan bahwa cinta dan musik jauh lebih kuat dari rasa takut.',
+                denayaNote: 'Kamu selalu jadi cahaya di setiap hariku, Denaya 💖',
+                image: 'https://placehold.co/600x700/DDD6FE/4C1D95?text=One+Love+Manchester'
+            },
+            {
+                id: 5,
+                category: 'aesthetic',
+                era: 'Positions Orchestra',
+                title: 'Soft Strings & Romance',
+                story: 'Visual lembut bergaya klasik tahun 60-an dengan balutan pita rambut dan alunan musik orkestra romantis.',
+                denayaNote: 'Lagu "pov" di era ini selalu mengingatkan aku betapa beruntungnya aku punya kamu 🎻',
+                image: 'https://placehold.co/600x700/F5D0FE/701A75?text=Positions+Aesthetic'
+            }
+        ];
+
+        let currentLightboxIndex = 0;
+        let currentFilteredGallery = [...galleryItems];
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('galleryGrid');
+            currentFilteredGallery = filter === 'all'
+                ? galleryItems
+                : galleryItems.filter(item => item.category === filter);
+
+            grid.innerHTML = currentFilteredGallery.map((item, index) => `
+                <div onclick="openLightboxModal(${index})" class="tilt-card glass-card shimmer-card rounded-3xl overflow-hidden cursor-pointer group shadow-md hover:shadow-2xl">
+                    <div class="relative h-72 overflow-hidden bg-pink-50">
+                        <img src="${item.image}" alt="${item.title}"
+                             onerror="this.src='https://placehold.co/600x700/FCE7F3/2E1042?text=${encodeURIComponent(item.title)}'"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-plum/75 via-plum/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                            <span class="text-white text-xs font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-expand text-pink-300"></i> Klik untuk buka detail & pesan
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-500">${item.era}</span>
+                        <h3 class="font-serif text-xl font-bold text-plum mt-0.5">${item.title}</h3>
+                        <p class="text-xs text-plumSoft mt-1.5 line-clamp-2 leading-relaxed">${item.story}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            attachTiltEffects();
+        }
+
         function filterGallery(category) {
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-white/85', 'text-plum');
+                    btn.classList.add('bg-plum', 'text-white', 'shadow-md');
+                } else {
+                    btn.classList.add('bg-white/85', 'text-plum');
+                    btn.classList.remove('bg-plum', 'text-white', 'shadow-md');
+                }
+            });
+            renderGallery(category);
+        }
 
-            const items = document.querySelectorAll('.gallery-item');
-            items.forEach(item => {
-                item.style.transform = 'scale(0.8)';
-                item.style.opacity = '0';
-                setTimeout(() => {
-                    if (category === 'all' || item.dataset.category === category) {
-                        item.style.display = 'block';
-                        setTimeout(() => {
-                            item.style.transform = 'scale(1)';
-                            item.style.opacity = '1';
-                        }, 50);
-                    } else {
-                        item.style.display = 'none';
-                    }
-                }, 200);
+        function openLightboxModal(filteredIndex) {
+            currentLightboxIndex = filteredIndex;
+            updateLightboxContent();
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function updateLightboxContent() {
+            const item = currentFilteredGallery[currentLightboxIndex];
+            if (!item) return;
+            document.getElementById('lbImage').src = item.image;
+            document.getElementById('lbEra').textContent = item.era;
+            document.getElementById('lbTitle').textContent = item.title;
+            document.getElementById('lbStory').textContent = item.story;
+            document.getElementById('lbDenayaNote').textContent = item.denayaNote;
+        }
+
+        function navigateLightbox(step) {
+            currentLightboxIndex = (currentLightboxIndex + step + currentFilteredGallery.length) % currentFilteredGallery.length;
+            updateLightboxContent();
+        }
+
+        function closeLightboxModal(e) {
+            if (!e || e.target.id === 'lightboxModal') {
+                document.getElementById('lightboxModal').classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 5. PEMUTAR MUSIK VINIL (WEB AUDIO API SYNTH)
+        // ==========================================
+        const playlist = [
+            {
+                title: "pov (For Denaya)",
+                subtitle: "Positions Era • 2020",
+                eraShort: "Positions",
+                duration: "3:21",
+                durationSec: 201,
+                message: "\"Aku ingin mencintaimu seindah cara kamu membuat duniaku terasa begitu hangat, Denaya.\"",
+                chords: [
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [220.00, 261.63, 329.63, 392.00], // Am7
+                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+                    [196.00, 246.94, 293.66, 349.23]  // G7
+                ]
+            },
+            {
+                title: "Moonlight",
+                subtitle: "Dangerous Woman Era • 2016",
+                eraShort: "Moonlight",
+                duration: "3:22",
+                durationSec: 202,
+                message: "\"Kamu adalah 'Moonlight'-ku, Denaya—selalu bersinar lembut di setiap malamku.\"",
+                chords: [
+                    [293.66, 349.23, 440.00, 523.25], // Dm7
+                    [196.00, 246.94, 293.66, 392.00], // G6
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [220.00, 261.63, 329.63, 440.00]  // Am
+                ]
+            },
+            {
+                title: "we can't be friends",
+                subtitle: "eternal sunshine Era • 2024",
+                eraShort: "eternal sunshine",
+                duration: "3:48",
+                durationSec: 228,
+                message: "\"Melodi synth-pop hangat untuk menemani hari-hari manis Denaya.\"",
+                chords: [
+                    [349.23, 440.00, 523.25, 659.25], // Fmaj7
+                    [392.00, 493.88, 587.33, 659.25], // G6
+                    [440.00, 523.25, 659.25, 783.99], // Am7
+                    [329.63, 392.00, 493.88, 587.33]  // Em7
+                ]
+            },
+            {
+                title: "Into You",
+                subtitle: "Dangerous Woman Era • 2016",
+                eraShort: "Into You",
+                duration: "4:04",
+                durationSec: 244,
+                message: "\"Setiap detik bersamamu selalu bikin hatiku berdebar lebih indah, Denaya.\"",
+                chords: [
+                    [246.94, 293.66, 369.99, 440.00], // Bm7
+                    [196.00, 246.94, 293.66, 369.99], // Gmaj7
+                    [293.66, 369.99, 440.00, 554.37], // Dmaj7
+                    [220.00, 277.18, 329.63, 415.30]  // Amaj7
+                ]
+            },
+            {
+                title: "no tears left to cry",
+                subtitle: "Sweetener Era • 2018",
+                eraShort: "Sweetener",
+                duration: "3:25",
+                durationSec: 205,
+                message: "\"Semoga harimu selalu penuh senyum dan kebahagiaan tanpa batas, Denaya!\"",
+                chords: [
+                    [220.00, 261.63, 329.63, 392.00], // Am7
+                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [196.00, 246.94, 293.66, 392.00]  // G
+                ]
+            }
+        ];
+
+        let currentTrackIdx = 0;
+        let isMusicPlaying = false;
+        let audioContext = null;
+        let chordTimer = null;
+        let progressTimer = null;
+        let specTimer = null;
+        let elapsedSeconds = 0;
+        let chordStep = 0;
+
+        function renderTracklist() {
+            const container = document.getElementById('tracklistContainer');
+            container.innerHTML = playlist.map((track, idx) => {
+                const active = idx === currentTrackIdx;
+                return `
+                    <div onclick="selectTrack(${idx})"
+                         class="p-4 rounded-2xl cursor-pointer transition-all flex items-center justify-between ${
+                             active
+                             ? 'bg-gradient-to-r from-pink-100 via-purple-100 to-pink-50 border border-pink-300 shadow-sm scale-[1.01]'
+                             : 'bg-white/75 hover:bg-white border border-pink-100/60'
+                         }">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold shadow-sm ${
+                                active ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white' : 'bg-pink-100 text-pink-600'
+                            }">
+                                ${active && isMusicPlaying ? '<i class="fa-solid fa-volume-high animate-pulse"></i>' : idx + 1}
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-sm text-plum">${track.title}</h5>
+                                <p class="text-[11px] text-plumSoft">${track.subtitle}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold text-plumSoft">${track.duration}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatSeconds(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function updatePlayerDisplay() {
+            const track = playlist[currentTrackIdx];
+            document.getElementById('playerTitle').textContent = track.title;
+            document.getElementById('playerSubtitle').textContent = track.subtitle;
+            document.getElementById('playerMessage').textContent = track.message;
+            document.getElementById('vinylCenterEra').textContent = track.eraShort;
+            document.getElementById('totalTimeLabel').textContent = track.duration;
+            document.getElementById('currentTimeLabel').textContent = formatSeconds(elapsedSeconds);
+
+            const pct = Math.min(100, (elapsedSeconds / track.durationSec) * 100);
+            document.getElementById('songProgressBar').style.width = `${pct}%`;
+
+            const disc = document.getElementById('vinylDisc');
+            const arm = document.getElementById('vinylTonearm');
+            const icon = document.getElementById('mainPlayIcon');
+
+            if (isMusicPlaying) {
+                disc.classList.remove('vinyl-paused');
+                arm.classList.add('tonearm-playing');
+                icon.classList.remove('fa-play', 'ml-0.5');
+                icon.classList.add('fa-pause');
+            } else {
+                disc.classList.add('vinyl-paused');
+                arm.classList.remove('tonearm-playing');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play', 'ml-0.5');
+            }
+
+            renderTracklist();
+        }
+
+        // Sintesis Akor Elektrik Piano / Music Box Lembut
+        function playDreamyChord(freqs) {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            const now = audioContext.currentTime;
+            freqs.forEach((freq, idx) => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+
+                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.08 + 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.8);
+
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+
+                osc.start(now + idx * 0.08);
+                osc.stop(now + idx * 0.08 + 1.85);
             });
         }
 
-        // WEB AUDIO API SYNTHESIZER (MELODY)
-        let audioCtx = null;
-        let isPlaying = false;
-        let timer = null;
+        function startMusicEngine() {
+            stopMusicEngine();
+            const track = playlist[currentTrackIdx];
+            chordStep = 0;
 
-        function playMelodyNote() {
-            if (!isPlaying) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77];
-                const note = notes[Math.floor(Math.random() * notes.length)];
-                
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(note, audioCtx.currentTime);
-                
-                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
-                
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                
-                osc.start();
-                osc.stop(audioCtx.currentTime + 1.2);
-            } catch (e) {
-                console.log(e);
-            }
+            playDreamyChord(track.chords[0]);
+
+            chordTimer = setInterval(() => {
+                chordStep = (chordStep + 1) % track.chords.length;
+                playDreamyChord(track.chords[chordStep]);
+            }, 1900);
+
+            progressTimer = setInterval(() => {
+                elapsedSeconds++;
+                if (elapsedSeconds >= track.durationSec) {
+                    nextTrack();
+                } else {
+                    document.getElementById('currentTimeLabel').textContent = formatSeconds(elapsedSeconds);
+                    const pct = (elapsedSeconds / track.durationSec) * 100;
+                    document.getElementById('songProgressBar').style.width = `${pct}%`;
+                }
+            }, 1000);
+
+            const bars = document.querySelectorAll('.spec-bar');
+            specTimer = setInterval(() => {
+                bars.forEach(bar => {
+                    const h = Math.floor(Math.random() * 28) + 8;
+                    bar.style.height = `${h}px`;
+                });
+            }, 170);
         }
 
-        function toggleMusic() {
-            const vinyl = document.getElementById('vinyl');
-            const playIcon = document.getElementById('playIcon');
+        function stopMusicEngine() {
+            if (chordTimer) clearInterval(chordTimer);
+            if (progressTimer) clearInterval(progressTimer);
+            if (specTimer) clearInterval(specTimer);
+            document.querySelectorAll('.spec-bar').forEach(bar => bar.style.height = '8px');
+        }
 
-            isPlaying = !isPlaying;
-            if (isPlaying) {
-                vinyl.classList.add('playing');
-                playIcon.className = 'fa-solid fa-pause';
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                timer = setInterval(playMelodyNote, 800);
+        function toggleMusicPlay() {
+            isMusicPlaying = !isMusicPlaying;
+            if (isMusicPlaying) {
+                startMusicEngine();
             } else {
-                vinyl.classList.remove('playing');
-                playIcon.className = 'fa-solid fa-play';
-                clearInterval(timer);
+                stopMusicEngine();
+            }
+            updatePlayerDisplay();
+        }
+
+        function selectTrack(idx) {
+            currentTrackIdx = idx;
+            elapsedSeconds = 0;
+            isMusicPlaying = true;
+            startMusicEngine();
+            updatePlayerDisplay();
+        }
+
+        function nextTrack() {
+            currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
+            elapsedSeconds = 0;
+            if (isMusicPlaying) startMusicEngine();
+            updatePlayerDisplay();
+        }
+
+        function prevTrack() {
+            currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
+            elapsedSeconds = 0;
+            if (isMusicPlaying) startMusicEngine();
+            updatePlayerDisplay();
+        }
+
+        // ==========================================
+        // 6. MODAL SURAT CINTA, 3D TILT & SCROLL OBSERVER
+        // ==========================================
+        function openLoveLetterModal() {
+            document.getElementById('loveLetterModal').classList.remove('hidden');
+        }
+
+        function closeLoveLetterModal(e) {
+            if (!e || e.target.id === 'loveLetterModal') {
+                document.getElementById('loveLetterModal').classList.add('hidden');
             }
         }
 
-        function playMusic() {
-            if (!isPlaying) {
-                toggleMusic();
-            }
+        function attachTiltEffects() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
         }
 
-        // LOVE SHOWER EXPLOSION EFFECT
-        function triggerLoveShower() {
-            for (let i = 0; i < 30; i++) {
-                const heart = document.createElement('div');
-                heart.innerHTML = ['🤍', '💖', '✨', '🌸', '⭐'][Math.floor(Math.random() * 5)];
-                heart.style.position = 'fixed';
-                heart.style.left = (window.innerWidth / 2 + (Math.random() * 350 - 175)) + 'px';
-                heart.style.top = window.innerHeight + 'px';
-                heart.style.fontSize = (Math.random() * 26 + 18) + 'px';
-                heart.style.transition = 'all 1.6s cubic-bezier(0.1, 1, 0.1, 1)';
-                heart.style.zIndex = '9998';
-                document.body.appendChild(heart);
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.14 });
 
-                setTimeout(() => {
-                    heart.style.transform = `translate(${(Math.random() * 450 - 225)}px, ${-(window.innerHeight + Math.random() * 250)}px) rotate(${Math.random() * 360}deg)`;
-                    heart.style.opacity = '0';
-                }, 50);
-
-                setTimeout(() => {
-                    heart.remove();
-                }, 1700);
-            }
+            document.querySelectorAll('.reveal-item, .reveal-left, .reveal-right').forEach(el => {
+                observer.observe(el);
+            });
         }
+
+        // Inisialisasi Semua Fitur saat Halaman Siap
+        window.addEventListener('DOMContentLoaded', () => {
+            initAmbientParticles();
+            renderTimeline();
+            renderGallery('all');
+            updatePlayerDisplay();
+            attachTiltEffects();
+            initScrollReveal();
+            window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+        });
     </script>
 </body>
 </html>
