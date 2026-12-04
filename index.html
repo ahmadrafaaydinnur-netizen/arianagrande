@@ -90,25 +90,78 @@
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
         }
-        /* Envelope Opening Animation Keyframes */
+        
+        /* Envelope & Letter Styling Fixes */
         .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 240px;
+            cursor: pointer;
             perspective: 1000px;
+            margin: 0 auto;
+        }
+        .envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 160px;
+            background: linear-gradient(135deg, #2b1d42 0%, #181224 100%);
+            border: 2px solid rgba(216, 180, 254, 0.35);
+            border-radius: 0 0 20px 20px;
+            z-index: 20;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
         .envelope-flap {
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: #382754;
+            border-top: 2px solid rgba(216, 180, 254, 0.4);
+            border-left: 2px solid rgba(216, 180, 254, 0.4);
+            border-right: 2px solid rgba(216, 180, 254, 0.4);
+            border-radius: 20px 20px 0 0;
             transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 30;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+        .envelope-letter {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: 20px;
+            height: 200px;
+            background: linear-gradient(135deg, #281e3a 0%, #1e172b 100%);
+            border: 1px solid rgba(249, 168, 212, 0.4);
+            border-radius: 16px;
+            padding: 20px;
+            z-index: 10;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s, opacity 0.5s ease 0.2s;
+            transform: translateY(0) scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
         }
         .envelope-open .envelope-flap {
             transform: rotateX(180deg);
-            z-index: 10;
-        }
-        .envelope-letter {
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, opacity 0.5s ease 0.3s;
+            z-index: 5;
         }
         .envelope-open .envelope-letter {
-            transform: translateY(-90px) scale(1.02);
-            z-index: 20;
+            transform: translateY(-115px) scale(1.02);
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 25;
         }
+
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -123,7 +176,7 @@
 </head>
 <body class="min-h-screen relative selection:bg-pink-300 selection:text-purple-950 pb-20">
 
-    <!-- Background Decorative Dreamy Clouds & Sparkles -->
+    <!-- Background Decorative Clouds & Sparkles -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div class="absolute top-10 left-[-5%] w-72 h-72 bg-purple-600/20 rounded-full blur-3xl animate-pulse-glow"></div>
         <div class="absolute bottom-10 right-[-5%] w-80 h-80 bg-pink-500/15 rounded-full blur-3xl animate-pulse-glow"></div>
@@ -323,16 +376,37 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h3 class="font-serif text-2xl font-bold text-pink-200 flex items-center gap-2">
-                        <span>🖤💜</span> Ariana &amp; Kuromi World Gallery
+                        <span>🖤💜</span> Ariana Grande Story &amp; Fan Gallery
                     </h3>
                     <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
-                        Koleksi spesial idola &amp; karakter favorit Denaya dengan gaya postingan IG.
+                        Perjalanan karier Ariana Grande &amp; Kuromi kesukaan Denaya, lengkap dengan galeri foto interaktif.
                     </p>
                 </div>
                 <label class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-                    <span>➕ Buat Postingan IG Idola</span>
+                    <span>➕ Tambah Cerita / Foto Idola</span>
                     <input type="file" id="popGalleryInput" accept="image/*" class="hidden" onchange="initPhotoUpload(event, 'pop')">
                 </label>
+            </div>
+
+            <!-- Ariana Grande & Kuromi Story Timeline Storyboard -->
+            <div class="mb-8 bg-kuromi-dark/50 p-4 sm:p-6 rounded-2xl border border-pink-300/20">
+                <h4 class="font-serif text-lg font-bold text-pink-200 mb-3 flex items-center gap-2">
+                    <span>✨</span> The Ariana Grande &amp; Kuromi Chronicles
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-purple-100/90">
+                    <div class="p-3.5 rounded-xl bg-kuromi-darker/80 border border-purple-300/20">
+                        <span class="text-pink-300 font-bold block mb-1">☁️ Sweetener &amp; Positions Era</span>
+                        <p class="text-purple-200/80">Album penuh warna pastel dan vokal angelic yang merepresentasikan vibe lembut dan elegan kesukaan Denaya.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-kuromi-darker/80 border border-purple-300/20">
+                        <span class="text-pink-300 font-bold block mb-1">🖤 Kuromi Rebel Spirit</span>
+                        <p class="text-purple-200/80">Karakter Sanrio paling ikonik dengan topi tengkorak hitam dan kepribadian manis tapi tangguh, pas banget buat Denaya di usia 18!</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-kuromi-darker/80 border border-purple-300/20">
+                        <span class="text-pink-300 font-bold block mb-1">🎵 Eternal Sunshine</span>
+                        <p class="text-purple-200/80">Musik magis yang selalu menemani hari-hari indah Denaya dalam menyongsong masa depan yang cerah.</p>
+                    </div>
+                </div>
             </div>
 
             <div id="popGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -340,7 +414,7 @@
             </div>
             
             <div id="emptyPopGalleryMsg" class="hidden text-center py-10 text-purple-300/60 text-sm">
-                Belum ada foto Ariana Grande atau Kuromi. Yuk tambahkan foto favorit Denaya di sini!
+                Belum ada cerita atau foto Ariana Grande / Kuromi. Yuk tambahkan momen idola favorit Denaya di sini!
             </div>
         </section>
 
@@ -395,33 +469,31 @@
             </div>
 
             <!-- Envelope Wrapper -->
-            <div class="flex justify-center py-4">
-                <div id="envelopeWrapper" class="envelope-container relative w-full max-w-sm h-64 cursor-pointer select-none" onclick="openEnvelope()">
+            <div class="flex justify-center py-6">
+                <div id="envelopeWrapper" class="envelope-container" onclick="openEnvelope()">
                     
-                    <!-- Envelope Base Pocket -->
-                    <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-purple-900 to-kuromi-dark rounded-b-2xl border-2 border-purple-300/40 shadow-2xl z-20 flex items-center justify-center">
-                        <div class="text-center px-4">
-                            <span class="text-2xl">🖤💜</span>
-                            <p class="text-xs font-bold text-pink-200 mt-1 uppercase tracking-wider">To: Denaya Hana Almira</p>
-                            <p class="text-[10px] text-purple-300/70 mt-0.5">Klik untuk Buka Amplop ✨</p>
-                        </div>
-                    </div>
-
                     <!-- Envelope Flap (Top triangle) -->
-                    <div id="envelopeFlap" class="envelope-flap absolute top-0 inset-x-0 h-32 bg-purple-950 border-t-2 border-l-2 border-r-2 border-purple-300/40 rounded-t-2xl z-30" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                    <div id="envelopeFlap" class="envelope-flap"></div>
 
                     <!-- Sliding Letter Card inside Envelope -->
-                    <div id="envelopeLetter" class="envelope-letter absolute inset-x-4 top-6 h-52 bg-gradient-to-br from-[#241c35] to-[#1b1725] rounded-2xl border border-pink-300/40 p-5 shadow-2xl z-10 opacity-0 overflow-y-auto">
+                    <div id="envelopeLetter" class="envelope-letter">
                         <div class="flex justify-between items-center mb-2 border-b border-purple-300/20 pb-2">
                             <span class="font-serif font-bold text-pink-200 text-sm">Sweet 18th Letter</span>
-                            <button onclick="event.stopPropagation(); closeEnvelope();" class="text-xs text-purple-300 hover:text-white px-2 py-0.5 rounded bg-purple-900/60 cursor-pointer">Tutup Kembali</button>
+                            <button onclick="event.stopPropagation(); closeEnvelope();" class="text-xs text-purple-300 hover:text-white px-2.5 py-1 rounded bg-purple-900/80 cursor-pointer">Tutup Kembali</button>
                         </div>
-                        <div class="space-y-2 text-xs sm:text-sm text-purple-100/90 leading-relaxed font-sans">
+                        <div class="space-y-2 text-xs sm:text-sm text-purple-100/95 leading-relaxed font-sans">
                             <p class="font-serif text-base text-pink-200 font-semibold">Hai, Denaya Hana Almira! 🌙✨</p>
                             <p>Selamat ulang tahun yang ke-18! Tanggal 5 Desember 2008 adalah hari yang sangat spesial karena dunia kedatangan seseorang yang kini menjadi belahan hati terindah dalam hidupku.</p>
                             <p>Semoga di usia 18 ini semua impianmu tercapai, kuliah/sekolahmu lancar, dan kamu selalu bahagia. Tetap jadi diri sendiri yang punya aura keren seperti Kuromi dan senyum manis selembut lagu-lagu Ariana Grande.</p>
                             <p class="pt-2 font-semibold text-pink-300 text-right">&mdash; Forever yours &bull; Happy 18th Birthday! 💜</p>
                         </div>
+                    </div>
+
+                    <!-- Envelope Pocket (Base) -->
+                    <div class="envelope-pocket">
+                        <span class="text-2xl">🖤💜</span>
+                        <p class="text-xs font-bold text-pink-200 mt-1 uppercase tracking-wider">To: Denaya Hana Almira</p>
+                        <p class="text-[10px] text-purple-300/70 mt-0.5">Klik untuk Buka Amplop ✨</p>
                     </div>
 
                 </div>
@@ -442,7 +514,7 @@
             
             <!-- IG Mockup Container -->
             <div id="igPostMockup" class="mb-4 rounded-2xl overflow-hidden bg-kuromi-darker border border-purple-300/30 shadow-inner relative">
-                <!-- IG Header Header -->
+                <!-- IG Header -->
                 <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/80 border-b border-purple-300/20">
                     <div class="flex items-center gap-2">
                         <div class="w-6 h-6 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">D</div>
@@ -599,9 +671,9 @@
 
         function getStoredPhotos() {
             try {
-                const stored = localStorage.getItem('denaya_photos_18');
+                const stored = localStorage.getItem('denaya_personal_photos');
                 if (!stored) {
-                    localStorage.setItem('denaya_photos_18', JSON.stringify(defaultPhotos));
+                    localStorage.setItem('denaya_personal_photos', JSON.stringify(defaultPhotos));
                     return defaultPhotos;
                 }
                 return JSON.parse(stored);
@@ -612,9 +684,9 @@
 
         function getStoredPopPhotos() {
             try {
-                const stored = localStorage.getItem('denaya_pop_photos_18');
+                const stored = localStorage.getItem('denaya_idols_photos');
                 if (!stored) {
-                    localStorage.setItem('denaya_pop_photos_18', JSON.stringify(defaultPopPhotos));
+                    localStorage.setItem('denaya_idols_photos', JSON.stringify(defaultPopPhotos));
                     return defaultPopPhotos;
                 }
                 return JSON.parse(stored);
@@ -753,7 +825,7 @@
                     overlayText: overlayText
                 });
                 try {
-                    localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
+                    localStorage.setItem('denaya_personal_photos', JSON.stringify(photos));
                 } catch (e) {
                     alert('Ukuran file foto terlalu besar untuk penyimpanan browser. Coba gunakan foto berukuran lebih kecil ya!');
                 }
@@ -767,7 +839,7 @@
                     overlayText: overlayText
                 });
                 try {
-                    localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
+                    localStorage.setItem('denaya_idols_photos', JSON.stringify(photos));
                 } catch (e) {
                     alert('Ukuran file foto terlalu besar untuk penyimpanan browser. Coba gunakan foto berukuran lebih kecil ya!');
                 }
@@ -782,11 +854,11 @@
             if (!confirm('Hapus postingan ini?')) return;
             if (type === 'personal') {
                 let photos = getStoredPhotos().filter(p => p.id !== id);
-                localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
+                localStorage.setItem('denaya_personal_photos', JSON.stringify(photos));
                 renderGallery();
             } else {
                 let photos = getStoredPopPhotos().filter(p => p.id !== id);
-                localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
+                localStorage.setItem('denaya_idols_photos', JSON.stringify(photos));
                 renderPopGallery();
             }
         }
@@ -806,9 +878,9 @@
 
         function getStoredWishes() {
             try {
-                const stored = localStorage.getItem('denaya_wishes_18');
+                const stored = localStorage.getItem('denaya_wishes');
                 if (!stored) {
-                    localStorage.setItem('denaya_wishes_18', JSON.stringify(defaultWishes));
+                    localStorage.setItem('denaya_wishes', JSON.stringify(defaultWishes));
                     return defaultWishes;
                 }
                 return JSON.parse(stored);
@@ -865,7 +937,7 @@
                 message,
                 date: currentDate
             });
-            localStorage.setItem('denaya_wishes_18', JSON.stringify(wishes));
+            localStorage.setItem('denaya_wishes', JSON.stringify(wishes));
 
             document.getElementById('wishName').value = '';
             document.getElementById('wishTitle').value = '';
@@ -877,7 +949,7 @@
 
         function deleteWish(id) {
             let wishes = getStoredWishes().filter(w => w.id !== id);
-            localStorage.setItem('denaya_wishes_18', JSON.stringify(wishes));
+            localStorage.setItem('denaya_wishes', JSON.stringify(wishes));
             renderWishes();
         }
 
@@ -977,7 +1049,6 @@
                 vinyl.classList.remove('animate-spin-slow');
                 playIcon.textContent = '▶';
                 playText.textContent = 'Play "About You" Melody';
-                statusTest = 'Musik dijeda ✨';
                 statusText.textContent = 'Musik dijeda ✨';
                 clearInterval(chordInterval);
             }
