@@ -1,1065 +1,1082 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy 18th Birthday, Denaya Hana Almira! 🖤💜</title>
+    <title>Happy Birthday, Denaya! ✨</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Quicksand & Playfair Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Quicksand', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
                     colors: {
-                        kuromi: {
-                            dark: '#1b1725',
-                            darker: '#120e1a',
-                            purple: '#9d7cd8',
-                            lavender: '#d8b4fe',
-                            pink: '#f9a8d4',
-                            soft: '#f5f0ff',
+                        chrome: {
+                            50: '#f6f6f6',
+                            100: '#e7e7e7',
+                            200: '#d1d1d1',
+                            300: '#b0b0b0',
+                            400: '#888888',
+                            500: '#6d6d6d',
+                            600: '#535353',
+                            700: '#3f3f3f',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#0a0a0a',
+                        },
+                        ariana: {
+                            pink: '#ffd1dc',
+                            lavender: '#e6e6fa',
+                            cream: '#fffdd0',
+                            soft: '#fdf2f4',
+                            rose: '#f4c2c2',
                         }
                     },
+                    fontFamily: {
+                        gothic: ['Cinzel', 'serif'],
+                        handwriting: ['Caveat', 'cursive'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
                     animation: {
-                        'spin-slow': 'spin 8s linear infinite',
-                        'float': 'float 4s ease-in-out infinite',
-                        'float-delayed': 'float 5s ease-in-out 2s infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'sparkle': 'sparkle 1.5s ease-in-out infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-12px) rotate(3deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(3deg)' },
                         },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.7', transform: 'scale(1)' },
-                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        sparkle: {
+                            '0%, 100%': { transform: 'scale(0.8)', opacity: '0.5' },
+                            '50%': { transform: 'scale(1.2)', opacity: '1' },
                         }
                     }
                 }
             }
         }
     </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body {
-            background: radial-gradient(circle at top left, #2e1f47 0%, #191424 45%, #120e1a 100%);
-            color: #f8f5ff;
-            overflow-x: hidden;
-        }
-        .glass-card {
-            background: rgba(36, 28, 53, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(216, 180, 254, 0.25);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(249, 168, 212, 0.08);
-        }
-        .vinyl-grooves {
-            background: repeating-radial-gradient(
-                #14111a,
-                #14111a 4px,
-                #221c2e 5px,
-                #14111a 6px
-            );
-        }
-        .candle-flame {
-            animation: flicker 0.6s infinite alternate;
-            transform-origin: center bottom;
-        }
-        @keyframes flicker {
-            0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
-            100% { transform: scale(1.1) rotate(2deg); opacity: 1; }
-        }
-        .confetti-piece {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            z-index: 999;
-            pointer-events: none;
-            animation: confettiFall linear forwards;
-        }
-        @keyframes confettiFall {
-            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
-        }
-        
-        /* Envelope & Letter Styling Fixes */
-        .envelope-container {
-            position: relative;
-            width: 100%;
-            max-width: 380px;
-            height: 240px;
-            cursor: pointer;
-            perspective: 1000px;
-            margin: 0 auto;
-        }
-        .envelope-pocket {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 160px;
-            background: linear-gradient(135deg, #2b1d42 0%, #181224 100%);
-            border: 2px solid rgba(216, 180, 254, 0.35);
-            border-radius: 0 0 20px 20px;
-            z-index: 20;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .envelope-flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 120px;
-            background: #382754;
-            border-top: 2px solid rgba(216, 180, 254, 0.4);
-            border-left: 2px solid rgba(216, 180, 254, 0.4);
-            border-right: 2px solid rgba(216, 180, 254, 0.4);
-            border-radius: 20px 20px 0 0;
-            transform-origin: top;
-            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 30;
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-        }
-        .envelope-letter {
-            position: absolute;
-            left: 16px;
-            right: 16px;
-            top: 20px;
-            height: 200px;
-            background: linear-gradient(135deg, #281e3a 0%, #1e172b 100%);
-            border: 1px solid rgba(249, 168, 212, 0.4);
-            border-radius: 16px;
-            padding: 20px;
-            z-index: 10;
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s, opacity 0.5s ease 0.2s;
-            transform: translateY(0) scale(0.95);
-            opacity: 0;
-            pointer-events: none;
-            overflow-y: auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-        .envelope-open .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 5;
-        }
-        .envelope-open .envelope-letter {
-            transform: translateY(-115px) scale(1.02);
-            opacity: 1;
-            pointer-events: auto;
-            z-index: 25;
-        }
-
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #120e1a;
+            background: #121212;
         }
         ::-webkit-scrollbar-thumb {
-            background: #9d7cd8;
+            background: #3f3f3f;
             border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888888;
+        }
+        .gothic-border {
+            border: 2px solid #262626;
+            box-shadow: 0 0 15px rgba(255, 209, 220, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+        .chrome-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #d1d1d1 50%, #535353 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .silver-border {
+            border-image: linear-gradient(to right, #ffffff, #888888, #262626) 1;
+        }
+        .polaroid-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+        /* Cursor sparkles */
+        .cursor-sparkle {
+            pointer-events: none;
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #fff 0%, #ffd1dc 70%, transparent 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: fadeOut 0.8s forwards;
+            z-index: 9999;
+        }
+        @keyframes fadeOut {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
         }
     </style>
 </head>
-<body class="min-h-screen relative selection:bg-pink-300 selection:text-purple-950 pb-20">
+<body class="bg-chrome-950 text-chrome-100 font-sans antialiased selection:bg-ariana-pink selection:text-chrome-950 overflow-x-hidden">
 
-    <!-- Background Decorative Clouds & Sparkles -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute top-10 left-[-5%] w-72 h-72 bg-purple-600/20 rounded-full blur-3xl animate-pulse-glow"></div>
-        <div class="absolute bottom-10 right-[-5%] w-80 h-80 bg-pink-500/15 rounded-full blur-3xl animate-pulse-glow"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-    </div>
+    <!-- Sparkle Trail Effect Container -->
+    <div id="sparkle-container"></div>
 
-    <!-- Floating Cute Kuromi & Ariana Aesthetic Icons -->
-    <div class="fixed top-8 left-6 opacity-60 animate-float pointer-events-none z-0 hidden lg:block">
-        <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-            <path d="M42 14C34.5 14 28.5 20 28.5 27.5C28.5 35 34.5 41 42 41C44.5 41 46.8 40.3 48.8 39.2C46.3 44.5 40.9 48.2 34.6 48.2C26 48.2 19 41.2 19 32.6C19 24.4 25.3 17.7 33.4 17.1C36.1 15.1 39 14 42 14Z" fill="#F9A8D4"/>
-            <circle cx="16" cy="18" r="2" fill="#D8B4FE"/>
-            <circle cx="50" cy="22" r="1.5" fill="#FDE047"/>
-        </svg>
-    </div>
+    <!-- ================= OPENING OVERLAY ================= -->
+    <div id="opening-screen" class="fixed inset-0 z-50 bg-chrome-950 flex flex-col items-center justify-center p-6 text-center transition-all duration-1000">
+        <div class="absolute inset-0 opacity-25 pointer-events-none bg-[radial-gradient(#ffd1dc_1px,transparent_1px)] [background-size:32px_32px]"></div>
+        
+        <!-- Floating decorative icons -->
+        <div class="absolute top-12 left-12 text-ariana-pink animate-float" style="animation-delay: 0s;">
+            <i data-lucide="cross" class="w-10 h-10"></i>
+        </div>
+        <div class="absolute bottom-16 right-16 text-ariana-pink animate-float" style="animation-delay: 2s;">
+            <i data-lucide="sparkles" class="w-12 h-12"></i>
+        </div>
+        <div class="absolute top-1/4 right-12 text-ariana-lavender animate-float" style="animation-delay: 1s;">
+            <i data-lucide="heart" class="w-8 h-8 fill-ariana-pink"></i>
+        </div>
 
-    <div class="fixed bottom-12 left-8 opacity-65 animate-float-delayed pointer-events-none z-0 hidden lg:block">
-        <svg width="60" height="60" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="34" r="14" fill="#1B1725" stroke="#D8B4FE" stroke-width="2"/>
-            <path d="M22 22L16 10L28 18Z" fill="#1B1725" stroke="#D8B4FE" stroke-width="2"/>
-            <path d="M42 22L48 10L36 18Z" fill="#1B1725" stroke="#D8B4FE" stroke-width="2"/>
-            <circle cx="16" cy="10" r="3" fill="#F9A8D4"/>
-            <circle cx="48" cy="10" r="3" fill="#F9A8D4"/>
-            <circle cx="32" cy="33" r="5" fill="#F9A8D4"/>
-            <rect x="29.5" y="36" width="5" height="3" rx="1" fill="#F9A8D4"/>
-            <circle cx="30.2" cy="32.5" r="1" fill="#1B1725"/>
-            <circle cx="33.8" cy="32.5" r="1" fill="#1B1725"/>
-        </svg>
-    </div>
-
-    <!-- Main Container -->
-    <main class="relative z-10 max-w-3xl mx-auto px-4 py-8 sm:py-12 flex flex-col items-center gap-10">
-
-        <!-- 1. HERO SECTION -->
-        <header class="text-center flex flex-col items-center w-full">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/85 border border-pink-300/40 text-pink-200 text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-md mb-5">
-                <span>🖤</span>
-                <span>05 . 12 . 2008 &mdash; 05 . 12 . 2026</span>
-                <span>💜</span>
+        <div class="relative z-10 max-w-xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-chrome-800 bg-chrome-900/80 backdrop-blur">
+                <i data-lucide="sparkles" class="w-4 h-4 text-ariana-pink"></i>
+                <span class="text-xs uppercase tracking-widest text-chrome-300 font-gothic">Exclusive Experience</span>
             </div>
-
-            <div class="mb-3 animate-float">
-                <svg width="96" height="76" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M35 55C22 40 12 22 18 14C24 6 42 22 50 42" fill="#1B1725" stroke="#D8B4FE" stroke-width="2.5" stroke-linejoin="round"/>
-                    <path d="M85 55C98 40 108 22 102 14C96 6 78 22 70 42" fill="#1B1725" stroke="#D8B4FE" stroke-width="2.5" stroke-linejoin="round"/>
-                    <circle cx="17" cy="14" r="6" fill="#F9A8D4"/>
-                    <circle cx="103" cy="14" r="6" fill="#F9A8D4"/>
-                    <path d="M32 58C32 42 44 32 60 32C76 32 88 42 88 58H32Z" fill="#272038" stroke="#D8B4FE" stroke-width="2.5"/>
-                    <circle cx="60" cy="46" r="8" fill="#F9A8D4"/>
-                    <rect x="56" y="51" width="8" height="4" rx="1.5" fill="#F9A8D4"/>
-                    <circle cx="57" cy="45.5" r="1.5" fill="#1B1725"/>
-                    <circle cx="63" cy="45.5" r="1.5" fill="#1B1725"/>
-                    <path d="M60 12L62 18L68 20L62 22L60 28L58 22L52 20L58 18L60 12Z" fill="#FDE047"/>
-                </svg>
-            </div>
-
-            <p class="text-purple-200/90 text-sm sm:text-base font-medium tracking-wide mb-1">
-                chapter eighteen &bull; sweetener &amp; kuromi edition
-            </p>
-            <h1 class="font-serif text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-purple-200 to-pink-300 leading-tight drop-shadow-sm">
-                Happy 18th Birthday,<br/>Denaya Hana Almira!
+            
+            <h1 class="text-4xl sm:text-6xl font-gothic font-bold chrome-gradient leading-tight">
+                A Little Surprise For Denaya
             </h1>
-            <p class="mt-3 text-purple-100/80 text-sm sm:text-base max-w-lg leading-relaxed">
-                Selamat memasuki usia 18 tahun, cantik. Website spesial ini dibuat khusus untuk merayakan hari ulang tahunmu dengan nuansa musik Ariana Grande, Kuromi, dan kenangan indah kita berdua. ✨
-            </p>
-        </header>
-
-        <!-- 2. VINYL MUSIC PLAYER CARD ("About You" - The 1975 x Ariana Vibe) -->
-        <section class="w-full glass-card rounded-3xl p-5 sm:p-6 transition-all duration-300">
-            <div class="flex flex-col sm:flex-row items-center gap-5">
-                <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex-shrink-0 flex items-center justify-center">
-                    <div id="vinylDisc" class="w-full h-full rounded-full vinyl-grooves border-2 border-purple-300/30 shadow-xl flex items-center justify-center transition-transform duration-700">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-400 to-pink-300 flex items-center justify-center border-2 border-kuromi-dark shadow-inner">
-                            <div class="w-3 h-3 rounded-full bg-kuromi-dark"></div>
-                        </div>
-                    </div>
-                    <div class="absolute -top-1 -right-1 w-8 h-8 rounded-full bg-pink-300/20 border border-pink-300/50 flex items-center justify-center text-xs">
-                        🎵
-                    </div>
-                </div>
-
-                <div class="flex-1 text-center sm:text-left">
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-400/20 text-pink-200 text-xs font-semibold mb-2">
-                        <span>Now Playing Vibe</span>
-                        <span>&bull;</span>
-                        <span>Dream-Pop</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                        About You
-                    </h2>
-                    <p class="text-purple-200/80 text-sm font-medium">
-                        The 1975 &bull; <span class="italic text-pink-200">for Denaya's 18th</span>
-                    </p>
-                    
-                    <blockquote class="mt-2.5 px-3 py-2 rounded-xl bg-kuromi-dark/60 border-l-2 border-pink-300 text-xs sm:text-sm italic text-purple-100/90">
-                        "Do you think I have forgotten about you?"
-                    </blockquote>
-
-                    <div class="mt-4 flex items-center justify-center sm:justify-start gap-3">
-                        <button id="musicToggleBtn" onclick="toggleDreamyMusic()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-300 hover:to-pink-300 text-kuromi-dark font-bold text-sm shadow-lg shadow-purple-900/50 transition-all active:scale-95 cursor-pointer">
-                            <span id="playIcon">▶</span>
-                            <span id="playText">Play "About You" Melody</span>
-                        </button>
-                    </div>
-                    <p id="audioStatus" class="text-[11px] text-purple-300/70 mt-1.5">
-                        Klik tombol di atas untuk memutar melodi dream-pop lembut ✨
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. INTERACTIVE 18TH BIRTHDAY CAKE -->
-        <section class="w-full glass-card rounded-3xl p-6 text-center">
-            <h3 class="font-serif text-2xl font-bold text-pink-200 mb-1">Make a Wish, Denaya! 🎂</h3>
-            <p id="cakeInstruction" class="text-xs sm:text-sm text-purple-200/80 mb-5">
-                Tutup mata sebentar, buat permohonan terbaik untuk umur 18 tahunmu, lalu klik kuenya untuk meniup lilin!
+            
+            <p class="text-chrome-400 font-handwriting text-2xl sm:text-3xl max-w-md mx-auto text-ariana-pink">
+                "Where Chrome Hearts meets dreamy soft lavender & pink stardust..."
             </p>
 
-            <div onclick="blowCandles()" class="relative inline-block cursor-pointer group select-none p-2 transition-transform hover:scale-105 active:scale-95" title="Klik untuk meniup lilin!">
-                <svg width="240" height="190" viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="120" cy="172" rx="105" ry="12" fill="#2E2442" stroke="#D8B4FE" stroke-width="2"/>
-                    <rect x="42" y="118" width="156" height="50" rx="14" fill="#A855F7"/>
-                    <rect x="42" y="118" width="156" height="50" rx="14" fill="url(#cakeGrad1)"/>
-                    <path d="M42 128C52 138 62 124 72 134C82 144 92 124 102 134C112 144 122 124 132 134C142 144 152 124 162 134C172 144 182 124 198 132V118H42V128Z" fill="#1B1725"/>
-                    <rect x="64" y="74" width="112" height="46" rx="12" fill="#1B1725" stroke="#F9A8D4" stroke-width="2"/>
-                    <path d="M64 86C74 96 84 82 94 92C104 102 114 82 124 92C134 102 144 82 154 92C164 102 170 86 176 90V74H64V86Z" fill="#F9A8D4"/>
-
-                    <circle cx="120" cy="148" r="10" fill="#F9A8D4"/>
-                    <rect x="115" y="155" width="10" height="4" rx="1.5" fill="#F9A8D4"/>
-                    <circle cx="116.5" cy="147" r="1.8" fill="#1B1725"/>
-                    <circle cx="123.5" cy="147" r="1.8" fill="#1B1725"/>
-
-                    <rect x="96" y="42" width="10" height="32" rx="4" fill="#FDE047" stroke="#F9A8D4" stroke-width="2"/>
-                    <g transform="translate(124, 40)">
-                        <rect x="0" y="0" width="18" height="17" rx="8.5" fill="#FDE047" stroke="#F9A8D4" stroke-width="2"/>
-                        <rect x="0" y="15" width="18" height="19" rx="9" fill="#FDE047" stroke="#F9A8D4" stroke-width="2"/>
-                        <circle cx="9" cy="8.5" r="3" fill="#1B1725"/>
-                        <circle cx="9" cy="24.5" r="3.5" fill="#1B1725"/>
-                    </g>
-
-                    <g id="flamesGroup">
-                        <path class="candle-flame" d="M101 22C101 22 95 30 95 34C95 37.3 97.7 40 101 40C104.3 40 107 37.3 107 34C107 30 101 22 101 22Z" fill="#FB923C"/>
-                        <path class="candle-flame" d="M101 27C101 27 98 31.5 98 34C98 35.7 99.3 37 101 37C102.7 37 104 35.7 104 34C104 31.5 101 27 101 27Z" fill="#FEF08A"/>
-                        
-                        <path class="candle-flame" d="M133 20C133 20 127 28 127 32C127 35.3 129.7 38 133 38C136.3 38 139 35.3 139 32C139 28 133 20 133 20Z" fill="#FB923C"/>
-                        <path class="candle-flame" d="M133 25C133 25 130 29.5 130 32C130 33.7 131.3 35 133 35C134.7 35 136 33.7 136 32C136 29.5 133 25 133 25Z" fill="#FEF08A"/>
-                    </g>
-
-                    <g id="smokeGroup" class="hidden opacity-75">
-                        <path d="M101 36C98 28 105 22 100 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
-                        <path d="M133 34C130 26 137 20 132 12" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
-                    </g>
-
-                    <defs>
-                        <linearGradient id="cakeGrad1" x1="42" y1="118" x2="198" y2="168" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#C084FC"/>
-                            <stop offset="1" stop-color="#9333EA"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
-            </div>
-
-            <div class="mt-3">
-                <button id="relightBtn" onclick="relightCandles()" class="hidden px-4 py-1.5 rounded-full bg-purple-900/70 hover:bg-purple-800 border border-purple-300/30 text-xs text-purple-200 transition cursor-pointer">
-                    🔥 Nyalakan Lilin Lagi
+            <div class="pt-6">
+                <button id="open-btn" class="group relative inline-flex items-center gap-3 px-8 py-4 bg-chrome-100 text-chrome-950 font-semibold rounded-full overflow-hidden shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-ariana-pink">
+                    <span class="relative z-10 flex items-center gap-2 font-gothic tracking-wider text-sm">
+                        <i data-lucide="gift" class="w-5 h-5"></i> Open Your Surprise
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-ariana-pink to-ariana-lavender opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 </button>
-            </div>
-        </section>
-
-        <!-- 4. PERSONAL PHOTO GALLERY WITH INSTAGRAM-STYLE POST CREATOR -->
-        <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <h3 class="font-serif text-2xl font-bold text-pink-200 flex items-center gap-2">
-                        <span>📸</span> Denaya's Memory Gallery
-                    </h3>
-                    <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
-                        Unggah foto kenangan kalian dengan editor caption ala postingan IG!
-                    </p>
-                </div>
-                <label class="px-4 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-300 hover:to-pink-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-                    <span>➕ Buat Postingan IG Foto</span>
-                    <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="initPhotoUpload(event, 'personal')">
-                </label>
-            </div>
-
-            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Populated via JS -->
-            </div>
-            
-            <div id="emptyGalleryMsg" class="hidden text-center py-10 text-purple-300/60 text-sm">
-                Belum ada postingan foto di galeri. Klik tombol di atas untuk mengunggah momen indah bersama Denaya! 💜
-            </div>
-        </section>
-
-        <!-- 5. ARIANA GRANDE & KUROMI FAVORITES GALLERY WITH INSTAGRAM-STYLE POST CREATOR -->
-        <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <h3 class="font-serif text-2xl font-bold text-pink-200 flex items-center gap-2">
-                        <span>🖤💜</span> Ariana Grande Story &amp; Fan Gallery
-                    </h3>
-                    <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
-                        Perjalanan karier Ariana Grande &amp; Kuromi kesukaan Denaya, lengkap dengan galeri foto interaktif.
-                    </p>
-                </div>
-                <label class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-                    <span>➕ Tambah Cerita / Foto Idola</span>
-                    <input type="file" id="popGalleryInput" accept="image/*" class="hidden" onchange="initPhotoUpload(event, 'pop')">
-                </label>
-            </div>
-
-            <!-- Ariana Grande & Kuromi Story Timeline Storyboard -->
-            <div class="mb-8 bg-kuromi-dark/50 p-4 sm:p-6 rounded-2xl border border-pink-300/20">
-                <h4 class="font-serif text-lg font-bold text-pink-200 mb-3 flex items-center gap-2">
-                    <span>✨</span> The Ariana Grande &amp; Kuromi Chronicles
-                </h4>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-purple-100/90">
-                    <div class="p-3.5 rounded-xl bg-kuromi-darker/80 border border-purple-300/20">
-                        <span class="text-pink-300 font-bold block mb-1">☁️ Sweetener &amp; Positions Era</span>
-                        <p class="text-purple-200/80">Album penuh warna pastel dan vokal angelic yang merepresentasikan vibe lembut dan elegan kesukaan Denaya.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-kuromi-darker/80 border border-purple-300/20">
-                        <span class="text-pink-300 font-bold block mb-1">🖤 Kuromi Rebel Spirit</span>
-                        <p class="text-purple-200/80">Karakter Sanrio paling ikonik dengan topi tengkorak hitam dan kepribadian manis tapi tangguh, pas banget buat Denaya di usia 18!</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-kuromi-darker/80 border border-purple-300/20">
-                        <span class="text-pink-300 font-bold block mb-1">🎵 Eternal Sunshine</span>
-                        <p class="text-purple-200/80">Musik magis yang selalu menemani hari-hari indah Denaya dalam menyongsong masa depan yang cerah.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="popGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Populated via JS -->
-            </div>
-            
-            <div id="emptyPopGalleryMsg" class="hidden text-center py-10 text-purple-300/60 text-sm">
-                Belum ada cerita atau foto Ariana Grande / Kuromi. Yuk tambahkan momen idola favorit Denaya di sini!
-            </div>
-        </section>
-
-        <!-- 6. WISH WALL / GUESTBOOK (LOCALSTORAGE) -->
-        <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
-            <h3 class="font-serif text-2xl font-bold text-pink-200 mb-1 flex items-center gap-2">
-                <span>💌</span> Sweet 18 Wish Wall
-            </h3>
-            <p class="text-xs sm:text-sm text-purple-200/80 mb-5">
-                Tuliskan doa, pesan ucapan spesial, atau kenangan terindah untuk ulang tahun Denaya di sini!
-            </p>
-
-            <form onsubmit="handleWishSubmit(event)" class="space-y-4 mb-8 bg-kuromi-dark/40 p-4 sm:p-5 rounded-2xl border border-purple-300/20">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-pink-200 mb-1">Nama / Pengirim:</label>
-                        <input type="text" id="wishName" required placeholder="Contoh: Pacar Tersayang 🖤" class="w-full px-3.5 py-2 rounded-xl bg-kuromi-darker border border-purple-300/30 text-white text-sm focus:outline-none focus:border-pink-300">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-pink-200 mb-1">Judul / Panggilan:</label>
-                        <input type="text" id="wishTitle" required placeholder="Contoh: Happy Birthday Cantikku!" class="w-full px-3.5 py-2 rounded-xl bg-kuromi-darker border border-purple-300/30 text-white text-sm focus:outline-none focus:border-pink-300">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-pink-200 mb-1">Pesan / Doa Ulang Tahun:</label>
-                    <textarea id="wishMessage" rows="3" required placeholder="Tulis pesan romantis atau doa tulus di sini..." class="w-full px-3.5 py-2 rounded-xl bg-kuromi-darker border border-purple-300/30 text-white text-sm focus:outline-none focus:border-pink-300 resize-none"></textarea>
-                </div>
-                <div class="flex justify-end">
-                    <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer">
-                        Kirim Ucapan ✨
-                    </button>
-                </div>
-            </form>
-
-            <div id="wishList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
-                <!-- Populated via JS -->
-            </div>
-            <div id="emptyWishMsg" class="hidden text-center py-6 text-purple-300/60 text-xs sm:text-sm">
-                Belum ada pesan di wish wall. Jadilah yang pertama mengirimkan ucapan untuk Denaya!
-            </div>
-        </section>
-
-        <!-- 7. SPECIAL LETTER WITH DRAMATIC ENVELOPE OPENING ANIMATION -->
-        <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
-            <div class="text-center mb-6">
-                <h3 class="font-serif text-2xl font-bold text-pink-200 flex items-center justify-center gap-2">
-                    <span>📜</span> A Special Letter For Denaya
-                </h3>
-                <p class="text-xs sm:text-sm text-purple-200/80 mt-1">
-                    Klik amplop di bawah ini untuk membuka surat ulang tahun ke-18 dengan animasi dramatis!
-                </p>
-            </div>
-
-            <!-- Envelope Wrapper -->
-            <div class="flex justify-center py-6">
-                <div id="envelopeWrapper" class="envelope-container" onclick="openEnvelope()">
-                    
-                    <!-- Envelope Flap (Top triangle) -->
-                    <div id="envelopeFlap" class="envelope-flap"></div>
-
-                    <!-- Sliding Letter Card inside Envelope -->
-                    <div id="envelopeLetter" class="envelope-letter">
-                        <div class="flex justify-between items-center mb-2 border-b border-purple-300/20 pb-2">
-                            <span class="font-serif font-bold text-pink-200 text-sm">Sweet 18th Letter</span>
-                            <button onclick="event.stopPropagation(); closeEnvelope();" class="text-xs text-purple-300 hover:text-white px-2.5 py-1 rounded bg-purple-900/80 cursor-pointer">Tutup Kembali</button>
-                        </div>
-                        <div class="space-y-2 text-xs sm:text-sm text-purple-100/95 leading-relaxed font-sans">
-                            <p class="font-serif text-base text-pink-200 font-semibold">Hai, Denaya Hana Almira! 🌙✨</p>
-                            <p>Selamat ulang tahun yang ke-18! Tanggal 5 Desember 2008 adalah hari yang sangat spesial karena dunia kedatangan seseorang yang kini menjadi belahan hati terindah dalam hidupku.</p>
-                            <p>Semoga di usia 18 ini semua impianmu tercapai, kuliah/sekolahmu lancar, dan kamu selalu bahagia. Tetap jadi diri sendiri yang punya aura keren seperti Kuromi dan senyum manis selembut lagu-lagu Ariana Grande.</p>
-                            <p class="pt-2 font-semibold text-pink-300 text-right">&mdash; Forever yours &bull; Happy 18th Birthday! 💜</p>
-                        </div>
-                    </div>
-
-                    <!-- Envelope Pocket (Base) -->
-                    <div class="envelope-pocket">
-                        <span class="text-2xl">🖤💜</span>
-                        <p class="text-xs font-bold text-pink-200 mt-1 uppercase tracking-wider">To: Denaya Hana Almira</p>
-                        <p class="text-[10px] text-purple-300/70 mt-0.5">Klik untuk Buka Amplop ✨</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="text-center text-xs text-purple-300/60 pb-6">
-            Made with 💜 &amp; 🖤 specially for Denaya Hana Almira &bull; 05.12.2026
-        </footer>
-
-    </main>
-
-    <!-- INSTAGRAM-STYLE PHOTO POST EDITOR MODAL -->
-    <div id="photoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="glass-card max-w-md w-full rounded-3xl p-6 border border-pink-300/30 relative shadow-2xl">
-            <h3 id="modalTitleText" class="font-serif text-xl font-bold text-pink-200 mb-3">Instagram-Style Post Editor 📸</h3>
-            
-            <!-- IG Mockup Container -->
-            <div id="igPostMockup" class="mb-4 rounded-2xl overflow-hidden bg-kuromi-darker border border-purple-300/30 shadow-inner relative">
-                <!-- IG Header -->
-                <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/80 border-b border-purple-300/20">
-                    <div class="flex items-center gap-2">
-                        <div class="w-6 h-6 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">D</div>
-                        <span class="text-xs font-bold text-white">denaya.almira</span>
-                    </div>
-                    <span class="text-xs text-purple-300/70">&bull;&bull;&bull;</span>
-                </div>
-                <!-- Photo Preview -->
-                <div class="relative w-full aspect-square bg-black flex items-center justify-center">
-                    <img id="modalPreviewImg" src="" alt="Preview" class="w-full h-full object-cover">
-                    <!-- Text Overlay on Photo if filter chosen -->
-                    <div id="photoTextOverlay" class="absolute inset-x-4 bottom-4 p-3 rounded-xl bg-black/50 backdrop-blur-md text-center text-white text-xs sm:text-sm font-semibold hidden border border-white/20"></div>
-                </div>
-                <!-- IG Actions -->
-                <div class="px-3 py-2 flex items-center justify-between bg-kuromi-dark/80 border-t border-purple-300/20">
-                    <div class="flex items-center gap-3 text-sm">
-                        <span>❤️</span>
-                        <span>💬</span>
-                        <span>✈️</span>
-                    </div>
-                    <span class="text-[10px] text-pink-200 font-semibold uppercase tracking-wider">Sweet 18</span>
-                </div>
-            </div>
-
-            <!-- Form Inputs -->
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-semibold text-pink-200 mb-1">Caption Postingan IG:</label>
-                    <textarea id="modalCaption" rows="2" oninput="updateLiveOverlay()" placeholder="Tulis caption romantis..." class="w-full px-3.5 py-2 rounded-xl bg-kuromi-darker border border-purple-300/30 text-white text-sm focus:outline-none focus:border-pink-300 resize-none"></textarea>
-                </div>
-                
-                <div class="flex items-center justify-between">
-                    <label class="text-xs font-semibold text-purple-200 flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="overlayCheckbox" onchange="toggleOverlayMode()" class="rounded bg-kuromi-darker border-purple-300/40 text-pink-400 focus:ring-0">
-                        <span>Cetak teks di atas foto (ala IG Story)</span>
-                    </label>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closePhotoModal()" class="px-4 py-2 rounded-full bg-kuromi-darker text-purple-300 hover:text-white text-xs font-semibold transition cursor-pointer">
-                        Batal
-                    </button>
-                    <button type="button" onclick="saveUploadedPhoto()" class="px-5 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-kuromi-dark font-bold text-xs shadow-md transition cursor-pointer">
-                        Posting ke Galeri ✨
-                    </button>
-                </div>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // ==========================================
-        // 1. CONFETTI EFFECT
-        // ==========================================
-        function triggerConfetti() {
-            const colors = ['#f9a8d4', '#d8b4fe', '#c084fc', '#fde047', '#ffffff', '#1b1725'];
-            for (let i = 0; i < 70; i++) {
-                const confetti = document.createElement('div');
-                confetti.classList.add('confetti-piece');
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-                confetti.style.width = (Math.random() * 8 + 6) + 'px';
-                confetti.style.height = (Math.random() * 8 + 6) + 'px';
-                confetti.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
-                document.body.appendChild(confetti);
+    <!-- ================= AUDIO & MUSIC CONTROLS WIDGET ================= -->
+    <div class="fixed bottom-6 right-6 z-40 bg-chrome-900/90 border border-chrome-800 backdrop-blur-md rounded-2xl p-3 shadow-2xl flex items-center gap-3 text-xs">
+        <audio id="bg-music" loop>
+            <!-- Default reliable audio stream or placeholder source -->
+            <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+        </audio>
+        
+        <button id="audio-toggle" class="w-10 h-10 rounded-xl bg-chrome-800 hover:bg-chrome-700 flex items-center justify-center text-ariana-pink transition-colors">
+            <i data-lucide="music" class="w-5 h-5"></i>
+        </button>
 
-                setTimeout(() => {
-                    confetti.remove();
-                }, 4500);
-            }
-        }
+        <div class="hidden sm:flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[10px] text-chrome-400 font-gothic">
+                <span>The 1975 - About You</span>
+                <span id="audio-status" class="text-ariana-pink">Paused</span>
+            </div>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.4" class="w-24 accent-ariana-pink cursor-pointer">
+        </div>
 
-        // ==========================================
-        // 2. INTERACTIVE BIRTHDAY CAKE
-        // ==========================================
-        let candlesLit = true;
+        <label for="custom-audio-upload" class="cursor-pointer p-2 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-chrome-300 transition-colors" title="Upload Custom Song">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <input type="file" id="custom-audio-upload" accept="audio/*" class="hidden">
+        </label>
+    </div>
 
-        function blowCandles() {
-            if (!candlesLit) return;
-            candlesLit = false;
+    <!-- ================= ADMIN / EDIT MODE TOGGLE ================= -->
+    <div class="fixed top-6 right-6 z-40 flex items-center gap-2">
+        <button id="edit-mode-toggle" class="px-4 py-2 rounded-xl bg-chrome-900/90 border border-chrome-700 backdrop-blur-md text-xs font-gothic tracking-wider hover:bg-chrome-800 text-chrome-200 shadow-xl flex items-center gap-2 transition-all">
+            <i data-lucide="settings" class="w-4 h-4 text-ariana-pink"></i> Edit My Website
+        </button>
+        <a href="#top" class="w-10 h-10 rounded-xl bg-chrome-900/90 border border-chrome-700 backdrop-blur-md flex items-center justify-center text-chrome-300 hover:bg-chrome-800 transition-all shadow-xl" title="Back to top">
+            <i data-lucide="arrow-up" class="w-5 h-5"></i>
+        </a>
+    </div>
 
-            document.getElementById('flamesGroup').classList.add('hidden');
-            document.getElementById('smokeGroup').classList.remove('hidden');
-            document.getElementById('relightBtn').classList.remove('hidden');
-            document.getElementById('cakeInstruction').innerHTML = 
-                '<span class="text-pink-300 font-semibold">Yeay! Happy 18th Birthday Denaya! 🎉 Semoga semua impianmu terkabul!</span>';
+    <div id="top"></div>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+        <!-- NAVBAR -->
+        <nav class="sticky top-0 z-30 bg-chrome-950/80 backdrop-blur-md border-b border-chrome-900 px-6 py-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-chrome-900 border border-chrome-700 flex items-center justify-center text-ariana-pink">
+                        <i data-lucide="cross" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-gothic font-bold tracking-wider text-sm chrome-gradient">DENAYA'S BDAY</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-xs uppercase tracking-widest font-gothic text-chrome-400">
+                    <a href="#hero" class="hover:text-ariana-pink transition-colors">Home</a>
+                    <a href="#memories" class="hover:text-ariana-pink transition-colors">Our Memories</a>
+                    <a href="#ariana" class="hover:text-ariana-pink transition-colors">Into Her World</a>
+                    <a href="#timeline" class="hover:text-ariana-pink transition-colors">Our Story</a>
+                    <a href="#letter" class="hover:text-ariana-pink transition-colors">Love Letter</a>
+                </div>
+                <div>
+                    <button id="random-sweet-btn" class="px-3 py-1.5 rounded-lg border border-chrome-800 bg-chrome-900 hover:bg-chrome-800 text-xs text-ariana-pink font-handwriting tracking-wide flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Sweet Note
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative min-h-[90vh] flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden">
+            <!-- Background glow -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-ariana-pink/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl mx-auto space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-chrome-800 bg-chrome-900/60 text-xs font-gothic tracking-widest text-chrome-300">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-ariana-pink text-ariana-pink"></i>
+                    <span>Happy Birthday Princess</span>
+                </div>
+
+                <h1 id="hero-title" class="text-5xl sm:text-7xl lg:text-8xl font-gothic font-extrabold chrome-gradient tracking-tight">
+                    Happy Birthday, Denaya!
+                </h1>
+
+                <!-- Main Photo with Polaroid Frame -->
+                <div class="relative inline-block group mx-auto">
+                    <div class="absolute -inset-2 bg-gradient-to-r from-ariana-pink to-ariana-lavender rounded-3xl blur opacity-30 group-hover:opacity-75 transition duration-500"></div>
+                    <div class="relative bg-chrome-900 p-4 pb-12 rounded-2xl border border-chrome-800 polaroid-shadow max-w-sm mx-auto transform group-hover:scale-[1.02] transition-transform duration-300">
+                        <div class="overflow-hidden rounded-xl aspect-[4/5] bg-chrome-950">
+                            <img id="hero-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Denaya" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute bottom-4 left-0 right-0 text-center">
+                            <span class="font-handwriting text-2xl text-chrome-300">Our Forever Muse ✨</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Birthday Countdown -->
+                <div id="countdown-container" class="grid grid-cols-4 gap-3 max-w-md mx-auto pt-4">
+                    <div class="bg-chrome-900/80 border border-chrome-800 rounded-xl p-3">
+                        <div id="days" class="text-2xl font-gothic font-bold text-ariana-pink">00</div>
+                        <div class="text-[10px] uppercase text-chrome-400 font-gothic">Days</div>
+                    </div>
+                    <div class="bg-chrome-900/80 border border-chrome-800 rounded-xl p-3">
+                        <div id="hours" class="text-2xl font-gothic font-bold text-ariana-pink">00</div>
+                        <div class="text-[10px] uppercase text-chrome-400 font-gothic">Hours</div>
+                    </div>
+                    <div class="bg-chrome-900/80 border border-chrome-800 rounded-xl p-3">
+                        <div id="minutes" class="text-2xl font-gothic font-bold text-ariana-pink">00</div>
+                        <div class="text-[10px] uppercase text-chrome-400 font-gothic">Mins</div>
+                    </div>
+                    <div class="bg-chrome-900/80 border border-chrome-800 rounded-xl p-3">
+                        <div id="seconds" class="text-2xl font-gothic font-bold text-ariana-pink">00</div>
+                        <div class="text-[10px] uppercase text-chrome-400 font-gothic">Secs</div>
+                    </div>
+                </div>
+
+                <!-- Secret Message Trigger -->
+                <div class="pt-4">
+                    <button id="hero-secret-btn" class="px-6 py-3 rounded-xl bg-chrome-900 hover:bg-chrome-800 border border-chrome-700 text-xs font-gothic tracking-wider text-ariana-pink transition-all inline-flex items-center gap-2">
+                        <i data-lucide="lock" class="w-4 h-4"></i> Unlock Secret Birthday Message
+                    </button>
+                    <p id="hero-secret-text" class="hidden mt-4 p-4 rounded-xl bg-chrome-900/90 border border-ariana-pink/30 text-ariana-pink font-handwriting text-xl max-w-md mx-auto animate-fade-in">
+                        "Denaya, you light up every room you step into. Your smile is my favorite melody and your heart is pure gold. I'm so grateful for every single moment with you."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR MEMORIES PHOTO GALLERY -->
+        <section id="memories" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6 border-b border-chrome-800 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-ariana-pink font-gothic text-xs tracking-widest uppercase mb-2">
+                        <i data-lucide="camera" class="w-4 h-4"></i> Digital Scrapbook
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-gothic font-bold chrome-gradient">Our Memories</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="add-memory-btn" class="hidden edit-mode-only px-5 py-2.5 rounded-xl bg-ariana-pink text-chrome-950 font-semibold font-gothic text-xs tracking-wider flex items-center gap-2 hover:bg-ariana-rose transition-colors">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Photo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamically populated from storage -->
+            </div>
+        </section>
+
+        <!-- ARIANA GRANDE GALLERY ("Into Her World") -->
+        <section id="ariana" class="py-24 px-6 max-w-7xl mx-auto bg-chrome-900/40 rounded-3xl border border-chrome-800/60 my-12">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6 border-b border-chrome-800 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-ariana-lavender font-gothic text-xs tracking-widest uppercase mb-2">
+                        <i data-lucide="star" class="w-4 h-4 fill-ariana-lavender"></i> Fan Aesthetic
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-gothic font-bold chrome-gradient">Into Her World</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="add-ariana-btn" class="hidden edit-mode-only px-5 py-2.5 rounded-xl bg-ariana-lavender text-chrome-950 font-semibold font-gothic text-xs tracking-wider flex items-center gap-2 hover:bg-ariana-pink transition-colors">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Ariana Style Photo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ariana Playlist Selector -->
+            <div class="mb-12 p-6 rounded-2xl bg-chrome-900 border border-chrome-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-ariana-pink to-ariana-lavender flex items-center justify-center text-chrome-950 font-bold">
+                        <i data-lucide="disc" class="w-8 h-8 animate-spin-slow"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-gothic font-bold text-lg text-chrome-100">Denaya's Eternal Sunshine Vibe</h3>
+                        <p class="text-xs text-chrome-400 font-handwriting text-lg">Curated Ariana Grande Playlist & Mood</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button class="playlist-track-btn px-4 py-2 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic tracking-wider text-ariana-pink border border-chrome-700 transition-colors" data-src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=lofi-study-112191.mp3">
+                        🎵 we can't be friends
+                    </button>
+                    <button class="playlist-track-btn px-4 py-2 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic tracking-wider text-ariana-pink border border-chrome-700 transition-colors" data-src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db32c84224.mp3?filename=chill-lofi-song-8445.mp3">
+                        🎵 yes, and?
+                    </button>
+                    <button class="playlist-track-btn px-4 py-2 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic tracking-wider text-ariana-pink border border-chrome-700 transition-colors" data-src="https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f792cb.mp3?filename=aesthetic-lofi-123491.mp3">
+                        🎵 positions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ariana Grid -->
+            <div id="ariana-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- OUR STORY TIMELINE -->
+        <section id="timeline" class="py-24 px-6 max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-16 gap-6 border-b border-chrome-800 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-ariana-pink font-gothic text-xs tracking-widest uppercase mb-2">
+                        <i data-lucide="clock" class="w-4 h-4"></i> Journey of Us
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-gothic font-bold chrome-gradient">Little Moments, Big Memories</h2>
+                </div>
+                <div>
+                    <button id="add-timeline-btn" class="hidden edit-mode-only px-5 py-2.5 rounded-xl bg-ariana-pink text-chrome-950 font-semibold font-gothic text-xs tracking-wider flex items-center gap-2 hover:bg-ariana-rose transition-colors">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Milestone
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vertical Timeline Container -->
+            <div id="timeline-container" class="relative border-l-2 border-chrome-800 ml-4 sm:ml-8 space-y-12">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- INTERACTIVE LOVE LETTER -->
+        <section id="letter" class="py-24 px-6 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 text-ariana-pink font-gothic text-xs tracking-widest uppercase mb-2">
+                <i data-lucide="mail" class="w-4 h-4"></i> Personal Love Letter
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-gothic font-bold chrome-gradient mb-12">A Letter For You</h2>
+
+            <!-- Envelope Wrapper -->
+            <div id="envelope-wrapper" class="relative max-w-xl mx-auto cursor-pointer group py-10">
+                <div class="absolute inset-0 bg-gradient-to-r from-ariana-pink/20 to-ariana-lavender/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div id="envelope-box" class="relative bg-chrome-900 border-2 border-chrome-700 rounded-2xl p-10 shadow-2xl transition-transform duration-500 group-hover:scale-105 flex flex-col items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-chrome-800 border border-chrome-600 flex items-center justify-center text-ariana-pink shadow-inner">
+                        <i data-lucide="heart-handshake" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-gothic font-bold text-xl text-chrome-100">Click to Open Your Letter</h3>
+                    <p class="text-xs text-chrome-400 font-handwriting text-xl">A special message crafted solely for Denaya</p>
+                </div>
+            </div>
+
+            <!-- Actual Letter Modal / Container -->
+            <div id="letter-content-box" class="hidden relative max-w-2xl mx-auto bg-chrome-900 border-2 border-ariana-pink/40 rounded-2xl p-8 sm:p-12 shadow-2xl text-left animate-fade-in">
+                <div class="absolute top-4 right-4 flex items-center gap-2">
+                    <button id="edit-letter-btn" class="hidden edit-mode-only p-2 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-ariana-pink transition-colors" title="Edit Letter">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                    </button>
+                    <button id="close-letter-btn" class="p-2 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-chrome-300 transition-colors" title="Close Letter">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="font-gothic text-xs tracking-widest text-ariana-pink uppercase">Dearest Denaya,</div>
+                    <div id="letter-body-text" class="font-handwriting text-2xl sm:text-3xl text-chrome-200 leading-relaxed whitespace-pre-line">
+                        Happy Birthday to the most amazing soul in my universe. From the moment you came into my life, everything has felt softer, brighter, and infinitely more magical. This little digital scrapbook is just a small reflection of how much you mean to me. May this year bring you endless love, success, and all the sweet moments you deserve. I'll always be cheering for you.
+                    </div>
+                    <div class="pt-6 border-t border-chrome-800 flex items-center justify-between">
+                        <span class="font-gothic text-xs text-chrome-400">Forever yours,</span>
+                        <span class="font-handwriting text-3xl text-ariana-pink">Your Biggest Fan ✨</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-16 px-6 border-t border-chrome-900 bg-chrome-950 text-center space-y-6">
+            <div class="flex items-center justify-center gap-4 text-ariana-pink">
+                <i data-lucide="cross" class="w-5 h-5"></i>
+                <i data-lucide="heart" class="w-5 h-5 fill-ariana-pink"></i>
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <p class="font-gothic text-sm chrome-gradient tracking-wider">
+                Made with love, especially for Denaya.
+            </p>
+            <p class="text-xs text-chrome-500 font-mono">
+                © 2026 • Exclusive Digital Scrapbook & Love Letter
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ================= MODALS (LIGHTBOX, EDITORS, ETC.) ================= -->
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-chrome-950/90 backdrop-blur-lg flex items-center justify-center p-4">
+        <button id="lightbox-close" class="absolute top-6 right-6 p-3 rounded-full bg-chrome-900 text-chrome-100 hover:bg-chrome-800 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Zoomed memory" class="max-h-[75vh] max-w-full rounded-2xl border border-chrome-800 object-contain shadow-2xl">
+            <p id="lightbox-caption" class="mt-4 font-handwriting text-2xl text-ariana-pink text-center"></p>
+        </div>om/..." class="flex-1 bg-chrome-950 border border-chrome-800 rounded-xl px-4 py-2.5 text-sm text-chrome-200 focus:outline-none focus:border-ariana-pink">
+                        <label class="cursor-pointer px-4 py-2.5 bg-chrome-800 hover:bg-chrome-700 rounded-xl text-xs font-gothic text-chrome-200 flex items-center gap-1">
+                            <i data-lucide="upload" class="w-4 h-4"></i> File
+                            <input type="file" id="form-file-upload" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div id="field-title-wrap">
+                    <label class="block text-xs font-gothic uppercase tracking-wider text-chrome-400 mb-2">Title / Heading</label>
+                    <input type="text" id="form-title-input" placeholder="Memorable date or milestone title" class="w-full bg-chrome-950 border border-chrome-800 rounded-xl px-4 py-2.5 text-sm text-chrome-200 focus:outline-none focus:border-ariana-pink">
+                </div>
+
+                <div id="field-date-wrap">
+                    <label class="block text-xs font-gothic uppercase tracking-wider text-chrome-400 mb-2">Date / Subtitle</label>
+                    <input type="text" id="form-date-input" placeholder="e.g. October 14, 2025" class="w-full bg-chrome-950 border border-chrome-800 rounded-xl px-4 py-2.5 text-sm text-chrome-200 focus:outline-none focus:border-ariana-pink">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-gothic uppercase tracking-wider text-chrome-400 mb-2">Caption / Description / Story</label>
+                    <textarea id="form-desc-input" rows="4" placeholder="Write your heartfelt story or caption here..." class="w-full bg-chrome-950 border border-chrome-800 rounded-xl px-4 py-2.5 text-sm text-chrome-200 focus:outline-none focus:border-ariana-pink"></textarea>
+                </div>
+
+                <div class="pt-4 flex items-center justify-end gap-3">
+                    <button type="button" id="modal-cancel" class="px-5 py-2.5 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic text-chrome-300">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-ariana-p
+    </div>
+
+    <!-- Edit / Add Item Modal -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden bg-chrome-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-chrome-900 border border-chrome-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+            <button id="modal-close" class="absolute top-6 right-6 text-chrome-400 hover:text-chrome-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 id="modal-title" class="font-gothic font-bold text-xl text-chrome-100 mb-6">Edit Item</h3>
             
-            triggerConfetti();
-            playBirthdayChime();
-        }
+            <form id="item-form" class="space-y-4">
+                <input type="hidden" id="form-id">
+                <input type="hidden" id="form-type">
 
-        function relightCandles() {
-            candlesLit = true;
-            document.getElementById('flamesGroup').classList.remove('hidden');
-            document.getElementById('smokeGroup').classList.add('hidden');
-            document.getElementById('relightBtn').classList.add('hidden');
-            document.getElementById('cakeInstruction').textContent = 
-                'Tutup mata sebentar, buat permohonan terbaik untuk umur 18 tahunmu, lalu klik kuenya untuk meniup lilin!';
-        }
+                <div>
+                    <label class="block text-xs font-gothic uppercase tracking-wider text-chrome-400 mb-2">Image Source (URL) or Upload File</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="form-img" placeholder="https://images.unsplash.cink text-chrome-950 font-semibold font-gothic text-xs tracking-wider hover:bg-ariana-rose">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-        // ==========================================
-        // 3. SPECIAL LETTER ENVELOPE ANIMATION
-        // ==========================================
-        let isEnvelopeOpened = false;
-        function openEnvelope() {
-            if (isEnvelopeOpened) return;
-            isEnvelopeOpened = true;
-            document.getElementById('envelopeWrapper').classList.add('envelope-open');
-            triggerConfetti();
-        }
+    <!-- Letter Edit Modal -->
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden bg-chrome-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-chrome-900 border border-chrome-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+            <button id="letter-modal-close" class="absolute top-6 right-6 text-chrome-400 hover:text-chrome-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="font-gothic font-bold text-xl text-chrome-100 mb-6">Edit Love Letter</h3>
+            <form id="letter-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-gothic uppercase tracking-wider text-chrome-400 mb-2">Letter Content</label>
+                    <textarea id="letter-textarea" rows="8" class="w-full bg-chrome-950 border border-chrome-800 rounded-xl p-4 text-sm text-chrome-200 font-handwriting text-xl focus:outline-none focus:border-ariana-pink"></textarea>
+                </div>
+                <div class="pt-4 flex items-center justify-end gap-3">
+                    <button type="button" id="letter-modal-cancel" class="px-5 py-2.5 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic text-chrome-300">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-ariana-pink text-chrome-950 font-semibold font-gothic text-xs tracking-wider hover:bg-ariana-rose">Save Letter</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-        function closeEnvelope() {
-            isEnvelopeOpened = false;
-            document.getElementById('envelopeWrapper').classList.remove('envelope-open');
-        }
+    <!-- Export/Import Backup Floating Panel (Visible in Edit Mode) -->
+    <div id="backup-panel" class="hidden fixed bottom-6 left-6 z-40 bg-chrome-900/95 border border-chrome-700 backdrop-blur-md rounded-2xl p-4 shadow-2xl flex items-center gap-3">
+        <span class="text-xs font-gothic text-ariana-pink">Edit Mode Active</span>
+        <button id="export-json-btn" class="px-3 py-1.5 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic text-chrome-200 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Backup
+        </button>
+        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-chrome-800 hover:bg-chrome-700 text-xs font-gothic text-chrome-200 flex items-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+            <input type="file" id="import-json-input" accept=".json" class="hidden">
+        </label>
+    </div>
 
-        // ==========================================
-        // 4. INSTAGRAM-STYLE PHOTO GALLERY & CREATOR
-        // ==========================================
-        let pendingImageData = null;
-        let activeGalleryType = 'personal';
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
 
-        const defaultPhotos = [
-            {
-                id: 'default_1',
-                url: 'https://placehold.co/600x600/272038/f9a8d4?text=Denaya+Sweet+18',
-                caption: 'Cantik banget di hari ulang tahunmu yang ke-18! 💜🖤',
-                overlayText: ''
-            },
-            {
-                id: 'default_2',
-                url: 'https://placehold.co/600x600/1b1725/d8b4fe?text=Kuromi+Vibe',
-                caption: 'Nuansa ungu lavender & kuromi kesukaan Denaya ✨',
-                overlayText: ''
-            }
-        ];
-
-        const defaultPopPhotos = [
-            {
-                id: 'pop_1',
-                url: 'https://placehold.co/600x600/1e1b2e/f9a8d4?text=Ariana+Grande+Vibe',
-                caption: 'Ariana Grande Sweetener / Positions aesthetic kesukaan Denaya ☁️🤍',
-                overlayText: ''
-            },
-            {
-                id: 'pop_2',
-                url: 'https://placehold.co/600x600/241c35/d8b4fe?text=Kuromi+Cute+Skull',
-                caption: 'Kuromi rebel but cute, persis vibes kesukaan Denaya! 🖤💜',
-                overlayText: ''
-            }
-        ];
-
-        function getStoredPhotos() {
-            try {
-                const stored = localStorage.getItem('denaya_personal_photos');
-                if (!stored) {
-                    localStorage.setItem('denaya_personal_photos', JSON.stringify(defaultPhotos));
-                    return defaultPhotos;
-                }
-                return JSON.parse(stored);
-            } catch (e) {
-                return defaultPhotos;
-            }
-        }
-
-        function getStoredPopPhotos() {
-            try {
-                const stored = localStorage.getItem('denaya_idols_photos');
-                if (!stored) {
-                    localStorage.setItem('denaya_idols_photos', JSON.stringify(defaultPopPhotos));
-                    return defaultPopPhotos;
-                }
-                return JSON.parse(stored);
-            } catch (e) {
-                return defaultPopPhotos;
-            }
-        }
-
-        function renderGallery() {
-            const photos = getStoredPhotos();
-            const grid = document.getElementById('galleryGrid');
-            const emptyMsg = document.getElementById('emptyGalleryMsg');
-            grid.innerHTML = '';
-
-            if (photos.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
-            } else {
-                emptyMsg.classList.add('hidden');
-            }
-
-            photos.forEach(photo => {
-                const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group shadow-lg';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/90 border-b border-purple-300/20">
-                        <div class="flex items-center gap-2">
-                            <div class="w-6 h-6 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">D</div>
-                            <span class="text-xs font-bold text-white">denaya.almira</span>
-                        </div>
-                        <button onclick="deletePhoto('${photo.id}', 'personal')" class="text-xs text-red-300/70 hover:text-red-300 cursor-pointer" title="Hapus">×</button>
-                    </div>
-                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
-                        <img src="${photo.url}" alt="Post photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
-                        ${photo.overlayText ? `<div class="absolute inset-x-4 bottom-4 p-2.5 rounded-xl bg-black/60 backdrop-blur-md text-center text-white text-xs font-semibold border border-white/20 shadow">${photo.overlayText}</div>` : ''}
-                    </div>
-                    <div class="p-3.5 bg-kuromi-dark/60 flex-1 flex flex-col justify-between">
-                        <p class="text-xs sm:text-sm text-purple-100 font-medium"><strong class="text-pink-200">denaya.almira</strong> ${photo.caption || ''}</p>
-                        <span class="text-[10px] text-purple-300/60 mt-2">Instagram Post &bull; Sweet 18 💜</span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function renderPopGallery() {
-            const photos = getStoredPopPhotos();
-            const grid = document.getElementById('popGalleryGrid');
-            const emptyMsg = document.getElementById('emptyPopGalleryMsg');
-            grid.innerHTML = '';
-
-            if (photos.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
-            } else {
-                emptyMsg.classList.add('hidden');
-            }
-
-            photos.forEach(photo => {
-                const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group shadow-lg';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/90 border-b border-purple-300/20">
-                        <div class="flex items-center gap-2">
-                            <div class="w-6 h-6 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">A</div>
-                            <span class="text-xs font-bold text-white">ariana.kuromi.fan</span>
-                        </div>
-                        <button onclick="deletePhoto('${photo.id}', 'pop')" class="text-xs text-red-300/70 hover:text-red-300 cursor-pointer" title="Hapus">×</button>
-                    </div>
-                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
-                        <img src="${photo.url}" alt="Pop post photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
-                        ${photo.overlayText ? `<div class="absolute inset-x-4 bottom-4 p-2.5 rounded-xl bg-black/60 backdrop-blur-md text-center text-white text-xs font-semibold border border-white/20 shadow">${photo.overlayText}</div>` : ''}
-                    </div>
-                    <div class="p-3.5 bg-kuromi-dark/60 flex-1 flex flex-col justify-between">
-                        <p class="text-xs sm:text-sm text-purple-100 font-medium"><strong class="text-pink-200">ariana.kuromi</strong> ${photo.caption || ''}</p>
-                        <span class="text-[10px] text-pink-300/70 mt-2">Ariana &amp; Kuromi Vault 🖤</span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function initPhotoUpload(event, type) {
-            activeGalleryType = type;
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                pendingImageData = e.target.result;
-                document.getElementById('modalPreviewImg').src = pendingImageData;
-                document.getElementById('modalCaption').value = '';
-                document.getElementById('overlayCheckbox').checked = false;
-                document.getElementById('photoTextOverlay').classList.add('hidden');
-                document.getElementById('modalTitleText').textContent = type === 'personal' ? 'Instagram-Style Memory Post 📸' : 'Instagram-Style Idol Post 🖤💜';
-                document.getElementById('photoModal').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
-        }
-
-        function toggleOverlayMode() {
-            const isChecked = document.getElementById('overlayCheckbox').checked;
-            const overlayEl = document.getElementById('photoTextOverlay');
-            if (isChecked) {
-                overlayEl.classList.remove('hidden');
-                updateLiveOverlay();
-            } else {
-                overlayEl.classList.add('hidden');
-            }
-        }
-
-        function updateLiveOverlay() {
-            const caption = document.getElementById('modalCaption').value;
-            const overlayEl = document.getElementById('photoTextOverlay');
-            overlayEl.textContent = caption || 'Happy 18th Birthday Denaya! ✨';
-        }
-
-        function closePhotoModal() {
-            document.getElementById('photoModal').classList.add('hidden');
-            pendingImageData = null;
-        }
-
-        function saveUploadedPhoto() {
-            if (!pendingImageData) return;
-            const caption = document.getElementById('modalCaption').value.trim() || (activeGalleryType === 'personal' ? 'Happy 18th Birthday Denaya! 💜' : 'Ariana & Kuromi favorite 🖤');
-            const isOverlay = document.getElementById('overlayCheckbox').checked;
-            const overlayText = isOverlay ? caption : '';
-
-            if (activeGalleryType === 'personal') {
-                const photos = getStoredPhotos();
-                photos.unshift({
-                    id: 'photo_' + Date.now(),
-                    url: pendingImageData,
-                    caption: caption,
-                    overlayText: overlayText
-                });
-                try {
-                    localStorage.setItem('denaya_personal_photos', JSON.stringify(photos));
-                } catch (e) {
-                    alert('Ukuran file foto terlalu besar untuk penyimpanan browser. Coba gunakan foto berukuran lebih kecil ya!');
-                }
-                renderGallery();
-            } else {
-                const photos = getStoredPopPhotos();
-                photos.unshift({
-                    id: 'pop_' + Date.now(),
-                    url: pendingImageData,
-                    caption: caption,
-                    overlayText: overlayText
-                });
-                try {
-                    localStorage.setItem('denaya_idols_photos', JSON.stringify(photos));
-                } catch (e) {
-                    alert('Ukuran file foto terlalu besar untuk penyimpanan browser. Coba gunakan foto berukuran lebih kecil ya!');
-                }
-                renderPopGallery();
-            }
-
-            closePhotoModal();
-            triggerConfetti();
-        }
-
-        function deletePhoto(id, type) {
-            if (!confirm('Hapus postingan ini?')) return;
-            if (type === 'personal') {
-                let photos = getStoredPhotos().filter(p => p.id !== id);
-                localStorage.setItem('denaya_personal_photos', JSON.stringify(photos));
-                renderGallery();
-            } else {
-                let photos = getStoredPopPhotos().filter(p => p.id !== id);
-                localStorage.setItem('denaya_idols_photos', JSON.stringify(photos));
-                renderPopGallery();
-            }
-        }
-
-        // ==========================================
-        // 5. WISH WALL GUESTBOOK (LOCALSTORAGE)
-        // ==========================================
-        const defaultWishes = [
-            {
-                id: 'wish_1',
-                name: 'Pacar Tersayang 🖤',
-                title: 'Happy 18th Birthday, Sayang!',
-                message: 'Semoga di usia 18 tahun ini semua impianmu tercapai, selalu bahagia, dan kita terus bersama melewati banyak hal indah kedepannya. I love you!',
-                date: '05 Desember 2026'
-            }
-        ];
-
-        function getStoredWishes() {
-            try {
-                const stored = localStorage.getItem('denaya_wishes');
-                if (!stored) {
-                    localStorage.setItem('denaya_wishes', JSON.stringify(defaultWishes));
-                    return defaultWishes;
-                }
-                return JSON.parse(stored);
-            } catch (e) {
-                return defaultWishes;
-            }
-        }
-
-        function renderWishes() {
-            const wishes = getStoredWishes();
-            const list = document.getElementById('wishList');
-            const emptyMsg = document.getElementById('emptyWishMsg');
-            list.innerHTML = '';
-
-            if (wishes.length === 0) {
-                emptyMsg.classList.remove('hidden');
-                return;
-            } else {
-                emptyMsg.classList.add('hidden');
-            }
-
-            wishes.forEach(wish => {
-                const item = document.createElement('div');
-                item.className = 'bg-kuromi-darker/70 p-4 rounded-2xl border border-purple-300/20 relative group';
-                item.innerHTML = `
-                    <div class="flex items-start justify-between gap-2 mb-1">
-                        <h4 class="font-bold text-pink-200 text-sm sm:text-base">${wish.title}</h4>
-                        <span class="text-[10px] text-purple-300/60">${wish.date}</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed mb-2">${wish.message}</p>
-                    <div class="flex items-center justify-between text-xs text-purple-300/80 font-medium pt-1 border-t border-purple-300/10">
-                        <span>&mdash; ${wish.name}</span>
-                        <button onclick="deleteWish('${wish.id}')" class="text-red-400/70 hover:text-red-300 text-[11px] opacity-0 group-hover:opacity-100 transition cursor-pointer">Hapus</button>
-                    </div>
-                `;
-                list.appendChild(item);
-            });
-        }
-
-        function handleWishSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('wishName').value.trim();
-            const title = document.getElementById('wishTitle').value.trim();
-            const message = document.getElementById('wishMessage').value.trim();
-
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const currentDate = new Date().toLocaleDateString('id-ID', options);
-
-            const wishes = getStoredWishes();
-            wishes.unshift({
-                id: 'wish_' + Date.now(),
-                name,
-                title,
-                message,
-                date: currentDate
-            });
-            localStorage.setItem('denaya_wishes', JSON.stringify(wishes));
-
-            document.getElementById('wishName').value = '';
-            document.getElementById('wishTitle').value = '';
-            document.getElementById('wishMessage').value = '';
-
-            renderWishes();
-            triggerConfetti();
-        }
-
-        function deleteWish(id) {
-            let wishes = getStoredWishes().filter(w => w.id !== id);
-            localStorage.setItem('denaya_wishes', JSON.stringify(wishes));
-            renderWishes();
-        }
-
-        // ==========================================
-        // 6. DREAM-POP AMBIENT SYNTH ("About You" Vibe)
-        // ==========================================
-        let audioCtx = null;
-        let isPlaying = false;
-        let chordInterval = null;
-
-        const dreamChords = [
-            [293.66, 369.99, 440.00, 554.37], // Dmaj7
-            [246.94, 293.66, 369.99, 440.00], // Bm7
-            [196.00, 293.66, 369.99, 493.88], // Gmaj7
-            [220.00, 329.63, 440.00, 554.37]  // A6
-        ];
-        let currentChord = 0;
-
-        function playSoftPad(freqs) {
-            if (!audioCtx) return;
-            const now = audioCtx.currentTime;
-
-            freqs.forEach((freq, idx) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                const filter = audioCtx.createBiquadFilter();
-
-                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-                osc.frequency.setValueAtTime(freq, now);
-
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(950, now);
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.exponentialRampToValueAtTime(0.045, now + 0.8);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + 3.4);
-
-                osc.connect(filter);
-                filter.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                osc.start(now);
-                osc.stop(now + 3.5);
-            });
-        }
-
-        function playBirthdayChime() {
-            try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                const notes = [523.25, 659.25, 783.99, 1046.50];
-                notes.forEach((n, i) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(n, audioCtx.currentTime + i * 0.12);
-                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime + i * 0.12);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.12 + 0.8);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(audioCtx.currentTime + i * 0.12);
-                    osc.stop(audioCtx.currentTime + i * 0.12 + 0.85);
-                });
-            } catch (e) {}
-        }
-
-        function toggleDreamyMusic() {
-            const vinyl = document.getElementById('vinylDisc');
-            const playIcon = document.getElementById('playIcon');
-            const playText = document.getElementById('playText');
-            const statusText = document.getElementById('audioStatus');
-
-            if (!isPlaying) {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
-                isPlaying = true;
-                vinyl.classList.add('animate-spin-slow');
-                playIcon.textContent = '⏸';
-                playText.textContent = 'Pause Melody';
-                statusText.textContent = 'Memutar suasana dream-pop "About You" untuk Denaya... 💜';
-
-                playSoftPad(dreamChords[currentChord]);
-                currentChord = (currentChord + 1) % dreamChords.length;
-
-                chordInterval = setInterval(() => {
-                    playSoftPad(dreamChords[currentChord]);
-                    currentChord = (currentChord + 1) % dreamChords.length;
-                }, 3200);
-            } else {
-                isPlaying = false;
-                vinyl.classList.remove('animate-spin-slow');
-                playIcon.textContent = '▶';
-                playText.textContent = 'Play "About You" Melody';
-                statusText.textContent = 'Musik dijeda ✨';
-                clearInterval(chordInterval);
-            }
-        }
-
-        // Initialize on window load
-        window.onload = function() {
-            renderGallery();
-            renderPopGallery();
-            renderWishes();
+        // ---------------- DEFAULT DATA ----------------
+        const defaultData = {
+            heroPhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+            birthdayDate: "2026-10-14T00:00:00",
+            letterContent: "Dearest Denaya,\n\nHappy Birthday to the most amazing soul in my universe. From the moment you came into my life, everything has felt softer, brighter, and infinitely more magical. This little digital scrapbook is just a small reflection of how much you mean to me. May this year bring you endless love, success, and all the sweet moments you deserve. I'll always be cheering for you.",
+            memories: [
+                { id: 'm1', img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80', date: 'June 2025', caption: 'Our unforgettable sunset walk at the beach.' },
+                { id: 'm2', img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80', date: 'August 2025', caption: 'That spontaneous coffee date where we laughed for hours.' },
+                { id: 'm3', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80', date: 'December 2025', caption: 'Stargazing and dreaming about our next adventures.' }
+            ],
+            ariana: [
+                { id: 'a1', img: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80', title: 'Eternal Sunshine', desc: 'Soft pink skies and divine feminine energy.' },
+                { id: 'a2', img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80', title: 'Positions Era', desc: 'Chic, elegant, and timeless style.' },
+                { id: 'a3', img: 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80', title: 'Sweetener Vibes', desc: 'Pastel lavender dreams and sweet melodies.' }
+            ],
+            timeline: [
+                { id: 't1', date: 'January 2025', title: 'First Hello', desc: 'The magical day our paths crossed and everything changed.', img: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80' },
+                { id: 't2', date: 'May 2025', title: 'Late Night Talks', desc: 'Hours flying by as we shared our deepest dreams and favorite songs.', img: 'https://images.unsplash.com/photo-1522881450255-703ad436c649?auto=format&fit=crop&w=800&q=80' },
+                { id: 't3', date: 'October 2025', title: 'Denaya\'s Birthday Celebration', desc: 'Celebrating the incredible person you are with cake, joy, and stardust.', img: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80' }
+            ]
         };
+
+        // ---------------- INDEXEDDB STORAGE ----------------
+        let db;
+        const dbName = "DenayaBirthdayDB";
+        const storeName = "siteData";
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(dbName, 1);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+                    if (!database.objectStoreNames.contains(storeName)) {
+                        database.createObjectStore(storeName);
+                    }
+                };
+            });
+        }
+
+        function saveDataToDB(data) {
+            return new Promise((resolve, reject) => {
+                if (!db) {
+                    // Fallback to localStorage if IndexedDB isn't ready
+                    localStorage.setItem('denaya_bday_data', JSON.stringify(data));
+                    resolve();
+                    return;
+                }
+                const transaction = db.transaction(storeName, "readwrite");
+                const store = transaction.objectStore(storeName);
+                const request = store.put(data, "current");
+                request.onsuccess = () => {
+                    localStorage.setItem('denaya_bday_data', JSON.stringify(data));
+                    resolve();
+                };
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function loadDataFromDB() {
+            return new Promise((resolve) => {
+                if (!db) {
+                    const local = localStorage.getItem('denaya_bday_data');
+                    resolve(local ? JSON.parse(local) : defaultData);
+                    return;
+                }
+                const transaction = db.transaction(storeName, "readonly");
+                const store = transaction.objectStore(storeName);
+                const request = store.get("current");
+                request.onsuccess = () => {
+                    if (request.result) {
+                        resolve(request.result);
+                    } else {
+                        const local = localStorage.getItem('denaya_bday_data');
+                        resolve(local ? JSON.parse(local) : defaultData);
+                    }
+                };
+                request.onerror = () => {
+                    const local = localStorage.getItem('denaya_bday_data');
+                    resolve(local ? JSON.parse(local) : defaultData);
+                };
+            });
+        }
+
+        let appData = JSON.parse(JSON.stringify(defaultData));
+        let isEditMode = false;
+
+        // ---------------- UI RENDERING ----------------
+        function renderApp() {
+            // Hero
+            document.getElementById('hero-photo').src = appData.heroPhoto;
+
+            // Memories
+            const memGrid = document.getElementById('memories-grid');
+            memGrid.innerHTML = '';
+            appData.memories.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-chrome-900 p-4 pb-6 rounded-2xl border border-chrome-800 polaroid-shadow group relative transition-all duration-300 hover:-translate-y-1";
+                card.innerHTML = `
+                    <div class="overflow-hidden rounded-xl aspect-[4/5] bg-chrome-950 cursor-pointer lightbox-trigger" data-img="${item.img}" data-caption="${item.caption}">
+                        <img src="${item.img}" alt="Memory" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xs text-ariana-pink font-gothic tracking-wider">${item.date}</span>
+                        <div class="hidden edit-mode-only flex items-center gap-2">
+                            <button onclick="editItem('memories', '${item.id}')" class="p-1.5 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-chrome-200"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="deleteItem('memories', '${item.id}')" class="p-1.5 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                    <p class="font-handwriting text-2xl text-chrome-200 mt-2">${item.caption}</p>
+                `;
+                memGrid.appendChild(card);
+            });
+
+            // Ariana
+            const ariGrid = document.getElementById('ariana-grid');
+            ariGrid.innerHTML = '';
+            appData.ariana.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-chrome-900/90 p-4 rounded-2xl border border-chrome-800 group relative transition-all duration-300 hover:border-ariana-lavender/50";
+                card.innerHTML = `
+                    <div class="overflow-hidden rounded-xl aspect-square bg-chrome-950 cursor-pointer lightbox-trigger" data-img="${item.img}" data-caption="${item.title} - ${item.desc}">
+                        <img src="${item.img}" alt="Ariana Style" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <h4 class="font-gothic font-bold text-sm text-ariana-lavender">${item.title}</h4>
+                        <div class="hidden edit-mode-only flex items-center gap-2">
+                            <button onclick="editItem('ariana', '${item.id}')" class="p-1.5 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-chrome-200"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="deleteItem('ariana', '${item.id}')" class="p-1.5 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-chrome-400 mt-1">${item.desc}</p>
+                `;
+                ariGrid.appendChild(card);
+            });
+
+            // Timeline
+            const timeContainer = document.getElementById('timeline-container');
+            timeContainer.innerHTML = '';
+            appData.timeline.forEach((item, index) => {
+                const node = document.createElement('div');
+                node.className = "relative pl-8 sm:pl-12 group";
+                node.innerHTML = `
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-chrome-950 border-2 border-ariana-pink group-hover:bg-ariana-pink transition-colors"></div>
+                    <div class="bg-chrome-900 border border-chrome-800 rounded-2xl p-6 relative overflow-hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-gothic tracking-widest text-ariana-pink uppercase">${item.date}</span>
+                            <div class="hidden edit-mode-only flex items-center gap-2">
+                                <button onclick="editItem('timeline', '${item.id}')" class="p-1.5 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-chrome-200"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                                <button onclick="deleteItem('timeline', '${item.id}')" class="p-1.5 rounded-lg bg-chrome-800 hover:bg-chrome-700 text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            </div>
+                        </div>
+                        <h3 class="font-gothic font-bold text-xl text-chrome-100 mb-2">${item.title}</h3>
+                        <p class="text-sm text-chrome-300 leading-relaxed mb-4">${item.desc}</p>
+                        ${item.img ? `<div class="overflow-hidden rounded-xl aspect-[16/9] max-h-60 bg-chrome-950"><img src="${item.img}" class="w-full h-full object-cover"></div>` : ''}
+                    </div>
+                `;
+                timeContainer.appendChild(node);
+            });
+
+            // Letter Body
+            document.getElementById('letter-body-text').textContent = appData.letterContent;
+            document.getElementById('letter-textarea').value = appData.letterContent;
+
+            lucide.createIcons();
+            updateEditModeUI();
+        }
+
+        // ---------------- EDIT MODE TOGGLE ----------------
+        function updateEditModeUI() {
+            const editElements = document.querySelectorAll('.edit-mode-only');
+            editElements.forEach(el => {
+                if (isEditMode) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            const backupPanel = document.getElementById('backup-panel');
+            if (isEditMode) {
+                backupPanel.classList.remove('hidden');
+            } else {
+                backupPanel.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('edit-mode-toggle').addEventListener('click', () => {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('edit-mode-toggle');
+            if (isEditMode) {
+                btn.classList.add('border-ariana-pink', 'text-ariana-pink');
+                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-ariana-pink"></i> Exit Edit Mode`;
+            } else {
+                btn.classList.remove('border-ariana-pink', 'text-ariana-pink');
+                btn.innerHTML = `<i data-lucide="settings" class="w-4 h-4 text-ariana-pink"></i> Edit My Website`;
+            }
+            lucide.createIcons();
+            updateEditModeUI();
+        });
+
+        // ---------------- OPENING SCREEN INTERACTION ----------------
+        document.getElementById('open-btn').addEventListener('click', () => {
+            const opening = document.getElementById('opening-screen');
+            opening.style.opacity = '0';
+            setTimeout(() => {
+                opening.style.display = 'none';
+                document.getElementById('main-content').classList.remove('opacity-0');
+            }, 800);
+        });
+
+        // ---------------- AUDIO PLAYER ----------------
+        const audio = document.getElementById('bg-music');
+        const audioToggle = document.getElementById('audio-toggle');
+        const audioStatus = document.getElementById('audio-status');
+        const volumeSlider = document.getElementById('volume-slider');
+        const customAudioUpload = document.getElementById('custom-audio-upload');
+
+        audio.volume = 0.4;
+
+        audioToggle.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    audioStatus.textContent = "Playing";
+                    audioToggle.classList.add('bg-ariana-pink', 'text-chrome-950');
+                }).catch(e => console.log("Audio autoplay prevented"));
+            } else {
+                audio.pause();
+                audioStatus.textContent = "Paused";
+                audioToggle.classList.remove('bg-ariana-pink', 'text-chrome-950');
+            }
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            audio.volume = e.target.value;
+        });
+
+        customAudioUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                audio.src = url;
+                audio.play().then(() => {
+                    audioStatus.textContent = "Playing Custom";
+                    audioToggle.classList.add('bg-ariana-pink', 'text-chrome-950');
+                });
+            }
+        });
+
+        // Playlist track buttons
+        document.querySelectorAll('.playlist-track-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const src = btn.getAttribute('data-src');
+                audio.src = src;
+                audio.play().then(() => {
+                    audioStatus.textContent = "Playing Track";
+                    audioToggle.classList.add('bg-ariana-pink', 'text-chrome-950');
+                });
+            });
+        });
+
+        // ---------------- COUNTDOWN TIMER ----------------
+        function updateCountdown() {
+            const targetDate = new Date(appData.birthdayDate).getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+
+        // ---------------- HERO SECRET MESSAGE ----------------
+        document.getElementById('hero-secret-btn').addEventListener('click', () => {
+            const txt = document.getElementById('hero-secret-text');
+            txt.classList.toggle('hidden');
+        });
+
+        // ---------------- SWEET MESSAGE GENERATOR ----------------
+        const sweetMessages = [
+            "Denaya, your smile is absolute sunshine! ☀️",
+            "You make every single day feel magical. ✨",
+            "Wishing the prettiest girl in the world the happiest birthday! 💖",
+            "Your kindness and grace inspire me constantly. 🌸",
+            "To know you is to adore you. Have the best birthday ever! 👑"
+        ];
+
+        document.getElementById('random-sweet-btn').addEventListener('click', () => {
+            const msg = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+            alertModal(msg);
+        });
+
+        function alertModal(msg) {
+            // Custom non-blocking pop notification
+            const div = document.createElement('div');
+            div.className = "fixed bottom-20 right-6 z-50 bg-chrome-900 border border-ariana-pink text-ariana-pink p-4 rounded-2xl shadow-2xl font-handwriting text-2xl animate-fade-in flex items-center gap-3";
+            div.innerHTML = `<i data-lucide="sparkles" class="w-6 h-6"></i> <span>${msg}</span>`;
+            document.body.appendChild(div);
+            lucide.createIcons();
+            setTimeout(() => {
+                div.style.opacity = '0';
+                setTimeout(() => div.remove(), 500);
+            }, 4000);
+        }
+
+        // ---------------- INTERACTIVE LETTER ANIMATION ----------------
+        const envelopeBox = document.getElementById('envelope-wrapper');
+        const letterBox = document.getElementById('letter-content-box');
+
+        envelopeBox.addEventListener('click', () => {
+            envelopeBox.style.display = 'none';
+            letterBox.classList.remove('hidden');
+        });
+
+        document.getElementById('close-letter-btn').addEventListener('click', () => {
+            letterBox.classList.add('hidden');
+            envelopeBox.style.display = 'block';
+        });
+
+        // ---------------- LIGHTBOX ----------------
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.lightbox-trigger');
+            if (trigger) {
+                const imgUrl = trigger.getAttribute('data-img');
+                const caption = trigger.getAttribute('data-caption');
+                document.getElementById('lightbox-img').src = imgUrl;
+                document.getElementById('lightbox-caption').textContent = caption || '';
+                document.getElementById('lightbox-modal').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('lightbox-close').addEventListener('click', () => {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        });
+
+        document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox-modal')) {
+                document.getElementById('lightbox-modal').classList.add('hidden');
+            }
+        });
+
+        // ---------------- MODAL FORM HANDLING FOR ADD / EDIT ----------------
+        const itemModal = document.getElementById('item-modal');
+        let currentEditingType = null;
+        let currentEditingId = null;
+
+        function openModalForAdd(type) {
+            currentEditingType = type;
+            currentEditingId = null;
+            document.getElementById('modal-title').textContent = `Add New ${type.slice(0, -1)}`;
+            document.getElementById('form-id').value = '';
+            document.getElementById('form-type').value = type;
+            document.getElementById('form-img').value = '';
+            document.getElementById('form-title-input').value = '';
+            document.getElementById('form-date-input').value = '';
+            document.getElementById('form-desc-input').value = '';
+
+            // Toggle field visibility based on type
+            if (type === 'memories') {
+                document.getElementById('field-title-wrap').style.display = 'none';
+                document.getElementById('field-date-wrap').style.display = 'block';
+                document.getElementById('form-date-input').placeholder = "e.g. October 2025";
+                document.getElementById('form-desc-input').placeholder = "Photo caption or memory story...";
+            } else if (type === 'ariana') {
+                document.getElementById('field-title-wrap').style.display = 'block';
+                document.getElementById('field-date-wrap').style.display = 'none';
+                document.getElementById('form-title-input').placeholder = "Aesthetic title";
+                document.getElementById('form-desc-input').placeholder = "Short description...";
+            } else if (type === 'timeline') {
+                document.getElementById('field-title-wrap').style.display = 'block';
+                document.getElementById('field-date-wrap').style.display = 'block';
+                document.getElementById('form-date-input').placeholder = "e.g. June 2025";
+                document.getElementById('form-title-input').placeholder = "Milestone title";
+                document.getElementById('form-desc-input').placeholder = "Milestone story description...";
+            }
+
+            itemModal.classList.remove('hidden');
+        }
+
+        window.editItem = function(type, id) {
+            currentEditingType = type;
+            currentEditingId = id;
+            document.getElementById('modal-title').textContent = `Edit ${type.slice(0, -1)}`;
+            const item = appData[type].find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('form-id').value = item.id;
+            document.getElementById('form-type').value = type;
+            document.getElementById('form-img').value = item.img || '';
+            document.getElementById('form-title-input').value = item.title || '';
+            document.getElementById('form-date-input').value = item.date || '';
+            document.getElementById('form-desc-input').value = item.caption || item.desc || '';
+
+            if (type === 'memories') {
+                document.getElementById('field-title-wrap').style.display = 'none';
+                document.getElementById('field-date-wrap').style.display = 'block';
+            } else if (type === 'ariana') {
+                document.getElementById('field-title-wrap').style.display = 'block';
+                document.getElementById('field-date-wrap').style.display = 'none';
+            } else if (type === 'timeline') {
+                document.getElementById('field-title-wrap').style.display = 'block';
+                document.getElementById('field-date-wrap').style.display = 'block';
+            }
+
+            itemModal.classList.remove('hidden');
+        };
+
+        window.deleteItem = function(type, id) {
+            if (confirm("Are you sure you want to delete this item?")) {
+                appData[type] = appData[type].filter(i => i.id !== id);
+                saveDataToDB(appData).then(() => renderApp());
+            }
+        };
+
+        document.getElementById('add-memory-btn').addEventListener('click', () => openModalForAdd('memories'));
+        document.getElementById('add-ariana-btn').addEventListener('click', () => openModalForAdd('ariana'));
+        document.getElementById('add-timeline-btn').addEventListener('click', () => openModalForAdd('timeline'));
+
+        document.getElementById('modal-close').addEventListener('click', () => itemModal.classList.add('hidden'));
+        document.getElementById('modal-cancel').addEventListener('click', () => itemModal.classList.add('hidden'));
+
+        // File upload handler inside modal
+        document.getElementById('form-file-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    document.getElementById('form-img').value = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('item-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = document.getElementById('form-type').value;
+            const id = document.getElementById('form-id').value || 'item_' + Date.now();
+            const img = document.getElementById('form-img').value;
+            const title = document.getElementById('form-title-input').value;
+            const date = document.getElementById('form-date-input').value;
+            const desc = document.getElementById('form-desc-input').value;
+
+            let newItem = { id, img };
+            if (type === 'memories') {
+                newItem.date = date;
+                newItem.caption = desc;
+            } else if (type === 'ariana') {
+                newItem.title = title;
+                newItem.desc = desc;
+            } else if (type === 'timeline') {
+                newItem.date = date;
+                newItem.title = title;
+                newItem.desc = desc;
+            }
+
+            if (currentEditingId) {
+                const index = appData[type].findIndex(i => i.id === currentEditingId);
+                if (index !== -1) appData[type][index] = newItem;
+            } else {
+                appData[type].push(newItem);
+            }
+
+            saveDataToDB(appData).then(() => {
+                itemModal.classList.add('hidden');
+                renderApp();
+            });
+        });
+
+        // ---------------- LETTER EDITING ----------------
+        const letterModal = document.getElementById('letter-modal');
+        document.getElementById('edit-letter-btn').addEventListener('click', () => letterModal.classList.remove('hidden'));
+        document.getElementById('letter-modal-close').addEventListener('click', () => letterModal.classList.add('hidden'));
+        document.getElementById('letter-modal-cancel').addEventListener('click', () => letterModal.classList.add('hidden'));
+
+        document.getElementById('letter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appData.letterContent = document.getElementById('letter-textarea').value;
+            saveDataToDB(appData).then(() => {
+                letterModal.classList.add('hidden');
+                renderApp();
+            });
+        });
+
+        // ---------------- BACKUP EXPORT / IMPORT ----------------
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "denaya_birthday_backup.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        });
+
+        document.getElementById('import-json-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const parsed = JSON.parse(event.target.result);
+                        appData = parsed;
+                        saveDataToDB(appData).then(() => {
+                            renderApp();
+                            alertModal("Backup successfully imported! ✨");
+                        });
+                    } catch (err) {
+                        alert("Invalid JSON file format.");
+                    }
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        // ---------------- CURSOR SPARKLE EFFECT ----------------
+        window.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.3) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'cursor-sparkle';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.getElementById('sparkle-container').appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        });
+
+        // ---------------- INITIALIZATION ON LOAD ----------------
+        window.addEventListener('load', async () => {
+            try {
+                await initDB();
+                const saved = await loadDataFromDB();
+                if (saved) {
+                    appData = saved;
+                }
+            } catch (err) {
+                console.log("Using default storage mode");
+            }
+            renderApp();
+        });
     </script>
 </body>
 </html>
