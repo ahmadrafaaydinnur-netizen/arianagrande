@@ -300,6 +300,33 @@
             </div>
         </section>
 
+        <!-- 4.1 ARIANA GRANDE & KUROMI FAVORITES GALLERY (NEW & PERSISTENT) -->
+        <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-pink-200 flex items-center gap-2">
+                        <span>🖤💜</span> Ariana &amp; Kuromi World Gallery
+                    </h3>
+                    <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
+                        Koleksi spesial Ariana Grande &amp; Kuromi kesukaan Denaya. Kamu juga bisa tambah foto favorit mereka di sini!
+                    </p>
+                </div>
+                <label class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-2">
+                    <span>➕ Tambah Foto Ariana/Kuromi</span>
+                    <input type="file" id="popGalleryInput" accept="image/*" class="hidden" onchange="handlePopPhotoUpload(event)">
+                </label>
+            </div>
+
+            <!-- Pop Culture Gallery Grid Container -->
+            <div id="popGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Dynamic cards populated via JavaScript -->
+            </div>
+            
+            <div id="emptyPopGalleryMsg" class="hidden text-center py-10 text-purple-300/60 text-sm">
+                Belum ada foto Ariana Grande atau Kuromi. Yuk tambahkan foto favorit Denaya di sini!
+            </div>
+        </section>
+
         <!-- 5. WISH WALL / GUESTBOOK (LOCALSTORAGE) -->
         <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
             <h3 class="font-serif text-2xl font-bold text-pink-200 mb-1 flex items-center gap-2">
@@ -388,7 +415,7 @@
     <!-- PHOTO EDIT MODAL -->
     <div id="photoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="glass-card max-w-md w-full rounded-3xl p-6 border border-pink-300/30 relative">
-            <h3 class="font-serif text-xl font-bold text-pink-200 mb-3">Tambah Pesan Foto 📸</h3>
+            <h3 id="modalTitleText" class="font-serif text-xl font-bold text-pink-200 mb-3">Tambah Pesan Foto 📸</h3>
             <div class="mb-4 flex justify-center">
                 <img id="modalPreviewImg" src="" alt="Preview" class="max-h-48 rounded-xl object-cover border border-purple-300/30">
             </div>
@@ -401,7 +428,7 @@
                     <button type="button" onclick="closePhotoModal()" class="px-4 py-2 rounded-full bg-kuromi-darker text-purple-300 hover:text-white text-xs font-semibold transition">
                         Batal
                     </button>
-                    <button type="button" onclick="saveUploadedPhoto()" class="px-5 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-kuromi-dark font-bold text-xs shadow-md transition">
+                    <button id="modalSaveBtn" type="button" onclick="saveUploadedPhoto()" class="px-5 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-kuromi-dark font-bold text-xs shadow-md transition">
                         Simpan ke Galeri ✨
                     </button>
                 </div>
@@ -465,6 +492,7 @@
         // 3. INTERACTIVE PHOTO GALLERY (LOCALSTORAGE)
         // ==========================================
         let pendingImageData = null;
+        let activeGalleryType = 'personal'; // 'personal' or 'pop'
 
         // Default sample photos if gallery is empty initially
         const defaultPhotos = [
@@ -480,6 +508,20 @@
             }
         ];
 
+        // Default Ariana Grande & Kuromi aesthetic photos
+        const defaultPopPhotos = [
+            {
+                id: 'pop_1',
+                url: 'https://placehold.co/600x600/1e1b2e/f9a8d4?text=Ariana+Grande+Vibe',
+                caption: 'Ariana Grande Sweetener / Positions aesthetic kesukaan Denaya ☁️🤍'
+            },
+            {
+                id: 'pop_2',
+                url: 'https://placehold.co/600x600/241c35/d8b4fe?text=Kuromi+Cute+Skull',
+                caption: 'Kuromi rebel but cute, persis vibes kesukaan Denaya! 🖤💜'
+            }
+        ];
+
         function getStoredPhotos() {
             try {
                 const stored = localStorage.getItem('denaya_photos_18');
@@ -490,6 +532,19 @@
                 return JSON.parse(stored);
             } catch (e) {
                 return defaultPhotos;
+            }
+        }
+
+        function getStoredPopPhotos() {
+            try {
+                const stored = localStorage.getItem('denaya_pop_photos_18');
+                if (!stored) {
+                    localStorage.setItem('denaya_pop_photos_18', JSON.stringify(defaultPopPhotos));
+                    return defaultPopPhotos;
+                }
+                return JSON.parse(stored);
+            } catch (e) {
+                return defaultPopPhotos;
             }
         }
 
@@ -525,7 +580,40 @@
             });
         }
 
+        function renderPopGallery() {
+            const photos = getStoredPopPhotos();
+            const grid = document.getElementById('popGalleryGrid');
+            const emptyMsg = document.getElementById('emptyPopGalleryMsg');
+            grid.innerHTML = '';
+
+            if (photos.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            } else {
+                emptyMsg.classList.add('hidden');
+            }
+
+            photos.forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
+                        <img src="${photo.url}" alt="Pop gallery photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
+                        <button onclick="deletePopPhoto('${photo.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-kuromi-dark/80 hover:bg-red-900/80 text-pink-200 hover:text-white flex items-center justify-center text-xs transition opacity-0 group-hover:opacity-100 cursor-pointer shadow" title="Hapus foto">
+                            &times;
+                        </button>
+                    </div>
+                    <div class="p-3.5 flex-1 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-purple-100 font-medium italic">"${photo.caption || 'Ariana & Kuromi aesthetic ✨'}"</p>
+                        <span class="text-[10px] text-pink-300/70 mt-2">Ariana &amp; Kuromi Fan Vault 🖤</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
         function handlePhotoUpload(event) {
+            activeGalleryType = 'personal';
             const file = event.target.files[0];
             if (!file) return;
 
@@ -534,10 +622,28 @@
                 pendingImageData = e.target.result;
                 document.getElementById('modalPreviewImg').src = pendingImageData;
                 document.getElementById('modalCaption').value = '';
+                document.getElementById('modalTitleText').textContent = 'Tambah Pesan Foto Kenangan 📸';
                 document.getElementById('photoModal').classList.remove('hidden');
             };
             reader.readAsDataURL(file);
-            event.target.value = ''; // reset input
+            event.target.value = '';
+        }
+
+        function handlePopPhotoUpload(event) {
+            activeGalleryType = 'pop';
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                pendingImageData = e.target.result;
+                document.getElementById('modalPreviewImg').src = pendingImageData;
+                document.getElementById('modalCaption').value = '';
+                document.getElementById('modalTitleText').textContent = 'Tambah Foto Ariana / Kuromi 🖤💜';
+                document.getElementById('photoModal').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
         }
 
         function closePhotoModal() {
@@ -547,24 +653,39 @@
 
         function saveUploadedPhoto() {
             if (!pendingImageData) return;
-            const caption = document.getElementById('modalCaption').value.trim() || 'Happy 18th Birthday Denaya! 💜';
+            const caption = document.getElementById('modalCaption').value.trim() || (activeGalleryType === 'personal' ? 'Happy 18th Birthday Denaya! 💜' : 'Ariana & Kuromi favorite 🖤');
             
-            const photos = getStoredPhotos();
-            const newPhoto = {
-                id: 'photo_' + Date.now(),
-                url: pendingImageData,
-                caption: caption
-            };
-
-            photos.unshift(newPhoto);
-            try {
-                localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
-            } catch (e) {
-                alert('Ukuran file foto terlalu besar untuk localStorage browser. Coba gunakan foto dengan ukuran lebih kecil ya!');
+            if (activeGalleryType === 'personal') {
+                const photos = getStoredPhotos();
+                const newPhoto = {
+                    id: 'photo_' + Date.now(),
+                    url: pendingImageData,
+                    caption: caption
+                };
+                photos.unshift(newPhoto);
+                try {
+                    localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
+                } catch (e) {
+                    alert('Ukuran file foto terlalu besar untuk localStorage browser. Coba gunakan foto dengan ukuran lebih kecil ya!');
+                }
+                renderGallery();
+            } else {
+                const photos = getStoredPopPhotos();
+                const newPhoto = {
+                    id: 'pop_' + Date.now(),
+                    url: pendingImageData,
+                    caption: caption
+                };
+                photos.unshift(newPhoto);
+                try {
+                    localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
+                } catch (e) {
+                    alert('Ukuran file foto terlalu besar untuk localStorage browser. Coba gunakan foto dengan ukuran lebih kecil ya!');
+                }
+                renderPopGallery();
             }
 
             closePhotoModal();
-            renderGallery();
             triggerConfetti();
         }
 
@@ -574,6 +695,14 @@
             photos = photos.filter(p => p.id !== id);
             localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
             renderGallery();
+        }
+
+        function deletePopPhoto(id) {
+            if (!confirm('Hapus foto ini dari galeri Ariana & Kuromi?')) return;
+            let photos = getStoredPopPhotos();
+            photos = photos.filter(p => p.id !== id);
+            localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
+            renderPopGallery();
         }
 
         // ==========================================
@@ -795,6 +924,7 @@
         // Initialize on load
         window.onload = function() {
             renderGallery();
+            renderPopGallery();
             renderWishes();
         };
     </script>
