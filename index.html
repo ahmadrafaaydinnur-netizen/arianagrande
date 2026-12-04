@@ -1,1327 +1,303 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Denaya, My Moonlight | Ariana Grande Universe</title>
-    
-    <!-- Tailwind CSS -->
+    <title>Happy 18th Birthday, Denaya Hana Almira! 🖤💜</title>
+    <!-- Google Fonts & Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        display: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
                     colors: {
-                        pearl: '#FFF9FC',
-                        blush: '#FCE7F3',
-                        babyPink: '#FBCFE8',
-                        roseGold: '#E11D48',
-                        lilac: '#E9D5FF',
-                        lavender: '#C084FC',
-                        plum: '#2E1042',
-                        plumSoft: '#6B4C7A'
+                        kuromiDark: '#1a102f',
+                        kuromiPurple: '#8b5cf6',
+                        kuromiPink: '#ec4899',
+                        kuromiLight: '#f3e8ff'
+                    },
+                    fontFamily: {
+                        quicksand: ['Quicksand', 'sans-serif'],
+                        sacramento: ['Sacramento', 'cursive'],
+                        poppins: ['Poppins', 'sans-serif']
                     }
                 }
             }
         }
     </script>
-
     <style>
-        /* =========================================
-           CUSTOM ANIMATIONS & DREAMY AESTHETICS
-           ========================================= */
-        body {
-            background-color: #FFF9FC;
-            color: #2E1042;
-            overflow-x: hidden;
-        }
-
-        /* Latar Belakang Aurora Pastel Bergerak */
-        .dreamy-aurora {
-            background: linear-gradient(-45deg, #FFF9FC, #FCE7F3, #F3E8FF, #FFE4E6, #F5D0FE);
-            background-size: 400% 400%;
-            animation: auroraShift 16s ease infinite;
-        }
-
-        @keyframes auroraShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* Glassmorphism Card dengan Shimmer Sweep */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.92);
-            box-shadow: 0 12px 40px -12px rgba(192, 132, 252, 0.22);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .shimmer-card::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -75%;
-            width: 50%;
-            height: 200%;
-            background: linear-gradient(
-                to right,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.65) 50%,
-                rgba(255, 255, 255, 0) 100%
-            );
-            transform: rotate(25deg);
-            transition: all 0.75s ease;
-            pointer-events: none;
-        }
-
-        .shimmer-card:hover::after {
-            left: 130%;
-        }
-
-        /* 3D Tilt Wrapper */
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-            will-change: transform;
-        }
-
-        /* Animasi Mengambang */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-16px) rotate(3deg); }
-        }
-        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
-
-        @keyframes floatReverse {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(14px) rotate(-3deg); }
-        }
-        .animate-float-reverse { animation: floatReverse 7s ease-in-out infinite; }
-
-        /* Animasi Bintang Jatuh (Shooting Stars) */
-        .shooting-star {
-            position: fixed;
-            width: 110px;
-            height: 2px;
-            background: linear-gradient(90deg, rgba(244, 114, 182, 0.95), rgba(192, 132, 252, 0.4), transparent);
-            border-radius: 999px;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0;
-            transform: rotate(-35deg);
-            animation: shoot 5.5s linear infinite;
-        }
-
-        @keyframes shoot {
-            0% {
-                opacity: 0;
-                transform: translate(0, 0) rotate(-35deg) scale(0.6);
-            }
-            10% { opacity: 1; }
-            35% {
-                opacity: 0;
-                transform: translate(-550px, 380px) rotate(-35deg) scale(1.1);
-            }
-            100% { opacity: 0; }
-        }
-
-        /* Scroll Reveal Animations */
-        .reveal-item {
-            opacity: 0;
-            transform: translateY(36px) scale(0.97);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-40px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(40px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .revealed {
-            opacity: 1 !important;
-            transform: translate(0, 0) scale(1) !important;
-        }
-
-        /* Piringan Hitam (Vinyl) & Jarum Tonearm */
-        @keyframes spinVinyl {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .vinyl-disc {
-            background: repeating-radial-gradient(
-                circle at center,
-                #1a1025 0px,
-                #1a1025 4px,
-                #2c1c3d 5px,
-                #1a1025 6px
-            );
-            animation: spinVinyl 10s linear infinite;
-        }
-        .vinyl-paused {
-            animation-play-state: paused;
-        }
-
-        .tonearm {
-            transform-origin: 22px 22px;
-            transform: rotate(-28deg);
-            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .tonearm-playing {
-            transform: rotate(4deg);
-        }
-
-        /* Preloader Curtain */
-        #openingCurtain {
-            transition: opacity 0.9s ease, transform 1s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .curtain-open {
-            opacity: 0;
-            transform: translateY(-100%);
-            pointer-events: none;
-        }
-
-        /* Partikel Kursor & Burst */
-        .sparkle-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 60;
-            animation: sparkleFade 0.9s ease-out forwards;
-        }
-        @keyframes sparkleFade {
-            0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
-            100% { transform: translate(-50%, -95%) scale(1.25) rotate(180deg); opacity: 0; }
-        }
-
-        .love-burst-item {
-            position: fixed;
-            pointer-events: none;
-            z-index: 70;
-            animation: burstFly var(--dur, 2.2s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes burstFly {
-            0% {
-                transform: translate(0, 0) scale(0.3) rotate(0deg);
-                opacity: 1;
-            }
-            70% { opacity: 1; }
-            100% {
-                transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot));
-                opacity: 0;
-            }
-        }
-
-        /* Typewriter Cursor */
-        .typing-cursor::after {
-            content: '|';
-            animation: blinkCursor 0.8s infinite;
-            color: #ec4899;
-        }
-        @keyframes blinkCursor {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
+        body { font-family: 'Quicksand', sans-serif; background-color: #0f071e; color: #f3e8ff; overflow-x: hidden; }
+        .glass { background: rgba(26, 16, 47, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(139, 92, 246, 0.3); }
+        .glow-text { text-shadow: 0 0 15px rgba(236, 72, 153, 0.6), 0 0 30px rgba(139, 92, 246, 0.6); }
+        .vinyl-spin { animation: spin 4s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-pink-200 selection:text-plum">
+<body class="selection:bg-pink-500 selection:text-white" onload="loadPhotos()">
 
-    <!-- ==========================================================
-         0. OPENING CURTAIN / PRELOADER SPESIAL UNTUK DENAYA
-         ========================================================== -->
-    <div id="openingCurtain" class="fixed inset-0 z-50 dreamy-aurora flex flex-col items-center justify-center p-6 text-center">
-        <div class="relative mb-6">
-            <div class="w-24 h-24 rounded-full bg-white/80 shadow-xl flex items-center justify-center text-5xl animate-float-slow border border-pink-200">
-                🌙
-            </div>
-            <span class="absolute -top-2 -right-3 text-2xl text-pink-400 animate-ping">✦</span>
-            <span class="absolute -bottom-1 -left-3 text-xl text-purple-400 animate-pulse">✧</span>
-        </div>
-
-        <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-pink-500 font-semibold mb-2">
-            A Little Universe Made Specially For
-        </p>
-        <h1 class="font-display italic text-5xl sm:text-7xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-rose-500 bg-clip-text text-transparent mb-4 drop-shadow-sm">
-            Denaya
-        </h1>
-        <p class="text-plumSoft text-sm sm:text-base max-w-md mb-8 leading-relaxed">
-            Sebuah ruang kecil berisi kisah perjalanan idola kesayanganmu, melodi manis, dan ucapan cinta khusus untukmu.
-        </p>
-
-        <button onclick="enterUniverse(event)" class="group relative px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500 bg-[length:200%_auto] hover:bg-right text-white font-semibold text-sm sm:text-base shadow-xl shadow-pink-300/50 transition-all duration-500 transform hover:scale-105 active:scale-95 flex items-center gap-3">
-            <i class="fa-solid fa-sparkles animate-pulse"></i>
-            <span>Buka Kejutan Untuk Denaya</span>
-            <i class="fa-solid fa-heart text-pink-100 group-hover:scale-125 transition-transform"></i>
-        </button>
-    </div>
-
-    <!-- ==========================================================
-         DEKORASI BINTANG JATUH & PARTIKEL LATAR BELAKANG
-         ========================================================== -->
-    <div class="shooting-star" style="top: 8%; left: 85%; animation-delay: 0.5s;"></div>
-    <div class="shooting-star" style="top: 22%; left: 95%; animation-delay: 2.8s;"></div>
-    <div class="shooting-star" style="top: 45%; left: 80%; animation-delay: 4.5s;"></div>
-    <div id="floatingAmbientLayer" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
-
-    <!-- ==========================================================
-         FLOATING NAVBAR
-         ========================================================== -->
-    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-5xl glass-card rounded-full px-5 sm:px-7 py-3 flex items-center justify-between">
-        <a href="#home" class="font-display italic font-bold text-xl sm:text-2xl text-plum flex items-center gap-2">
-            <span class="text-pink-500 animate-pulse">🌙</span>
-            <span>Denaya's Universe</span>
-        </a>
-
-        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-plumSoft">
-            <a href="#home" class="hover:text-pink-600 transition">For Denaya</a>
-            <a href="#journey" class="hover:text-pink-600 transition">Ariana's Journey</a>
-            <a href="#gallery" class="hover:text-pink-600 transition">Gallery</a>
-            <a href="#music" class="hover:text-pink-600 transition">Our Songs</a>
-        </div>
-
-        <div class="flex items-center gap-2">
-            <button onclick="triggerLoveBurst(event)" class="px-3.5 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 text-xs font-semibold transition transform active:scale-90 flex items-center gap-1.5" title="Kirim Cinta ke Denaya">
-                <span>💖</span>
-                <span class="hidden sm:inline">Send Love</span>
+    <!-- OVERLAY PEMBUKA -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 bg-[#0f071e] flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/40 via-transparent to-transparent pointer-events-none"></div>
+        <div class="relative z-10 max-w-md w-full glass p-8 rounded-3xl shadow-2xl border border-purple-500/30">
+            <div class="text-5xl mb-4 animate-bounce">🖤💜</div>
+            <h1 class="text-3xl font-bold mb-2 text-pink-400 font-poppins">Special Delivery</h1>
+            <p class="text-purple-200 mb-6 text-sm">Sebuah kejutan kecil spesial buat ulang tahun ke-18 <br><span class="font-bold text-white text-base">Denaya Hana Almira</span></p>
+            <button onclick="startExperience()" class="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-500 rounded-2xl font-bold text-white shadow-lg hover:opacity-90 transform active:scale-95 transition">
+                Buka Kejutan ✨
             </button>
-            <button onclick="openLoveLetterModal()" class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-xs sm:text-sm font-medium shadow-md transition transform active:scale-95 flex items-center gap-1.5">
-                <i class="fa-solid fa-envelope-open-text"></i>
-                <span>Surat Cinta</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- ==========================================================
-         1. HERO SECTION: FOR DENAYA, MY MOONLIGHT
-         ========================================================== -->
-    <header id="home" class="relative min-h-screen dreamy-aurora flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 overflow-hidden">
-        <!-- Awan & Simbol Melayang -->
-        <div class="absolute top-28 left-6 sm:left-20 text-4xl sm:text-5xl opacity-60 animate-float-slow select-none pointer-events-none">☁️</div>
-        <div class="absolute top-36 right-8 sm:right-24 text-3xl sm:text-4xl text-pink-400 opacity-70 animate-float-reverse select-none pointer-events-none">✨</div>
-        <div class="absolute bottom-24 left-10 sm:left-28 text-3xl text-purple-400 opacity-60 animate-float-reverse select-none pointer-events-none">🫧</div>
-        <div class="absolute bottom-28 right-8 sm:right-24 text-4xl sm:text-5xl opacity-60 animate-float-slow select-none pointer-events-none">☁️</div>
-
-        <div class="max-w-4xl mx-auto text-center z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-pink-200 text-pink-600 text-xs sm:text-sm font-semibold mb-6 shadow-sm animate-bounce">
-                <span>🌙</span>
-                <span>Dedicated Exclusively to Denaya</span>
-            </div>
-
-            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-plum leading-[1.08] mb-5">
-                For <span class="italic bg-gradient-to-r from-pink-500 via-purple-500 to-rose-500 bg-clip-text text-transparent">Denaya</span>,<br>
-                <span class="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold text-plum/90">My Favorite Moonlight</span>
-            </h1>
-
-            <!-- Kartu Pesan Utama dengan Efek Typewriter -->
-            <div class="glass-card shimmer-card rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto mb-9 shadow-xl">
-                <div class="flex items-center justify-center gap-2 text-pink-500 mb-3">
-                    <i class="fa-solid fa-heart animate-pulse"></i>
-                    <span class="text-xs uppercase tracking-widest font-bold">A Note From My Heart</span>
-                    <i class="fa-solid fa-heart animate-pulse"></i>
-                </div>
-
-                <p id="typewriterHeroText" class="font-serif italic text-plum text-base sm:text-xl leading-relaxed min-h-[96px] typing-cursor"></p>
-
-                <div class="mt-6 pt-4 border-t border-pink-100 flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="triggerLoveBurst(event)" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white text-xs sm:text-sm font-semibold shadow-md transition transform hover:scale-105 active:scale-95 flex items-center gap-2">
-                        <span>🌸</span>
-                        <span>Taburkan Cinta untuk Denaya</span>
-                    </button>
-                    <button onclick="openLoveLetterModal()" class="px-5 py-2.5 rounded-full bg-white hover:bg-pink-50 text-plum border border-pink-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-                        <i class="fa-solid fa-feather-pointed text-purple-500"></i>
-                        <span>Baca Surat Lengkap</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tombol Navigasi Cepat -->
-            <div class="flex flex-wrap items-center justify-center gap-4">
-                <a href="#journey" class="px-7 py-3.5 rounded-full bg-plum text-white font-medium text-sm sm:text-base hover:bg-purple-900 transition shadow-lg flex items-center gap-2.5 group">
-                    <span>Perjalanan Ariana Grande</span>
-                    <i class="fa-solid fa-arrow-down text-xs group-hover:translate-y-1 transition-transform"></i>
-                </a>
-                <a href="#music" class="px-7 py-3.5 rounded-full bg-white/90 text-plum border border-pink-200 font-medium text-sm sm:text-base hover:bg-pink-50 transition shadow-sm flex items-center gap-2">
-                    <i class="fa-solid fa-compact-disc text-pink-500 animate-spin"></i>
-                    <span>Putar Lagu Untuk Denaya</span>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==========================================================
-         2. HISTORIC JOURNEY TIMELINE (2008 – PRESENT)
-         ========================================================== -->
-    <section id="journey" class="py-24 px-4 sm:px-6 max-w-6xl mx-auto relative">
-        <div class="text-center max-w-2xl mx-auto mb-16 reveal-item">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-widest mb-3">
-                Complete Historic Timeline
-            </span>
-            <h2 class="font-display italic text-4xl sm:text-6xl font-bold text-plum mb-4">
-                The Journey of Ariana Grande
-            </h2>
-            <p class="text-plumSoft text-sm sm:text-base leading-relaxed">
-                Dari panggung teater Broadway hingga menjadi ikon pop legendaris dunia—inilah kisah lengkap di balik setiap era kesayangan <strong>Denaya</strong>.
-            </p>
-        </div>
-
-        <!-- Kontainer Timeline Vertikal -->
-        <div class="relative">
-            <!-- Garis Latar Timeline -->
-            <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-pink-200/70 rounded-full"></div>
-            <!-- Garis Progres Cahaya (Terisi saat di-scroll) -->
-            <div id="timelineProgressLine" class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 w-1 bg-gradient-to-b from-pink-500 via-purple-500 to-rose-400 rounded-full shadow-[0_0_12px_rgba(236,72,153,0.7)]" style="height: 0%;"></div>
-
-            <!-- Item Timeline di-render oleh JS -->
-            <div id="timelineContainer" class="space-y-12 md:space-y-16"></div>
-        </div>
-    </section>
-
-    <!-- ==========================================================
-         3. AESTHETIC & INTERACTIVE PHOTO GALLERY
-         ========================================================== -->
-    <section id="gallery" class="py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-pink-100/50 to-transparent">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-bold uppercase tracking-widest mb-3">
-                    Curated Visuals For Denaya
-                </span>
-                <h2 class="font-display italic text-4xl sm:text-6xl font-bold text-plum mb-4">
-                    Iconic Gallery & Moments
-                </h2>
-                <p class="text-plumSoft text-sm sm:text-base">
-                    Potret bersejarah Ariana di berbagai era. Klik foto mana saja untuk melihat detail cerita dan pesan kecil untuk Denaya.
-                </p>
-            </div>
-
-            <!-- Tombol Filter Kategori -->
-            <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal-item">
-                <button onclick="filterGallery('all')" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-plum text-white shadow-md transition-all" data-filter="all">
-                    ✨ Semua Momen
-                </button>
-                <button onclick="filterGallery('eras')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/85 text-plum hover:bg-pink-100 transition-all" data-filter="eras">
-                    💿 Iconic Eras
-                </button>
-                <button onclick="filterGallery('stage')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/85 text-plum hover:bg-pink-100 transition-all" data-filter="stage">
-                    🎤 Red Carpet & Stage
-                </button>
-                <button onclick="filterGallery('aesthetic')" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white/85 text-plum hover:bg-pink-100 transition-all" data-filter="aesthetic">
-                    🫧 Aesthetic & Wicked
-                </button>
-            </div>
-
-            <!-- Grid Galeri -->
-            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Diisi oleh JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================
-         4. INTERACTIVE VINYL MUSIC PLAYER (WEB AUDIO SYNTH)
-         ========================================================== -->
-    <section id="music" class="py-24 px-4 sm:px-6 max-w-5xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal-item">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase tracking-widest mb-3">
-                Denaya's Soundtrack
-            </span>
-            <h2 class="font-display italic text-4xl sm:text-6xl font-bold text-plum mb-4">
-                Melodies Made For You
-            </h2>
-            <p class="text-plumSoft text-sm sm:text-base">
-                Tekan tombol <strong>Play</strong> untuk memutar piringan hitam dan mendengarkan melodi lembut yang terinspirasi dari lagu-lagu Ariana Grande favoritmu.
-            </p>
-        </div>
-
-        <div class="glass-card rounded-[2rem] p-6 sm:p-10 shadow-2xl reveal-item">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Kiri: Turntable Vinyl + Tonearm -->
-                <div class="lg:col-span-5 flex flex-col items-center text-center">
-                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-gradient-to-br from-pink-100/90 via-purple-100/80 to-white p-5 shadow-inner border border-white flex items-center justify-center mb-6">
-                        <!-- Jarum Pemutar (Tonearm) -->
-                        <div id="vinylTonearm" class="tonearm absolute top-3 right-3 z-20 pointer-events-none">
-                            <svg width="70" height="135" viewBox="0 0 70 135" fill="none">
-                                <circle cx="48" cy="22" r="14" fill="#FBCFE8" stroke="#DB2777" stroke-width="3"/>
-                                <circle cx="48" cy="22" r="5" fill="#2E1042"/>
-                                <path d="M48 22 L28 85 L18 112" stroke="#6B4C7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                                <rect x="10" y="106" width="14" height="20" rx="3" transform="rotate(20 10 106)" fill="#EC4899"/>
-                            </svg>
-                        </div>
-
-                        <!-- Piringan Hitam -->
-                        <div id="vinylDisc" class="vinyl-disc vinyl-paused w-52 h-52 sm:w-56 sm:h-56 rounded-full shadow-2xl flex items-center justify-center border-4 border-purple-300/40">
-                            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pink-300 via-rose-200 to-purple-200 border-4 border-white flex flex-col items-center justify-center p-2 shadow-md">
-                                <span class="text-[9px] font-bold uppercase tracking-widest text-plum">For Denaya</span>
-                                <span id="vinylCenterEra" class="font-display italic font-bold text-sm text-pink-700 leading-tight mt-0.5">Positions</span>
-                                <div class="w-2.5 h-2.5 rounded-full bg-plum mt-1"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Info Lagu Aktif -->
-                    <h3 id="playerTitle" class="font-serif text-2xl font-bold text-plum">pov (For Denaya)</h3>
-                    <p id="playerSubtitle" class="text-xs font-semibold uppercase tracking-wider text-pink-500 mt-1">Positions Era • 2020</p>
-                    <p id="playerMessage" class="text-xs sm:text-sm text-plumSoft mt-3 max-w-xs leading-relaxed italic">
-                        "Aku ingin mencintaimu seindah cara kamu membuat duniaku terasa begitu hangat, Denaya."
-                    </p>
-
-                    <!-- Audio Visualizer Spectrum -->
-                    <div id="spectrumBars" class="flex items-end justify-center gap-1.5 h-10 mt-5 mb-3">
-                        <div class="spec-bar w-1.5 bg-pink-400 rounded-full h-2 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-purple-400 rounded-full h-3 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-rose-400 rounded-full h-2 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-pink-500 rounded-full h-4 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-purple-500 rounded-full h-2 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-pink-400 rounded-full h-3 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-indigo-400 rounded-full h-2 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-rose-400 rounded-full h-3 transition-all duration-150"></div>
-                        <div class="spec-bar w-1.5 bg-purple-400 rounded-full h-2 transition-all duration-150"></div>
-                    </div>
-
-                    <!-- Progress Bar -->
-                    <div class="w-full max-w-xs mb-4">
-                        <div class="w-full h-1.5 bg-pink-100 rounded-full overflow-hidden">
-                            <div id="songProgressBar" class="h-full bg-gradient-to-r from-pink-500 to-purple-500 w-0 transition-all duration-300"></div>
-                        </div>
-                        <div class="flex justify-between text-[10px] text-plumSoft mt-1 font-medium">
-                            <span id="currentTimeLabel">0:00</span>
-                            <span id="totalTimeLabel">3:21</span>
-                        </div>
-                    </div>
-
-                    <!-- Kontrol Pemutar -->
-                    <div class="flex items-center gap-5">
-                        <button onclick="prevTrack()" class="w-11 h-11 rounded-full bg-white hover:bg-pink-50 text-plum shadow-sm border border-pink-100 flex items-center justify-center transition transform active:scale-90">
-                            <i class="fa-solid fa-backward-step"></i>
-                        </button>
-                        <button onclick="toggleMusicPlay()" class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-xl shadow-xl shadow-pink-300/50 flex items-center justify-center transition transform hover:scale-105 active:scale-95">
-                            <i id="mainPlayIcon" class="fa-solid fa-play ml-0.5"></i>
-                        </button>
-                        <button onclick="nextTrack()" class="w-11 h-11 rounded-full bg-white hover:bg-pink-50 text-plum shadow-sm border border-pink-100 flex items-center justify-center transition transform active:scale-90">
-                            <i class="fa-solid fa-forward-step"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Kanan: Playlist Lagu -->
-                <div class="lg:col-span-7">
-                    <div class="flex items-center justify-between mb-4">
-                        <h4 class="font-serif text-xl font-bold text-plum">Denaya's Special Tracklist</h4>
-                        <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold">
-                            <i class="fa-solid fa-music mr-1"></i>5 Melodies
-                        </span>
-                    </div>
-
-                    <div id="tracklistContainer" class="space-y-3">
-                        <!-- Diisi via JS -->
-                    </div>
-
-                    <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-100 flex items-center justify-between gap-4">
-                        <div class="text-xs text-plumSoft">
-                            <p class="font-bold text-plum">Suka dengan melodinya, Denaya?</p>
-                            <p class="mt-0.5">Klik tombol di samping untuk merayakan momen ini dengan hujan cinta!</p>
-                        </div>
-                        <button onclick="triggerLoveBurst(event)" class="shrink-0 px-4 py-2.5 rounded-full bg-white hover:bg-pink-100 text-pink-600 text-xs font-bold shadow-sm border border-pink-200 transition transform active:scale-95">
-                            ✨ Rayakan
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================
-         FOOTER PENUTUP ROMANTIS
-         ========================================================== -->
-    <footer class="py-16 px-4 text-center border-t border-pink-200/60 bg-white/50 relative overflow-hidden">
-        <div class="max-w-xl mx-auto">
-            <div class="text-3xl mb-3 animate-float-slow">🌙✨💖</div>
-            <h3 class="font-display italic text-3xl sm:text-4xl font-bold text-plum mb-3">
-                "In every lifetime, I'd still find you, Denaya."
-            </h3>
-            <p class="text-plumSoft text-xs sm:text-sm mb-6">
-                Dibuat khusus sebagai hadiah kecil untuk merayakan senyummu dan semua hal yang kamu sukai.
-            </p>
-            <button onclick="triggerLoveBurst(event)" class="px-6 py-2.5 rounded-full bg-plum text-white text-xs font-semibold hover:bg-purple-900 transition shadow">
-                Kirim Pelukan & Cinta Lagi 💕
-            </button>
-        </div>
-    </footer>
-
-    <!-- ==========================================================
-         MODAL LIGHTBOX GALERI (DENGAN NAVIGASI NEXT/PREV)
-         ========================================================== -->
-    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-plum/75 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightboxModal(event)">
-        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative transform transition-all" onclick="event.stopPropagation()">
-            <button onclick="closeLightboxModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-pink-100 text-plum flex items-center justify-center shadow-md transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Tombol Navigasi Kiri/Kanan -->
-            <button onclick="navigateLightbox(-1)" class="absolute left-3 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-plum flex items-center justify-center shadow-md transition">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <button onclick="navigateLightbox(1)" class="absolute right-3 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-plum flex items-center justify-center shadow-md transition">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
-
-            <div class="w-full h-72 sm:h-96 bg-pink-50 overflow-hidden">
-                <img id="lbImage" src="" alt="" class="w-full h-full object-cover">
-            </div>
-
-            <div class="p-6 sm:p-8">
-                <span id="lbEra" class="text-xs font-bold uppercase tracking-widest text-pink-500">Era</span>
-                <h3 id="lbTitle" class="font-serif text-2xl sm:text-3xl font-bold text-plum mt-1">Judul</h3>
-                <p id="lbStory" class="text-sm text-plumSoft mt-2 leading-relaxed">Cerita foto</p>
-                <div class="mt-4 p-3.5 rounded-2xl bg-pink-50 border border-pink-100 text-xs text-pink-700 italic font-medium">
-                    <i class="fa-solid fa-heart mr-1.5 text-pink-500"></i>
-                    <span id="lbDenayaNote">Catatan untuk Denaya</span>
-                </div>
-            </div>
         </div>
     </div>
 
-    <!-- ==========================================================
-         MODAL SURAT CINTA SPESIAL UNTUK DENAYA
-         ========================================================== -->
-    <div id="loveLetterModal" class="fixed inset-0 z-50 hidden bg-plum/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLoveLetterModal(event)">
-        <div class="glass-card bg-white/95 rounded-[2rem] max-w-lg w-full p-7 sm:p-10 shadow-2xl relative text-center" onclick="event.stopPropagation()">
-            <button onclick="closeLoveLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-plum flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 text-3xl flex items-center justify-center mx-auto mb-4 shadow-inner animate-float-slow">
-                💌
+    <!-- KONTEN UTAMA -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000 hidden">
+        
+        <!-- HEADER & MUSIC PLAYER -->
+        <header class="relative py-12 px-4 text-center max-w-4xl mx-auto">
+            <div class="absolute top-4 right-4 flex items-center gap-3 glass px-4 py-2 rounded-full">
+                <div id="vinyl-icon" class="w-8 h-8 rounded-full bg-black border-2 border-pink-500 flex items-center justify-center">
+                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                </div>
+                <div class="text-left">
+                    <p class="text-xs font-bold text-pink-400">About You - The 1975</p>
+                    <p class="text-[10px] text-purple-300" id="music-status">Ketuk untuk putar musik 🎶</p>
+                </div>
+                <button onclick="toggleMusic()" id="music-btn" class="bg-pink-500 text-white p-2 rounded-full hover:bg-pink-600 transition text-xs">Play</button>
             </div>
 
-            <span class="text-xs font-bold uppercase tracking-widest text-pink-500">Special Love Letter</span>
-            <h3 class="font-display italic text-3xl sm:text-4xl font-bold text-plum mt-1 mb-4">
-                Untuk Denaya Tersayang
-            </h3>
+            <div class="mt-8">
+                <span class="inline-block bg-purple-900/60 text-pink-300 px-4 py-1 rounded-full text-sm font-semibold mb-3 border border-purple-500/30">5 Desember 2008 — Sweet 18 🎉</span>
+                <h1 class="text-4xl md:text-6xl font-bold font-poppins glow-text mb-2">Denaya Hana Almira</h1>
+                <p class="text-purple-300 italic text-lg font-sacramento">"Do you think I have forgotten about you?"</p>
+            </div>
+        </header>
 
-            <div class="text-left bg-pearl/90 rounded-2xl p-5 border border-pink-100 space-y-3 text-sm text-plumSoft leading-relaxed mb-6">
-                <p>Hai <strong>Denaya</strong>,</p>
-                <p>
-                    Aku tahu betapa kamu menyukai lagu-lagu dan setiap perjalanan karier Ariana Grande. Jadi, aku membuat halaman kecil ini khusus untukmu—supaya setiap kali kamu membukanya, kamu selalu ingat betapa berharganya kamu buatku.
-                </p>
-                <p>
-                    Sama seperti lirik lagu <em>"Moonlight"</em> dan <em>"pov"</em>, kehadiranku di sisimu selalu ingin menjadi tempat paling nyaman yang bikin kamu tersenyum setiap hari.
-                </p>
-                <p class="font-serif italic text-plum font-semibold pt-1">
-                    Terima kasih sudah menjadi bagian terindah di hariku, Denaya. 🌙💖
-                </p>
+        <!-- KUE ULANG TAHUN INTERAKTIF -->
+        <section class="max-w-md mx-auto px-4 my-8 text-center">
+            <div class="glass p-6 rounded-3xl relative overflow-hidden">
+                <h2 class="text-xl font-bold text-pink-300 mb-4">🎂 Tiup Lilin ke-18 Kamu!</h2>
+                <div class="relative py-8 flex justify-center items-center">
+                    <div class="relative w-48 h-36 bg-gradient-to-t from-purple-800 to-pink-600 rounded-2xl shadow-inner flex flex-col justify-end items-center pb-4 border-t-4 border-white/40">
+                        <div class="absolute -top-12 w-6 h-14 bg-white rounded-full flex justify-center items-start pt-1 shadow-md">
+                            <span class="text-purple-900 font-bold text-xs">18</span>
+                        </div>
+                        <div id="candle-flame" class="absolute -top-20 w-4 h-6 bg-yellow-400 rounded-full animate-pulse shadow-[0_0_15px_#facc15] cursor-pointer" onclick="blowCandle()" title="Klik untuk tiup lilin!"></div>
+                    </div>
+                </div>
+                <p id="candle-text" class="text-xs text-purple-200 mt-2">Klik api lilin di atas atau tombol tiup untuk merayakan!</p>
+                <button onclick="blowCandle()" class="mt-4 px-6 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-sm font-bold transition shadow-md">Tiup Lilin 🌬️</button>
+            </div>
+        </section>
+
+        <!-- GALERI FOTO MEMORI (DENGAN LOCALSTORAGE) -->
+        <section class="max-w-4xl mx-auto px-4 my-12">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-pink-300 font-poppins">📸 Galeri Kenangan Denaya</h2>
+                <p class="text-xs text-purple-300">Foto yang kamu tambahkan akan tersimpan otomatis di perangkat ini</p>
             </div>
 
-            <div class="flex items-center justify-center gap-3">
-                <button onclick="triggerLoveBurst(event)" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs sm:text-sm font-semibold shadow-md hover:opacity-95 transition">
-                    💖 Kirim Cinta Balik
+            <!-- Grid Foto -->
+            <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Foto-foto dimuat otomatis lewat JavaScript -->
+            </div>
+
+            <!-- Tombol Tambah Foto & Reset -->
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <label class="cursor-pointer inline-flex items-center gap-2 px-6 py-3 bg-purple-700 hover:bg-purple-600 text-white rounded-2xl text-sm font-bold shadow-lg transition">
+                    <span>➕ Tambah Foto ke Galeri</span>
+                    <input type="file" id="image-upload" accept="image/*" class="hidden" onchange="uploadAndSaveImage(event)">
+                </label>
+                <button onclick="resetPhotos()" class="px-4 py-3 bg-red-900/60 hover:bg-red-800 text-pink-200 rounded-2xl text-xs font-bold transition border border-red-500/30">
+                    🔄 Reset Galeri Default
                 </button>
-                <button onclick="closeLoveLetterModal()" class="px-5 py-3 rounded-full bg-pink-50 text-plum text-xs sm:text-sm font-semibold hover:bg-pink-100 transition">
-                    Tutup
-                </button>
             </div>
-        </div>
+        </section>
+
+        <!-- KARTU UCAPAN / SURAT SPESIAL -->
+        <section class="max-w-2xl mx-auto px-4 my-12">
+            <div class="glass p-8 rounded-3xl shadow-xl border-l-4 border-pink-500">
+                <h3 class="text-xl font-bold text-pink-400 mb-3 font-poppins">💌 Pesan Spesial untuk Kamu</h3>
+                <p class="text-purple-100 text-sm leading-relaxed mb-4">
+                    Hai Denaya Hana Almira, selamat ulang tahun yang ke-18 ya! Semoga di umur yang baru ini (legal age nih!), semua impian, hal-hal baik, dan kebahagiaan selalu menyertai hari-hari kamu. Tetap jadi pribadi yang hebat, menyenangkan, dan selalu bersinar seperti idola kamu. Enjoy your special day! ✨
+                </p>
+                <p class="text-right text-xs text-pink-300 font-bold">— Dari seseorang yang spesial buat kamu 🖤</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center py-8 text-xs text-purple-400 border-t border-purple-900/50 mt-12">
+            <p>Made with 💜 for Denaya Hana Almira • Kuromi & Ariana Grande Theme</p>
+        </footer>
+
     </div>
 
-    <!-- ==========================================================
-         JAVASCRIPT: ANIMASI, TIMELINE, GALERI & WEB AUDIO
-         ========================================================== -->
+    <!-- JAVASCRIPT INTERAKTIF -->
     <script>
-        // ==========================================
-        // 1. PRELOADER & TYPEWRITER HERO
-        // ==========================================
-        const heroQuote = "Sama seperti melodi Ariana Grande yang selalu menenangkan hati, senyummu adalah hal terindah yang selalu kutunggu setiap hari, Denaya. Selamat menjelajahi dunia kecil yang kubuat khusus untukmu.";
-        let charIndex = 0;
-
-        function startHeroTypewriter() {
-            const target = document.getElementById('typewriterHeroText');
-            if (!target) return;
-            target.textContent = '';
-            charIndex = 0;
-
-            function typeChar() {
-                if (charIndex < heroQuote.length) {
-                    target.textContent += heroQuote.charAt(charIndex);
-                    charIndex++;
-                    setTimeout(typeChar, 28);
-                } else {
-                    target.classList.remove('typing-cursor');
-                }
-            }
-            typeChar();
-        }
-
-        function enterUniverse(event) {
-            const curtain = document.getElementById('openingCurtain');
-            curtain.classList.add('curtain-open');
-            triggerLoveBurst(event);
+        function startExperience() {
+            const overlay = document.getElementById('welcome-overlay');
+            const main = document.getElementById('main-content');
+            
+            overlay.style.opacity = '0';
             setTimeout(() => {
-                startHeroTypewriter();
-            }, 450);
+                overlay.style.display = 'none';
+                main.classList.remove('hidden');
+                main.classList.add('opacity-100');
+                
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }, 700);
         }
 
-        // ==========================================
-        // 2. PARTIKEL AMBIENT, KURSOR SPARKLE & LOVE BURST
-        // ==========================================
-        function initAmbientParticles() {
-            const layer = document.getElementById('floatingAmbientLayer');
-            const icons = ['✦', '✧', '♡', '🫧', '♪', '☁️'];
-            for (let i = 0; i < 18; i++) {
-                const el = document.createElement('div');
-                el.textContent = icons[i % icons.length];
-                el.className = 'absolute text-pink-300/60 select-none animate-float-slow';
-                el.style.left = `${Math.random() * 96}%`;
-                el.style.top = `${Math.random() * 96}%`;
-                el.style.fontSize = `${Math.floor(Math.random() * 14) + 12}px`;
-                el.style.animationDelay = `${(Math.random() * 5).toFixed(1)}s`;
-                layer.appendChild(el);
-            }
-        }
+        // Musik Ambient Synth ("About You" vibe)
+        let isPlaying = false;
+        let audioCtx = null;
 
-        // Kilau mengikuti gerakan mouse / sentuhan
-        let lastSparkleTime = 0;
-        function spawnCursorSparkle(x, y) {
-            const now = Date.now();
-            if (now - lastSparkleTime < 55) return;
-            lastSparkleTime = now;
+        function toggleMusic() {
+            const btn = document.getElementById('music-btn');
+            const status = document.getElementById('music-status');
+            const vinyl = document.getElementById('vinyl-icon');
 
-            const sparkles = ['✦', '✧', '💖', '✨', '🌸'];
-            const sp = document.createElement('span');
-            sp.className = 'sparkle-particle text-pink-400 text-sm select-none';
-            sp.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-            sp.style.left = `${x}px`;
-            sp.style.top = `${y}px`;
-            document.body.appendChild(sp);
-
-            setTimeout(() => sp.remove(), 900);
-        }
-
-        window.addEventListener('mousemove', (e) => spawnCursorSparkle(e.clientX, e.clientY));
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches[0]) spawnCursorSparkle(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        // Ledakan Cinta & Kelopak Bunga untuk Denaya
-        function triggerLoveBurst(event) {
-            const originX = event && event.clientX ? event.clientX : window.innerWidth / 2;
-            const originY = event && event.clientY ? event.clientY : window.innerHeight / 2;
-            const emojis = ['💖', '🌸', '✨', '🌙', '💜', '🫧', '🦋', '💕'];
-
-            for (let i = 0; i < 26; i++) {
-                const item = document.createElement('span');
-                item.className = 'love-burst-item text-xl sm:text-2xl select-none';
-                item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                item.style.left = `${originX}px`;
-                item.style.top = `${originY}px`;
-
-                const angle = (Math.PI * 2 * i) / 26 + (Math.random() * 0.4);
-                const distance = 90 + Math.random() * 210;
-                const tx = Math.cos(angle) * distance;
-                const ty = Math.sin(angle) * distance - 60;
-                const rot = (Math.random() - 0.5) * 360;
-                const dur = (1.5 + Math.random() * 1.1).toFixed(2) + 's';
-
-                item.style.setProperty('--tx', `${tx}px`);
-                item.style.setProperty('--ty', `${ty}px`);
-                item.style.setProperty('--rot', `${rot}deg`);
-                item.style.setProperty('--dur', dur);
-
-                document.body.appendChild(item);
-                setTimeout(() => item.remove(), 2600);
-            }
-        }
-
-        // ==========================================
-        // 3. DATA PERJALANAN KARIER LENGKAP ARIANA GRANDE
-        // ==========================================
-        const journeyData = [
-            {
-                year: '2008 – 2012',
-                era: 'Broadway & Nickelodeon Beginnings',
-                badge: 'Where It All Started 🎭',
-                story: 'Perjalanan Ariana dimulai di panggung teater Broadway lewat musikal "13" pada tahun 2008. Namanya kemudian melambung di seluruh dunia sebagai Cat Valentine yang menggemaskan dalam serial Nickelodeon "Victorious" dan "Sam & Cat", di mana ia mulai mengunggah cover lagu Mariah Carey dan Whitney Houston yang memamerkan jangkauan vokal 4 oktafnya.',
-                funFact: 'Ariana mewarnai rambutnya menjadi merah terang setiap dua minggu sekali demi memerankan Cat Valentine!',
-                image: 'https://placehold.co/600x400/FCE7F3/831843?text=2008-2012:+Broadway+%26+Victorious'
-            },
-            {
-                year: '2013',
-                era: 'Yours Truly Era',
-                badge: 'Debut #1 Billboard 200 🎀',
-                story: 'Ariana resmi memulai karier musik solonya lewat album debut "Yours Truly". Dengan single hits "The Way" dan nuansa R&B pop klasik era 90-an, album ini langsung debut di posisi #1 Billboard 200 dan menjadikannya vokalis muda paling menjanjikan di industri musik.',
-                funFact: 'Judul awal album ini sebenarnya adalah "Daydreamin\'" sebelum akhirnya diubah menjadi "Yours Truly".',
-                image: 'https://placehold.co/600x400/FFE4E6/9F1239?text=2013:+Yours+Truly+Era'
-            },
-            {
-                year: '2014',
-                era: 'My Everything Era',
-                badge: 'Global Pop Sensation ✨',
-                story: 'Lewat album kedua "My Everything", Ariana menjelma menjadi superstar pop global. Deretan lagu raksasa seperti "Problem", "Break Free", "Bang Bang", dan "Love Me Harder" mendominasi radio dunia sekaligus mempopulerkan gaya kuncir kuda tinggi (high ponytail) yang ikonik.',
-                funFact: 'Ariana mencetak sejarah dengan menempatkan tiga lagu sekaligus di Top 10 Billboard Hot 100 di era ini.',
-                image: 'https://placehold.co/600x400/F3E8FF/6B21A8?text=2014:+My+Everything+Era'
-            },
-            {
-                year: '2016',
-                era: 'Dangerous Woman Era',
-                badge: 'Vocal Maturity & Confidence 🖤',
-                story: 'Menunjukkan sisi yang lebih dewasa dan berani, "Dangerous Woman" memadukan pop, R&B, dan dance-pop penuh tenaga. Lagu-lagu seperti "Into You" dan "Dangerous Woman" membuktikan kendali vokalnya yang luar biasa dan memberinya nominasi Grammy untuk Best Pop Vocal Album.',
-                funFact: 'Lagu "Into You" sering disebut oleh para kritikus musik sebagai salah satu lagu pop paling sempurna di dekade 2010-an.',
-                image: 'https://placehold.co/600x400/E9D5FF/4C1D95?text=2016:+Dangerous+Woman+Era'
-            },
-            {
-                year: '2018',
-                era: 'Sweetener Era',
-                badge: 'First Grammy Win & Healing ☁️',
-                story: 'Setelah melewati masa-masa sulit, Ariana merilis "Sweetener" sebagai simbol cahaya, penyembuhan, dan harapan. Diproduseri bersama Pharrell Williams dan Max Martin, lagu "no tears left to cry" dan "God is a woman" mengantarkannya meraih piala Grammy pertamanya.',
-                funFact: 'Sampul album dan judul lagu di era Sweetener banyak ditulis terbalik (upside-down) sebagai simbol cara baru melihat dunia.',
-                image: 'https://placehold.co/600x400/FEF3C7/92400E?text=2018:+Sweetener+Era'
-            },
-            {
-                year: '2019',
-                era: 'thank u, next Era',
-                badge: 'Historic Billboard Record 💍',
-                story: 'Hanya berselang enam bulan dari Sweetener, Ariana merilis album paling jujur dan bersejarah: "thank u, next". Ia memecahkan rekor legendaris dengan menguasai posisi #1 ("7 rings"), #2 ("break up with your girlfriend"), dan #3 ("thank u, next") di Billboard Hot 100 secara bersamaan—rekor yang terakhir kali dicapai The Beatles pada 1964.',
-                funFact: 'Lagu "thank u, next" ditulis dan direkam sebagai bentuk rasa syukur dan mencintai diri sendiri.',
-                image: 'https://placehold.co/600x400/FBCFE8/9D174D?text=2019:+thank+u,+next+Era'
-            },
-            {
-                year: '2020',
-                era: 'Positions Era',
-                badge: 'Romantic R&B & Orchestral Strings 🎻',
-                story: 'Di era "Positions", Ariana menghadirkan nuansa R&B lembut yang dipadukan dengan petikan biola orkestra yang romantis. Album ini melahirkan lagu "positions" dan balada cinta abadi "pov"—sebuah lagu tentang keinginan untuk mencintai diri sendiri seindah pasangan kita mencintai kita.',
-                funFact: 'Lagu "pov" menjadi salah satu lagu paling romantis yang sangat cocok didedikasikan untuk Denaya!',
-                image: 'https://placehold.co/600x400/DCFCE7/166534?text=2020:+Positions+Era'
-            },
-            {
-                year: '2024 – Present',
-                era: 'Eternal Sunshine & Wicked Era',
-                badge: 'Childhood Dream Come True 🫧☀️',
-                story: 'Ariana kembali memukau dunia lewat album ketujuh "eternal sunshine" dengan hits emosional "we can\'t be friends", sekaligus mewujudkan impian masa kecilnya memerankan Glinda the Good dalam film musikal "Wicked" yang mengantarkannya meraih nominasi Oscar.',
-                funFact: 'Sejak usia 10 tahun, Ariana sudah bermimpi memerankan Glinda di panggung maupun layar lebar.',
-                image: 'https://placehold.co/600x400/FFE4E6/BE123C?text=2024-Present:+Eternal+Sunshine+%26+Wicked'
-            }
-        ];
-
-        function renderTimeline() {
-            const container = document.getElementById('timelineContainer');
-            container.innerHTML = journeyData.map((item, idx) => {
-                const isEven = idx % 2 === 0;
-                return `
-                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 ${isEven ? '' : 'md:flex-row-reverse'}">
-                        <!-- Titik Bulan/Bintang Tengah -->
-                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white border-4 border-pink-400 shadow-lg items-center justify-center text-base z-10 animate-pulse">
-                            🌙
-                        </div>
-
-                        <!-- Kartu Era (Setengah Lebar di Desktop) -->
-                        <div class="w-full md:w-[46%] ${isEven ? 'reveal-left' : 'reveal-right'}">
-                            <div class="tilt-card glass-card shimmer-card rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl">
-                                <div class="relative h-52 overflow-hidden bg-pink-50">
-                                    <img src="${item.image}" alt="${item.era}" 
-                                         onerror="this.src='https://placehold.co/600x400/FCE7F3/2E1042?text=${encodeURIComponent(item.era)}'"
-                                         class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
-                                    <div class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-plum/85 backdrop-blur-sm text-white text-xs font-bold">
-                                        ${item.year}
-                                    </div>
-                                    <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/90 text-pink-600 text-[11px] font-semibold shadow-sm">
-                                        ${item.badge}
-                                    </div>
-                                </div>
-
-                                <div class="p-6 sm:p-7">
-                                    <h3 class="font-serif text-2xl font-bold text-plum mb-2">${item.era}</h3>
-                                    <p class="text-plumSoft text-xs sm:text-sm leading-relaxed mb-4">
-                                        ${item.story}
-                                    </p>
-                                    <div class="p-3.5 rounded-2xl bg-pink-50/90 border border-pink-100 text-xs text-plumSoft flex items-start gap-2.5">
-                                        <span class="text-pink-500 text-sm">✨</span>
-                                        <div>
-                                            <strong class="text-plum">Fun Fact:</strong> ${item.funFact}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Spacer Keseimbangan untuk Desktop -->
-                        <div class="hidden md:block md:w-[46%]"></div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Update Garis Progres Timeline saat Scroll
-        function updateTimelineProgress() {
-            const section = document.getElementById('journey');
-            const line = document.getElementById('timelineProgressLine');
-            if (!section || !line) return;
-
-            const rect = section.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            const totalScrollable = rect.height - windowHeight * 0.4;
-            const scrolled = windowHeight * 0.55 - rect.top;
-
-            let percent = (scrolled / totalScrollable) * 100;
-            percent = Math.max(0, Math.min(100, percent));
-            line.style.height = `${percent}%`;
-        }
-
-        // ==========================================
-        // 4. GALERI INTERAKTIF & LIGHTBOX
-        // ==========================================
-        const galleryItems = [
-            {
-                id: 0,
-                category: 'eras',
-                era: 'Sweetener World Tour',
-                title: 'Singing Beneath the Moon',
-                story: 'Momen magis saat Ariana tampil di bawah instalasi bulan raksasa bercahaya di atas panggung tur dunianya.',
-                denayaNote: 'Setiap kali melihat bulan, aku selalu ingat kamu, Denaya 🌙',
-                image: 'https://placehold.co/600x700/E9D5FF/3B1E4A?text=Sweetener+Moon+Stage'
-            },
-            {
-                id: 1,
-                category: 'stage',
-                era: 'Grammys Red Carpet',
-                title: 'The Iconic Cloud Dress',
-                story: 'Gaun tulle abu-abu berlapis raksasa yang mencuri perhatian seluruh dunia di karpet merah Grammy Awards.',
-                denayaNote: 'Elegan dan memukau, persis seperti pesona kamu di mataku ✨',
-                image: 'https://placehold.co/600x700/FCE7F3/831843?text=Grammys+Cloud+Gown'
-            },
-            {
-                id: 2,
-                category: 'aesthetic',
-                era: 'Wicked: Glinda',
-                title: 'Pastel Pink Perfection',
-                story: 'Pesona bak putri negeri dongeng dalam balutan gaun pink berkilau saat menghidupkan karakter Glinda.',
-                denayaNote: 'Warna pink lembut yang selalu bikin hati adem saat melihatnya 🌸',
-                image: 'https://placehold.co/600x700/FBCFE8/9D174D?text=Glinda+Pastel+Pink'
-            },
-            {
-                id: 3,
-                category: 'eras',
-                era: 'eternal sunshine',
-                title: 'Warmth & Memories',
-                story: 'Estetika hangat dari era album ketujuh Ariana yang bercerita tentang ketulusan cinta dan kenangan indah.',
-                denayaNote: 'Kenangan terindahku adalah setiap detik yang kuhabiskan bersamamu, Denaya ☀️',
-                image: 'https://placehold.co/600x700/FFE4E6/881337?text=eternal+sunshine+Era'
-            },
-            {
-                id: 4,
-                category: 'stage',
-                era: 'One Love Manchester',
-                title: 'Light in the Darkness',
-                story: 'Konser amal bersejarah yang membuktikan bahwa cinta dan musik jauh lebih kuat dari rasa takut.',
-                denayaNote: 'Kamu selalu jadi cahaya di setiap hariku, Denaya 💖',
-                image: 'https://placehold.co/600x700/DDD6FE/4C1D95?text=One+Love+Manchester'
-            },
-            {
-                id: 5,
-                category: 'aesthetic',
-                era: 'Positions Orchestra',
-                title: 'Soft Strings & Romance',
-                story: 'Visual lembut bergaya klasik tahun 60-an dengan balutan pita rambut dan alunan musik orkestra romantis.',
-                denayaNote: 'Lagu "pov" di era ini selalu mengingatkan aku betapa beruntungnya aku punya kamu 🎻',
-                image: 'https://placehold.co/600x700/F5D0FE/701A75?text=Positions+Aesthetic'
-            }
-        ];
-
-        let currentLightboxIndex = 0;
-        let currentFilteredGallery = [...galleryItems];
-
-        function renderGallery(filter = 'all') {
-            const grid = document.getElementById('galleryGrid');
-            currentFilteredGallery = filter === 'all'
-                ? galleryItems
-                : galleryItems.filter(item => item.category === filter);
-
-            grid.innerHTML = currentFilteredGallery.map((item, index) => `
-                <div onclick="openLightboxModal(${index})" class="tilt-card glass-card shimmer-card rounded-3xl overflow-hidden cursor-pointer group shadow-md hover:shadow-2xl">
-                    <div class="relative h-72 overflow-hidden bg-pink-50">
-                        <img src="${item.image}" alt="${item.title}"
-                             onerror="this.src='https://placehold.co/600x700/FCE7F3/2E1042?text=${encodeURIComponent(item.title)}'"
-                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-plum/75 via-plum/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                            <span class="text-white text-xs font-semibold flex items-center gap-2">
-                                <i class="fa-solid fa-expand text-pink-300"></i> Klik untuk buka detail & pesan
-                            </span>
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-500">${item.era}</span>
-                        <h3 class="font-serif text-xl font-bold text-plum mt-0.5">${item.title}</h3>
-                        <p class="text-xs text-plumSoft mt-1.5 line-clamp-2 leading-relaxed">${item.story}</p>
-                    </div>
-                </div>
-            `).join('');
-
-            attachTiltEffects();
-        }
-
-        function filterGallery(category) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                if (btn.dataset.filter === category) {
-                    btn.classList.remove('bg-white/85', 'text-plum');
-                    btn.classList.add('bg-plum', 'text-white', 'shadow-md');
-                } else {
-                    btn.classList.add('bg-white/85', 'text-plum');
-                    btn.classList.remove('bg-plum', 'text-white', 'shadow-md');
+            if (!isPlaying) {
+                isPlaying = true;
+                btn.innerText = 'Pause';
+                status.innerText = 'Now Playing: About You 🎶';
+                vinyl.classList.add('vinyl-spin');
+                
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    playAmbientMelody();
+                } catch(e) {
+                    console.log("Audio context not supported");
                 }
-            });
-            renderGallery(category);
-        }
-
-        function openLightboxModal(filteredIndex) {
-            currentLightboxIndex = filteredIndex;
-            updateLightboxContent();
-            document.getElementById('lightboxModal').classList.remove('hidden');
-        }
-
-        function updateLightboxContent() {
-            const item = currentFilteredGallery[currentLightboxIndex];
-            if (!item) return;
-            document.getElementById('lbImage').src = item.image;
-            document.getElementById('lbEra').textContent = item.era;
-            document.getElementById('lbTitle').textContent = item.title;
-            document.getElementById('lbStory').textContent = item.story;
-            document.getElementById('lbDenayaNote').textContent = item.denayaNote;
-        }
-
-        function navigateLightbox(step) {
-            currentLightboxIndex = (currentLightboxIndex + step + currentFilteredGallery.length) % currentFilteredGallery.length;
-            updateLightboxContent();
-        }
-
-        function closeLightboxModal(e) {
-            if (!e || e.target.id === 'lightboxModal') {
-                document.getElementById('lightboxModal').classList.add('hidden');
+            } else {
+                isPlaying = false;
+                btn.innerText = 'Play';
+                status.innerText = 'Musik dijeda';
+                vinyl.classList.remove('vinyl-spin');
+                if (audioCtx) audioCtx.suspend();
             }
         }
 
-        // ==========================================
-        // 5. PEMUTAR MUSIK VINIL (WEB AUDIO API SYNTH)
-        // ==========================================
-        const playlist = [
+        function playAmbientMelody() {
+            if (!isPlaying || !audioCtx) return;
+            const notes = [261.63, 329.63, 392.00, 523.25];
+            let note = notes[Math.floor(Math.random() * notes.length)];
+            
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(note, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 2);
+
+            if (isPlaying) {
+                setTimeout(playAmbientMelody, 2500);
+            }
+        }
+
+        // Fungsi Tiup Lilin
+        function blowCandle() {
+            const flame = document.getElementById('candle-flame');
+            const candleText = document.getElementById('candle-text');
+            
+            flame.style.display = 'none';
+            candleText.innerText = '🎉 Yeay! Lilin berhasil ditiup! Selamat ulang tahun ke-18 Denaya! 🎂';
+            
+            confetti({
+                particleCount: 120,
+                spread: 100,
+                origin: { y: 0.5 }
+            });
+        }
+
+        // --- SISTEM LOCALSTORAGE GALERI FOTO ---
+        const defaultPhotos = [
             {
-                title: "pov (For Denaya)",
-                subtitle: "Positions Era • 2020",
-                eraShort: "Positions",
-                duration: "3:21",
-                durationSec: 201,
-                message: "\"Aku ingin mencintaimu seindah cara kamu membuat duniaku terasa begitu hangat, Denaya.\"",
-                chords: [
-                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                    [220.00, 261.63, 329.63, 392.00], // Am7
-                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
-                    [196.00, 246.94, 293.66, 349.23]  // G7
-                ]
+                url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60",
+                badge: "Kuromi Vibes 🖤",
+                caption: "Cantik & Bersinar Terus!"
             },
             {
-                title: "Moonlight",
-                subtitle: "Dangerous Woman Era • 2016",
-                eraShort: "Moonlight",
-                duration: "3:22",
-                durationSec: 202,
-                message: "\"Kamu adalah 'Moonlight'-ku, Denaya—selalu bersinar lembut di setiap malamku.\"",
-                chords: [
-                    [293.66, 349.23, 440.00, 523.25], // Dm7
-                    [196.00, 246.94, 293.66, 392.00], // G6
-                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                    [220.00, 261.63, 329.63, 440.00]  // Am
-                ]
-            },
-            {
-                title: "we can't be friends",
-                subtitle: "eternal sunshine Era • 2024",
-                eraShort: "eternal sunshine",
-                duration: "3:48",
-                durationSec: 228,
-                message: "\"Melodi synth-pop hangat untuk menemani hari-hari manis Denaya.\"",
-                chords: [
-                    [349.23, 440.00, 523.25, 659.25], // Fmaj7
-                    [392.00, 493.88, 587.33, 659.25], // G6
-                    [440.00, 523.25, 659.25, 783.99], // Am7
-                    [329.63, 392.00, 493.88, 587.33]  // Em7
-                ]
-            },
-            {
-                title: "Into You",
-                subtitle: "Dangerous Woman Era • 2016",
-                eraShort: "Into You",
-                duration: "4:04",
-                durationSec: 244,
-                message: "\"Setiap detik bersamamu selalu bikin hatiku berdebar lebih indah, Denaya.\"",
-                chords: [
-                    [246.94, 293.66, 369.99, 440.00], // Bm7
-                    [196.00, 246.94, 293.66, 369.99], // Gmaj7
-                    [293.66, 369.99, 440.00, 554.37], // Dmaj7
-                    [220.00, 277.18, 329.63, 415.30]  // Amaj7
-                ]
-            },
-            {
-                title: "no tears left to cry",
-                subtitle: "Sweetener Era • 2018",
-                eraShort: "Sweetener",
-                duration: "3:25",
-                durationSec: 205,
-                message: "\"Semoga harimu selalu penuh senyum dan kebahagiaan tanpa batas, Denaya!\"",
-                chords: [
-                    [220.00, 261.63, 329.63, 392.00], // Am7
-                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
-                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                    [196.00, 246.94, 293.66, 392.00]  // G
-                ]
+                url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=60",
+                badge: "Ariana Energy ✨",
+                caption: "Sweet 18th Milestone"
             }
         ];
 
-        let currentTrackIdx = 0;
-        let isMusicPlaying = false;
-        let audioContext = null;
-        let chordTimer = null;
-        let progressTimer = null;
-        let specTimer = null;
-        let elapsedSeconds = 0;
-        let chordStep = 0;
+        function loadPhotos() {
+            let savedPhotos = JSON.parse(localStorage.getItem('denaya_photos'));
+            if (!savedPhotos) {
+                savedPhotos = defaultPhotos;
+                localStorage.setItem('denaya_photos', JSON.stringify(savedPhotos));
+            }
+            renderPhotos(savedPhotos);
+        }
 
-        function renderTracklist() {
-            const container = document.getElementById('tracklistContainer');
-            container.innerHTML = playlist.map((track, idx) => {
-                const active = idx === currentTrackIdx;
-                return `
-                    <div onclick="selectTrack(${idx})"
-                         class="p-4 rounded-2xl cursor-pointer transition-all flex items-center justify-between ${
-                             active
-                             ? 'bg-gradient-to-r from-pink-100 via-purple-100 to-pink-50 border border-pink-300 shadow-sm scale-[1.01]'
-                             : 'bg-white/75 hover:bg-white border border-pink-100/60'
-                         }">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold shadow-sm ${
-                                active ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white' : 'bg-pink-100 text-pink-600'
-                            }">
-                                ${active && isMusicPlaying ? '<i class="fa-solid fa-volume-high animate-pulse"></i>' : idx + 1}
-                            </div>
-                            <div>
-                                <h5 class="font-bold text-sm text-plum">${track.title}</h5>
-                                <p class="text-[11px] text-plumSoft">${track.subtitle}</p>
-                            </div>
-                        </div>
-                        <span class="text-xs font-semibold text-plumSoft">${track.duration}</span>
+        function renderPhotos(photos) {
+            const grid = document.getElementById('photo-grid');
+            grid.innerHTML = '';
+            
+            photos.forEach((photo, index) => {
+                const card = document.createElement('div');
+                card.className = 'glass p-3 rounded-2xl shadow-lg transform hover:-translate-y-1 transition relative group';
+                card.innerHTML = `
+                    <div class="bg-purple-950/50 h-56 rounded-xl overflow-hidden flex items-center justify-center relative">
+                        <img src="${photo.url}" alt="Memory" class="w-full h-full object-cover">
+                        <span class="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded-md">${photo.badge}</span>
+                        <button onclick="deletePhoto(${index})" class="absolute top-2 right-2 bg-red-600/80 text-white text-xs w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow" title="Hapus foto">✕</button>
                     </div>
+                    <p class="text-center text-xs text-purple-200 mt-3 font-semibold">${photo.caption}</p>
                 `;
-            }).join('');
-        }
-
-        function formatSeconds(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${m}:${s < 10 ? '0' : ''}${s}`;
-        }
-
-        function updatePlayerDisplay() {
-            const track = playlist[currentTrackIdx];
-            document.getElementById('playerTitle').textContent = track.title;
-            document.getElementById('playerSubtitle').textContent = track.subtitle;
-            document.getElementById('playerMessage').textContent = track.message;
-            document.getElementById('vinylCenterEra').textContent = track.eraShort;
-            document.getElementById('totalTimeLabel').textContent = track.duration;
-            document.getElementById('currentTimeLabel').textContent = formatSeconds(elapsedSeconds);
-
-            const pct = Math.min(100, (elapsedSeconds / track.durationSec) * 100);
-            document.getElementById('songProgressBar').style.width = `${pct}%`;
-
-            const disc = document.getElementById('vinylDisc');
-            const arm = document.getElementById('vinylTonearm');
-            const icon = document.getElementById('mainPlayIcon');
-
-            if (isMusicPlaying) {
-                disc.classList.remove('vinyl-paused');
-                arm.classList.add('tonearm-playing');
-                icon.classList.remove('fa-play', 'ml-0.5');
-                icon.classList.add('fa-pause');
-            } else {
-                disc.classList.add('vinyl-paused');
-                arm.classList.remove('tonearm-playing');
-                icon.classList.remove('fa-pause');
-                icon.classList.add('fa-play', 'ml-0.5');
-            }
-
-            renderTracklist();
-        }
-
-        // Sintesis Akor Elektrik Piano / Music Box Lembut
-        function playDreamyChord(freqs) {
-            if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioContext.state === 'suspended') {
-                audioContext.resume();
-            }
-
-            const now = audioContext.currentTime;
-            freqs.forEach((freq, idx) => {
-                const osc = audioContext.createOscillator();
-                const gain = audioContext.createGain();
-
-                osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-                osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-
-                gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
-                gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.08 + 0.12);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.8);
-
-                osc.connect(gain);
-                gain.connect(audioContext.destination);
-
-                osc.start(now + idx * 0.08);
-                osc.stop(now + idx * 0.08 + 1.85);
+                grid.appendChild(card);
             });
         }
 
-        function startMusicEngine() {
-            stopMusicEngine();
-            const track = playlist[currentTrackIdx];
-            chordStep = 0;
-
-            playDreamyChord(track.chords[0]);
-
-            chordTimer = setInterval(() => {
-                chordStep = (chordStep + 1) % track.chords.length;
-                playDreamyChord(track.chords[chordStep]);
-            }, 1900);
-
-            progressTimer = setInterval(() => {
-                elapsedSeconds++;
-                if (elapsedSeconds >= track.durationSec) {
-                    nextTrack();
-                } else {
-                    document.getElementById('currentTimeLabel').textContent = formatSeconds(elapsedSeconds);
-                    const pct = (elapsedSeconds / track.durationSec) * 100;
-                    document.getElementById('songProgressBar').style.width = `${pct}%`;
+        function uploadAndSaveImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    let savedPhotos = JSON.parse(localStorage.getItem('denaya_photos')) || [];
+                    
+                    savedPhotos.push({
+                        url: e.target.result,
+                        badge: "New Memory 💜",
+                        caption: "Momen Indah Denaya"
+                    });
+                    
+                    localStorage.setItem('denaya_photos', JSON.stringify(savedPhotos));
+                    renderPhotos(savedPhotos);
+                    
+                    confetti({ particleCount: 40, spread: 50 });
                 }
-            }, 1000);
-
-            const bars = document.querySelectorAll('.spec-bar');
-            specTimer = setInterval(() => {
-                bars.forEach(bar => {
-                    const h = Math.floor(Math.random() * 28) + 8;
-                    bar.style.height = `${h}px`;
-                });
-            }, 170);
-        }
-
-        function stopMusicEngine() {
-            if (chordTimer) clearInterval(chordTimer);
-            if (progressTimer) clearInterval(progressTimer);
-            if (specTimer) clearInterval(specTimer);
-            document.querySelectorAll('.spec-bar').forEach(bar => bar.style.height = '8px');
-        }
-
-        function toggleMusicPlay() {
-            isMusicPlaying = !isMusicPlaying;
-            if (isMusicPlaying) {
-                startMusicEngine();
-            } else {
-                stopMusicEngine();
-            }
-            updatePlayerDisplay();
-        }
-
-        function selectTrack(idx) {
-            currentTrackIdx = idx;
-            elapsedSeconds = 0;
-            isMusicPlaying = true;
-            startMusicEngine();
-            updatePlayerDisplay();
-        }
-
-        function nextTrack() {
-            currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
-            elapsedSeconds = 0;
-            if (isMusicPlaying) startMusicEngine();
-            updatePlayerDisplay();
-        }
-
-        function prevTrack() {
-            currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
-            elapsedSeconds = 0;
-            if (isMusicPlaying) startMusicEngine();
-            updatePlayerDisplay();
-        }
-
-        // ==========================================
-        // 6. MODAL SURAT CINTA, 3D TILT & SCROLL OBSERVER
-        // ==========================================
-        function openLoveLetterModal() {
-            document.getElementById('loveLetterModal').classList.remove('hidden');
-        }
-
-        function closeLoveLetterModal(e) {
-            if (!e || e.target.id === 'loveLetterModal') {
-                document.getElementById('loveLetterModal').classList.add('hidden');
+                reader.readAsDataURL(file);
             }
         }
 
-        function attachTiltEffects() {
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -6;
-                    const rotateY = ((x - centerX) / centerX) * 6;
-                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-                });
-            });
+        function deletePhoto(index) {
+            let savedPhotos = JSON.parse(localStorage.getItem('denaya_photos')) || [];
+            savedPhotos.splice(index, 1);
+            localStorage.setItem('denaya_photos', JSON.stringify(savedPhotos));
+            renderPhotos(savedPhotos);
         }
 
-        function initScrollReveal() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('revealed');
-                    }
-                });
-            }, { threshold: 0.14 });
-
-            document.querySelectorAll('.reveal-item, .reveal-left, .reveal-right').forEach(el => {
-                observer.observe(el);
-            });
+        function resetPhotos() {
+            if (confirm("Kembalikan galeri ke foto awal?")) {
+                localStorage.setItem('denaya_photos', JSON.stringify(defaultPhotos));
+                loadPhotos();
+            }
         }
-
-        // Inisialisasi Semua Fitur saat Halaman Siap
-        window.addEventListener('DOMContentLoaded', () => {
-            initAmbientParticles();
-            renderTimeline();
-            renderGallery('all');
-            updatePlayerDisplay();
-            attachTiltEffects();
-            initScrollReveal();
-            window.addEventListener('scroll', updateTimelineProgress, { passive: true });
-        });
     </script>
 </body>
 </html>
