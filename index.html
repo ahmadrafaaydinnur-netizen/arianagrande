@@ -56,7 +56,7 @@
             overflow-x: hidden;
         }
         .glass-card {
-            background: rgba(36, 28, 53, 0.7);
+            background: rgba(36, 28, 53, 0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(216, 180, 254, 0.25);
@@ -89,6 +89,25 @@
         @keyframes confettiFall {
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        /* Envelope Opening Animation Keyframes */
+        .envelope-container {
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: top;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 10;
+        }
+        .envelope-letter {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, opacity 0.5s ease 0.3s;
+        }
+        .envelope-open .envelope-letter {
+            transform: translateY(-90px) scale(1.02);
+            z-index: 20;
         }
         ::-webkit-scrollbar {
             width: 8px;
@@ -139,7 +158,7 @@
 
         <!-- 1. HERO SECTION -->
         <header class="text-center flex flex-col items-center w-full">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-pink-300/40 text-pink-200 text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-md mb-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/85 border border-pink-300/40 text-pink-200 text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-md mb-5">
                 <span>🖤</span>
                 <span>05 . 12 . 2008 &mdash; 05 . 12 . 2026</span>
                 <span>💜</span>
@@ -273,7 +292,7 @@
             </div>
         </section>
 
-        <!-- 4. INTERACTIVE PHOTO GALLERY (UPLOAD & LOCALSTORAGE) -->
+        <!-- 4. PERSONAL PHOTO GALLERY WITH INSTAGRAM-STYLE POST CREATOR -->
         <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                 <div>
@@ -281,26 +300,25 @@
                         <span>📸</span> Denaya's Memory Gallery
                     </h3>
                     <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
-                        Unggah foto kenangan kalian, tambahkan pesan manis, dan tersimpan otomatis!
+                        Unggah foto kenangan kalian dengan editor caption ala postingan IG!
                     </p>
                 </div>
                 <label class="px-4 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-300 hover:to-pink-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-                    <span>➕ Tambah Foto</span>
-                    <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    <span>➕ Buat Postingan IG Foto</span>
+                    <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="initPhotoUpload(event, 'personal')">
                 </label>
             </div>
 
-            <!-- Gallery Grid Container -->
             <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Dynamic cards populated via JavaScript -->
+                <!-- Populated via JS -->
             </div>
             
             <div id="emptyGalleryMsg" class="hidden text-center py-10 text-purple-300/60 text-sm">
-                Belum ada foto di galeri. Klik tombol "Tambah Foto" di atas untuk mulai mengunggah momen indah bersama Denaya! 💜
+                Belum ada postingan foto di galeri. Klik tombol di atas untuk mengunggah momen indah bersama Denaya! 💜
             </div>
         </section>
 
-        <!-- 4.1 ARIANA GRANDE & KUROMI FAVORITES GALLERY (NEW & PERSISTENT) -->
+        <!-- 5. ARIANA GRANDE & KUROMI FAVORITES GALLERY WITH INSTAGRAM-STYLE POST CREATOR -->
         <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                 <div>
@@ -308,18 +326,17 @@
                         <span>🖤💜</span> Ariana &amp; Kuromi World Gallery
                     </h3>
                     <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
-                        Koleksi spesial Ariana Grande &amp; Kuromi kesukaan Denaya. Kamu juga bisa tambah foto favorit mereka di sini!
+                        Koleksi spesial idola &amp; karakter favorit Denaya dengan gaya postingan IG.
                     </p>
                 </div>
                 <label class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-300 hover:to-purple-300 text-kuromi-dark font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-                    <span>➕ Tambah Foto Ariana/Kuromi</span>
-                    <input type="file" id="popGalleryInput" accept="image/*" class="hidden" onchange="handlePopPhotoUpload(event)">
+                    <span>➕ Buat Postingan IG Idola</span>
+                    <input type="file" id="popGalleryInput" accept="image/*" class="hidden" onchange="initPhotoUpload(event, 'pop')">
                 </label>
             </div>
 
-            <!-- Pop Culture Gallery Grid Container -->
             <div id="popGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Dynamic cards populated via JavaScript -->
+                <!-- Populated via JS -->
             </div>
             
             <div id="emptyPopGalleryMsg" class="hidden text-center py-10 text-purple-300/60 text-sm">
@@ -327,7 +344,7 @@
             </div>
         </section>
 
-        <!-- 5. WISH WALL / GUESTBOOK (LOCALSTORAGE) -->
+        <!-- 6. WISH WALL / GUESTBOOK (LOCALSTORAGE) -->
         <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
             <h3 class="font-serif text-2xl font-bold text-pink-200 mb-1 flex items-center gap-2">
                 <span>💌</span> Sweet 18 Wish Wall
@@ -336,7 +353,6 @@
                 Tuliskan doa, pesan ucapan spesial, atau kenangan terindah untuk ulang tahun Denaya di sini!
             </p>
 
-            <!-- Wish Form -->
             <form onsubmit="handleWishSubmit(event)" class="space-y-4 mb-8 bg-kuromi-dark/40 p-4 sm:p-5 rounded-2xl border border-purple-300/20">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -359,49 +375,56 @@
                 </div>
             </form>
 
-            <!-- Wish Wall List -->
             <div id="wishList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
-                <!-- Dynamically populated -->
+                <!-- Populated via JS -->
             </div>
             <div id="emptyWishMsg" class="hidden text-center py-6 text-purple-300/60 text-xs sm:text-sm">
                 Belum ada pesan di wish wall. Jadilah yang pertama mengirimkan ucapan untuk Denaya!
             </div>
         </section>
 
-        <!-- 6. LOVE LETTER CARD -->
+        <!-- 7. SPECIAL LETTER WITH DRAMATIC ENVELOPE OPENING ANIMATION -->
         <section class="w-full glass-card rounded-3xl p-6 sm:p-8">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2">
-                    <span class="text-xl">📜</span>
-                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">A Special Letter For You</h3>
+            <div class="text-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-pink-200 flex items-center justify-center gap-2">
+                    <span>📜</span> A Special Letter For Denaya
+                </h3>
+                <p class="text-xs sm:text-sm text-purple-200/80 mt-1">
+                    Klik amplop di bawah ini untuk membuka surat ulang tahun ke-18 dengan animasi dramatis!
+                </p>
+            </div>
+
+            <!-- Envelope Wrapper -->
+            <div class="flex justify-center py-4">
+                <div id="envelopeWrapper" class="envelope-container relative w-full max-w-sm h-64 cursor-pointer select-none" onclick="openEnvelope()">
+                    
+                    <!-- Envelope Base Pocket -->
+                    <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-purple-900 to-kuromi-dark rounded-b-2xl border-2 border-purple-300/40 shadow-2xl z-20 flex items-center justify-center">
+                        <div class="text-center px-4">
+                            <span class="text-2xl">🖤💜</span>
+                            <p class="text-xs font-bold text-pink-200 mt-1 uppercase tracking-wider">To: Denaya Hana Almira</p>
+                            <p class="text-[10px] text-purple-300/70 mt-0.5">Klik untuk Buka Amplop ✨</p>
+                        </div>
+                    </div>
+
+                    <!-- Envelope Flap (Top triangle) -->
+                    <div id="envelopeFlap" class="envelope-flap absolute top-0 inset-x-0 h-32 bg-purple-950 border-t-2 border-l-2 border-r-2 border-purple-300/40 rounded-t-2xl z-30" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+                    <!-- Sliding Letter Card inside Envelope -->
+                    <div id="envelopeLetter" class="envelope-letter absolute inset-x-4 top-6 h-52 bg-gradient-to-br from-[#241c35] to-[#1b1725] rounded-2xl border border-pink-300/40 p-5 shadow-2xl z-10 opacity-0 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-2 border-b border-purple-300/20 pb-2">
+                            <span class="font-serif font-bold text-pink-200 text-sm">Sweet 18th Letter</span>
+                            <button onclick="event.stopPropagation(); closeEnvelope();" class="text-xs text-purple-300 hover:text-white px-2 py-0.5 rounded bg-purple-900/60 cursor-pointer">Tutup Kembali</button>
+                        </div>
+                        <div class="space-y-2 text-xs sm:text-sm text-purple-100/90 leading-relaxed font-sans">
+                            <p class="font-serif text-base text-pink-200 font-semibold">Hai, Denaya Hana Almira! 🌙✨</p>
+                            <p>Selamat ulang tahun yang ke-18! Tanggal 5 Desember 2008 adalah hari yang sangat spesial karena dunia kedatangan seseorang yang kini menjadi belahan hati terindah dalam hidupku.</p>
+                            <p>Semoga di usia 18 ini semua impianmu tercapai, kuliah/sekolahmu lancar, dan kamu selalu bahagia. Tetap jadi diri sendiri yang punya aura keren seperti Kuromi dan senyum manis selembut lagu-lagu Ariana Grande.</p>
+                            <p class="pt-2 font-semibold text-pink-300 text-right">&mdash; Forever yours &bull; Happy 18th Birthday! 💜</p>
+                        </div>
+                    </div>
+
                 </div>
-                <button id="toggleLetterBtn" onclick="toggleLetter()" class="px-4 py-1.5 rounded-full bg-pink-300/20 hover:bg-pink-300/30 border border-pink-300/40 text-pink-200 text-xs font-semibold transition cursor-pointer">
-                    Buka Surat ✨
-                </button>
-            </div>
-
-            <div id="letterClosed" onclick="toggleLetter()" class="cursor-pointer py-8 px-4 rounded-2xl bg-gradient-to-br from-purple-900/50 to-pink-900/30 border border-dashed border-pink-300/40 text-center hover:border-pink-300 transition">
-                <p class="text-3xl mb-2">🖤💜</p>
-                <p class="font-semibold text-pink-200">Untuk: Denaya Hana Almira</p>
-                <p class="text-xs text-purple-200/70 mt-1">Klik di sini untuk membaca surat cinta di hari ulang tahunmu</p>
-            </div>
-
-            <div id="letterOpened" class="hidden space-y-3 text-sm sm:text-base text-purple-100/90 leading-relaxed bg-kuromi-dark/60 p-5 sm:p-6 rounded-2xl border border-purple-300/20">
-                <p class="font-serif text-lg text-pink-200 font-semibold">
-                    Hai, Denaya Hana Almira! 🌙✨
-                </p>
-                <p>
-                    Selamat ulang tahun yang ke-18! Rasanya luar biasa melihatmu tumbuh menjadi gadis yang begitu hebat, cantik, dan berharga. Tanggal 5 Desember 2008 adalah hari yang sangat spesial karena dunia kedatangan seseorang yang kini menjadi belahan hati terindah dalam hidupku.
-                </p>
-                <p>
-                    Semoga di usia 18 ini (legal age!), semua impianmu tercapai, kuliah/sekolahmu lancar, dan kamu selalu bahagia. Tetap jadi diri sendiri yang punya aura keren seperti Kuromi dan senyum manis selembut lagu-lagu Ariana Grande.
-                </p>
-                <p>
-                    Terima kasih sudah selalu ada dan mengisi hari-hariku dengan tawa serta cinta. I love you so much, Denaya! 💜🖤
-                </p>
-                <p class="pt-2 font-semibold text-pink-300 text-right">
-                    Forever yours &bull; Happy 18th Birthday!
-                </p>
             </div>
         </section>
 
@@ -412,24 +435,58 @@
 
     </main>
 
-    <!-- PHOTO EDIT MODAL -->
+    <!-- INSTAGRAM-STYLE PHOTO POST EDITOR MODAL -->
     <div id="photoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="glass-card max-w-md w-full rounded-3xl p-6 border border-pink-300/30 relative">
-            <h3 id="modalTitleText" class="font-serif text-xl font-bold text-pink-200 mb-3">Tambah Pesan Foto 📸</h3>
-            <div class="mb-4 flex justify-center">
-                <img id="modalPreviewImg" src="" alt="Preview" class="max-h-48 rounded-xl object-cover border border-purple-300/30">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 border border-pink-300/30 relative shadow-2xl">
+            <h3 id="modalTitleText" class="font-serif text-xl font-bold text-pink-200 mb-3">Instagram-Style Post Editor 📸</h3>
+            
+            <!-- IG Mockup Container -->
+            <div id="igPostMockup" class="mb-4 rounded-2xl overflow-hidden bg-kuromi-darker border border-purple-300/30 shadow-inner relative">
+                <!-- IG Header Header -->
+                <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/80 border-b border-purple-300/20">
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">D</div>
+                        <span class="text-xs font-bold text-white">denaya.almira</span>
+                    </div>
+                    <span class="text-xs text-purple-300/70">&bull;&bull;&bull;</span>
+                </div>
+                <!-- Photo Preview -->
+                <div class="relative w-full aspect-square bg-black flex items-center justify-center">
+                    <img id="modalPreviewImg" src="" alt="Preview" class="w-full h-full object-cover">
+                    <!-- Text Overlay on Photo if filter chosen -->
+                    <div id="photoTextOverlay" class="absolute inset-x-4 bottom-4 p-3 rounded-xl bg-black/50 backdrop-blur-md text-center text-white text-xs sm:text-sm font-semibold hidden border border-white/20"></div>
+                </div>
+                <!-- IG Actions -->
+                <div class="px-3 py-2 flex items-center justify-between bg-kuromi-dark/80 border-t border-purple-300/20">
+                    <div class="flex items-center gap-3 text-sm">
+                        <span>❤️</span>
+                        <span>💬</span>
+                        <span>✈️</span>
+                    </div>
+                    <span class="text-[10px] text-pink-200 font-semibold uppercase tracking-wider">Sweet 18</span>
+                </div>
             </div>
+
+            <!-- Form Inputs -->
             <div class="space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-pink-200 mb-1">Caption / Pesan Kenangan:</label>
-                    <textarea id="modalCaption" rows="3" placeholder="Tulis cerita di balik foto ini..." class="w-full px-3.5 py-2 rounded-xl bg-kuromi-darker border border-purple-300/30 text-white text-sm focus:outline-none focus:border-pink-300 resize-none"></textarea>
+                    <label class="block text-xs font-semibold text-pink-200 mb-1">Caption Postingan IG:</label>
+                    <textarea id="modalCaption" rows="2" oninput="updateLiveOverlay()" placeholder="Tulis caption romantis..." class="w-full px-3.5 py-2 rounded-xl bg-kuromi-darker border border-purple-300/30 text-white text-sm focus:outline-none focus:border-pink-300 resize-none"></textarea>
                 </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-semibold text-purple-200 flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="overlayCheckbox" onchange="toggleOverlayMode()" class="rounded bg-kuromi-darker border-purple-300/40 text-pink-400 focus:ring-0">
+                        <span>Cetak teks di atas foto (ala IG Story)</span>
+                    </label>
+                </div>
+
                 <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closePhotoModal()" class="px-4 py-2 rounded-full bg-kuromi-darker text-purple-300 hover:text-white text-xs font-semibold transition">
+                    <button type="button" onclick="closePhotoModal()" class="px-4 py-2 rounded-full bg-kuromi-darker text-purple-300 hover:text-white text-xs font-semibold transition cursor-pointer">
                         Batal
                     </button>
-                    <button id="modalSaveBtn" type="button" onclick="saveUploadedPhoto()" class="px-5 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-kuromi-dark font-bold text-xs shadow-md transition">
-                        Simpan ke Galeri ✨
+                    <button type="button" onclick="saveUploadedPhoto()" class="px-5 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-kuromi-dark font-bold text-xs shadow-md transition cursor-pointer">
+                        Posting ke Galeri ✨
                     </button>
                 </div>
             </div>
@@ -489,36 +546,54 @@
         }
 
         // ==========================================
-        // 3. INTERACTIVE PHOTO GALLERY (LOCALSTORAGE)
+        // 3. SPECIAL LETTER ENVELOPE ANIMATION
+        // ==========================================
+        let isEnvelopeOpened = false;
+        function openEnvelope() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
+            document.getElementById('envelopeWrapper').classList.add('envelope-open');
+            triggerConfetti();
+        }
+
+        function closeEnvelope() {
+            isEnvelopeOpened = false;
+            document.getElementById('envelopeWrapper').classList.remove('envelope-open');
+        }
+
+        // ==========================================
+        // 4. INSTAGRAM-STYLE PHOTO GALLERY & CREATOR
         // ==========================================
         let pendingImageData = null;
-        let activeGalleryType = 'personal'; // 'personal' or 'pop'
+        let activeGalleryType = 'personal';
 
-        // Default sample photos if gallery is empty initially
         const defaultPhotos = [
             {
                 id: 'default_1',
                 url: 'https://placehold.co/600x600/272038/f9a8d4?text=Denaya+Sweet+18',
-                caption: 'Cantik banget di hari ulang tahunmu yang ke-18! 💜🖤'
+                caption: 'Cantik banget di hari ulang tahunmu yang ke-18! 💜🖤',
+                overlayText: ''
             },
             {
                 id: 'default_2',
                 url: 'https://placehold.co/600x600/1b1725/d8b4fe?text=Kuromi+Vibe',
-                caption: 'Nuansa ungu lavender & kuromi kesukaan Denaya ✨'
+                caption: 'Nuansa ungu lavender & kuromi kesukaan Denaya ✨',
+                overlayText: ''
             }
         ];
 
-        // Default Ariana Grande & Kuromi aesthetic photos
         const defaultPopPhotos = [
             {
                 id: 'pop_1',
                 url: 'https://placehold.co/600x600/1e1b2e/f9a8d4?text=Ariana+Grande+Vibe',
-                caption: 'Ariana Grande Sweetener / Positions aesthetic kesukaan Denaya ☁️🤍'
+                caption: 'Ariana Grande Sweetener / Positions aesthetic kesukaan Denaya ☁️🤍',
+                overlayText: ''
             },
             {
                 id: 'pop_2',
                 url: 'https://placehold.co/600x600/241c35/d8b4fe?text=Kuromi+Cute+Skull',
-                caption: 'Kuromi rebel but cute, persis vibes kesukaan Denaya! 🖤💜'
+                caption: 'Kuromi rebel but cute, persis vibes kesukaan Denaya! 🖤💜',
+                overlayText: ''
             }
         ];
 
@@ -563,17 +638,22 @@
 
             photos.forEach(photo => {
                 const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group';
+                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group shadow-lg';
                 card.innerHTML = `
-                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
-                        <img src="${photo.url}" alt="Gallery photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
-                        <button onclick="deletePhoto('${photo.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-kuromi-dark/80 hover:bg-red-900/80 text-pink-200 hover:text-white flex items-center justify-center text-xs transition opacity-0 group-hover:opacity-100 cursor-pointer shadow" title="Hapus foto">
-                            &times;
-                        </button>
+                    <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/90 border-b border-purple-300/20">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">D</div>
+                            <span class="text-xs font-bold text-white">denaya.almira</span>
+                        </div>
+                        <button onclick="deletePhoto('${photo.id}', 'personal')" class="text-xs text-red-300/70 hover:text-red-300 cursor-pointer" title="Hapus">×</button>
                     </div>
-                    <div class="p-3.5 flex-1 flex flex-col justify-between">
-                        <p class="text-xs sm:text-sm text-purple-100 font-medium italic">"${photo.caption || 'Kenangan indah bersama Denaya ✨'}"</p>
-                        <span class="text-[10px] text-purple-300/60 mt-2">Saved in Memory 💜</span>
+                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
+                        <img src="${photo.url}" alt="Post photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
+                        ${photo.overlayText ? `<div class="absolute inset-x-4 bottom-4 p-2.5 rounded-xl bg-black/60 backdrop-blur-md text-center text-white text-xs font-semibold border border-white/20 shadow">${photo.overlayText}</div>` : ''}
+                    </div>
+                    <div class="p-3.5 bg-kuromi-dark/60 flex-1 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-purple-100 font-medium"><strong class="text-pink-200">denaya.almira</strong> ${photo.caption || ''}</p>
+                        <span class="text-[10px] text-purple-300/60 mt-2">Instagram Post &bull; Sweet 18 💜</span>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -595,25 +675,30 @@
 
             photos.forEach(photo => {
                 const card = document.createElement('div');
-                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group';
+                card.className = 'glass-card rounded-2xl overflow-hidden border border-purple-300/20 flex flex-col group shadow-lg';
                 card.innerHTML = `
-                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
-                        <img src="${photo.url}" alt="Pop gallery photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
-                        <button onclick="deletePopPhoto('${photo.id}')" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-kuromi-dark/80 hover:bg-red-900/80 text-pink-200 hover:text-white flex items-center justify-center text-xs transition opacity-0 group-hover:opacity-100 cursor-pointer shadow" title="Hapus foto">
-                            &times;
-                        </button>
+                    <div class="flex items-center justify-between px-3 py-2 bg-kuromi-dark/90 border-b border-purple-300/20">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 flex items-center justify-center text-[10px] font-bold text-kuromi-dark">A</div>
+                            <span class="text-xs font-bold text-white">ariana.kuromi.fan</span>
+                        </div>
+                        <button onclick="deletePhoto('${photo.id}', 'pop')" class="text-xs text-red-300/70 hover:text-red-300 cursor-pointer" title="Hapus">×</button>
                     </div>
-                    <div class="p-3.5 flex-1 flex flex-col justify-between">
-                        <p class="text-xs sm:text-sm text-purple-100 font-medium italic">"${photo.caption || 'Ariana & Kuromi aesthetic ✨'}"</p>
-                        <span class="text-[10px] text-pink-300/70 mt-2">Ariana &amp; Kuromi Fan Vault 🖤</span>
+                    <div class="relative w-full aspect-square overflow-hidden bg-kuromi-darker">
+                        <img src="${photo.url}" alt="Pop post photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x600/272038/f9a8d4?text=Photo+Error'">
+                        ${photo.overlayText ? `<div class="absolute inset-x-4 bottom-4 p-2.5 rounded-xl bg-black/60 backdrop-blur-md text-center text-white text-xs font-semibold border border-white/20 shadow">${photo.overlayText}</div>` : ''}
+                    </div>
+                    <div class="p-3.5 bg-kuromi-dark/60 flex-1 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-purple-100 font-medium"><strong class="text-pink-200">ariana.kuromi</strong> ${photo.caption || ''}</p>
+                        <span class="text-[10px] text-pink-300/70 mt-2">Ariana &amp; Kuromi Vault 🖤</span>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        function handlePhotoUpload(event) {
-            activeGalleryType = 'personal';
+        function initPhotoUpload(event, type) {
+            activeGalleryType = type;
             const file = event.target.files[0];
             if (!file) return;
 
@@ -622,28 +707,30 @@
                 pendingImageData = e.target.result;
                 document.getElementById('modalPreviewImg').src = pendingImageData;
                 document.getElementById('modalCaption').value = '';
-                document.getElementById('modalTitleText').textContent = 'Tambah Pesan Foto Kenangan 📸';
+                document.getElementById('overlayCheckbox').checked = false;
+                document.getElementById('photoTextOverlay').classList.add('hidden');
+                document.getElementById('modalTitleText').textContent = type === 'personal' ? 'Instagram-Style Memory Post 📸' : 'Instagram-Style Idol Post 🖤💜';
                 document.getElementById('photoModal').classList.remove('hidden');
             };
             reader.readAsDataURL(file);
             event.target.value = '';
         }
 
-        function handlePopPhotoUpload(event) {
-            activeGalleryType = 'pop';
-            const file = event.target.files[0];
-            if (!file) return;
+        function toggleOverlayMode() {
+            const isChecked = document.getElementById('overlayCheckbox').checked;
+            const overlayEl = document.getElementById('photoTextOverlay');
+            if (isChecked) {
+                overlayEl.classList.remove('hidden');
+                updateLiveOverlay();
+            } else {
+                overlayEl.classList.add('hidden');
+            }
+        }
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                pendingImageData = e.target.result;
-                document.getElementById('modalPreviewImg').src = pendingImageData;
-                document.getElementById('modalCaption').value = '';
-                document.getElementById('modalTitleText').textContent = 'Tambah Foto Ariana / Kuromi 🖤💜';
-                document.getElementById('photoModal').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
+        function updateLiveOverlay() {
+            const caption = document.getElementById('modalCaption').value;
+            const overlayEl = document.getElementById('photoTextOverlay');
+            overlayEl.textContent = caption || 'Happy 18th Birthday Denaya! ✨';
         }
 
         function closePhotoModal() {
@@ -654,33 +741,35 @@
         function saveUploadedPhoto() {
             if (!pendingImageData) return;
             const caption = document.getElementById('modalCaption').value.trim() || (activeGalleryType === 'personal' ? 'Happy 18th Birthday Denaya! 💜' : 'Ariana & Kuromi favorite 🖤');
-            
+            const isOverlay = document.getElementById('overlayCheckbox').checked;
+            const overlayText = isOverlay ? caption : '';
+
             if (activeGalleryType === 'personal') {
                 const photos = getStoredPhotos();
-                const newPhoto = {
+                photos.unshift({
                     id: 'photo_' + Date.now(),
                     url: pendingImageData,
-                    caption: caption
-                };
-                photos.unshift(newPhoto);
+                    caption: caption,
+                    overlayText: overlayText
+                });
                 try {
                     localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
                 } catch (e) {
-                    alert('Ukuran file foto terlalu besar untuk localStorage browser. Coba gunakan foto dengan ukuran lebih kecil ya!');
+                    alert('Ukuran file foto terlalu besar untuk penyimpanan browser. Coba gunakan foto berukuran lebih kecil ya!');
                 }
                 renderGallery();
             } else {
                 const photos = getStoredPopPhotos();
-                const newPhoto = {
+                photos.unshift({
                     id: 'pop_' + Date.now(),
                     url: pendingImageData,
-                    caption: caption
-                };
-                photos.unshift(newPhoto);
+                    caption: caption,
+                    overlayText: overlayText
+                });
                 try {
                     localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
                 } catch (e) {
-                    alert('Ukuran file foto terlalu besar untuk localStorage browser. Coba gunakan foto dengan ukuran lebih kecil ya!');
+                    alert('Ukuran file foto terlalu besar untuk penyimpanan browser. Coba gunakan foto berukuran lebih kecil ya!');
                 }
                 renderPopGallery();
             }
@@ -689,24 +778,21 @@
             triggerConfetti();
         }
 
-        function deletePhoto(id) {
-            if (!confirm('Hapus foto ini dari galeri?')) return;
-            let photos = getStoredPhotos();
-            photos = photos.filter(p => p.id !== id);
-            localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
-            renderGallery();
-        }
-
-        function deletePopPhoto(id) {
-            if (!confirm('Hapus foto ini dari galeri Ariana & Kuromi?')) return;
-            let photos = getStoredPopPhotos();
-            photos = photos.filter(p => p.id !== id);
-            localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
-            renderPopGallery();
+        function deletePhoto(id, type) {
+            if (!confirm('Hapus postingan ini?')) return;
+            if (type === 'personal') {
+                let photos = getStoredPhotos().filter(p => p.id !== id);
+                localStorage.setItem('denaya_photos_18', JSON.stringify(photos));
+                renderGallery();
+            } else {
+                let photos = getStoredPopPhotos().filter(p => p.id !== id);
+                localStorage.setItem('denaya_pop_photos_18', JSON.stringify(photos));
+                renderPopGallery();
+            }
         }
 
         // ==========================================
-        // 4. WISH WALL GUESTBOOK (LOCALSTORAGE)
+        // 5. WISH WALL GUESTBOOK (LOCALSTORAGE)
         // ==========================================
         const defaultWishes = [
             {
@@ -772,15 +858,13 @@
             const currentDate = new Date().toLocaleDateString('id-ID', options);
 
             const wishes = getStoredWishes();
-            const newWish = {
+            wishes.unshift({
                 id: 'wish_' + Date.now(),
                 name,
                 title,
                 message,
                 date: currentDate
-            };
-
-            wishes.unshift(newWish);
+            });
             localStorage.setItem('denaya_wishes_18', JSON.stringify(wishes));
 
             document.getElementById('wishName').value = '';
@@ -792,32 +876,9 @@
         }
 
         function deleteWish(id) {
-            let wishes = getStoredWishes();
-            wishes = wishes.filter(w => w.id !== id);
+            let wishes = getStoredWishes().filter(w => w.id !== id);
             localStorage.setItem('denaya_wishes_18', JSON.stringify(wishes));
             renderWishes();
-        }
-
-        // ==========================================
-        // 5. LETTER TOGGLE
-        // ==========================================
-        let isLetterOpen = false;
-        function toggleLetter() {
-            isLetterOpen = !isLetterOpen;
-            const closedEl = document.getElementById('letterClosed');
-            const openedEl = document.getElementById('letterOpened');
-            const btnEl = document.getElementById('toggleLetterBtn');
-
-            if (isLetterOpen) {
-                closedEl.classList.add('hidden');
-                openedEl.classList.remove('hidden');
-                btnEl.textContent = 'Tutup Surat';
-                triggerConfetti();
-            } else {
-                closedEl.classList.remove('hidden');
-                openedEl.classList.add('hidden');
-                btnEl.textContent = 'Buka Surat ✨';
-            }
         }
 
         // ==========================================
@@ -916,12 +977,13 @@
                 vinyl.classList.remove('animate-spin-slow');
                 playIcon.textContent = '▶';
                 playText.textContent = 'Play "About You" Melody';
+                statusTest = 'Musik dijeda ✨';
                 statusText.textContent = 'Musik dijeda ✨';
                 clearInterval(chordInterval);
             }
         }
 
-        // Initialize on load
+        // Initialize on window load
         window.onload = function() {
             renderGallery();
             renderPopGallery();
